@@ -190,11 +190,15 @@ export const TAIL_BOSS_HP_MULT = 2.0;
 export const ASCENSION_ZONE = 5000;
 /** 本世层数上限（= ASCENSION_ZONE；正常玩法 z / max_zone 不会超过它）。 */
 export const MAX_ZONE = ASCENSION_ZONE;
-/** 境界里程碑（本世最高层 max_zone 达标即进入对应境界）：筑基…飞升。 */
-export const REALM_ZONE_THRESHOLDS = Object.freeze([20, 50, 100, 200, 350, 500, 700, 900, 5000]);
 /**
- * 境界表（v0.9）：每项 {name, zone, need_zone, gain}：zone/need_zone 为进入该境界所需的本世最高层
- * max_zone；gain 恒 1.0（境界不再提供任何战斗/时间倍率，对齐 realms=()）。旧的 xp 门槛 need 已移除。
+ * 心魔境界对应层数（本世最高层 max_zone 达标后，才可主动挑战对应心魔）：
+ * 筑基 30 / 金丹 80 / 元婴 150 / 化神 250 / 炼虚 400 / 合体 600 / 大乘 900 / 渡劫 1300 / 飞升 5000。
+ * 注意：达到层数只解锁挑战资格；境界只在玩家主动击败对应心魔后晋升（不再按 max_zone 自动升境）。
+ */
+export const REALM_ZONE_THRESHOLDS = Object.freeze([30, 80, 150, 250, 400, 600, 900, 1300, 5000]);
+/**
+ * 境界表（心魔版）：每项 {name, zone, need_zone, gain}：zone/need_zone 为挑战该境界心魔所需的本世最高层
+ * max_zone；gain 恒 1.0（境界仍不提供任何战斗/时间倍率）。
  */
 export const REALMS = Object.freeze(
   ["筑基", "金丹", "元婴", "化神", "炼虚", "合体", "大乘", "渡劫", "飞升"].map((name, i) =>
@@ -371,6 +375,117 @@ export function realmFromZone(maxZone) {
   return realm;
 }
 
+/** 心魔副本的本世临时状态（放在 state.heart；转世/新局重置）。 */
+function newHeart() {
+  return { active: false, hp: 0.0, elapsed: 0.0, time_bonus: 0.0, fails: 0 };
+}
+
+function heartOf(S) {
+  if (!S.heart || typeof S.heart !== "object") S.heart = newHeart();
+  return S.heart;
+}
+
+/** 第 realmIndex 个心魔（1 筑基 … 9 飞升）的最大生命 = 对应层的 BOSS 血量（同血同 30 秒限时）。 */
+export function heartEnemyMaxHp(state, realmIndex) {
+  const idx = realmIndex === undefined ? Math.max(0, Math.floor(state.realm || 0)) + 1 : realmIndex;
+  if (!Number.isInteger(idx) || idx < 1 || idx > REALM_ZONE_THRESHOLDS.length) return 0;
+  return enemyMaxHp(state, REALM_ZONE_THRESHOLDS[idx - 1], true);
+}
+
+/** 当前境界的下一个心魔是否已由本世最高层解锁挑战资格（未到层数不可越阶）。 */
+export function heartUnlocked(state) {
+  const realm = Math.max(0, Math.min(REALM_ZONE_THRESHOLDS.length, Math.floor(state.realm || 0)));
+  if (realm >= REALM_ZONE_THRESHOLDS.length) return false;
+  return (state.max_zone || 1) >= REALM_ZONE_THRESHOLDS[realm];
+}
+
+/**
+ * 心魔副本 UI 视图（只读）：
+ *   next_index/next_name = 下一个可挑战的境界（已飞升则 null）；
+ *   need_zone = 对应关卡门槛；unlocked = max_zone 是否达到；can_start = 现在可开始挑战；
+ *   active 时 hp/max_hp/elapsed/limit/remaining 是心魔自己的数据；main 敌人保持不变。
+ */
+export function getHeartInfo(state) {
+  const h = state.heart || newHeart();
+  const realm = Math.max(0, Math.min(REALMS.length, Math.floor(state.realm || 0)));
+  const done = realm >= REALMS.length;
+  const nextRow = done ? null : REALMS[realm];
+  const idx = done ? null : realm + 1;
+  const zone = nextRow ? nextRow.need_zone : null;
+  const unlocked = !!nextRow && (state.max_zone || 1) >= zone;
+  const active = !!h.active && !done;
+  const maxHp = done ? 0 : heartEnemyMaxHp(state, idx);
+  const baseTimer = (state.settings && state.settings.boss_timer) || 30;
+  const limit = baseTimer + (h.time_bonus || 0);
+  return {
+    realm, active, done, unlocked,
+    next_index: idx,
+    next_name: nextRow ? nextRow.name : null,
+    need_zone: zone,
+    remaining_zones: nextRow ? Math.max(0, zone - (state.max_zone || 1)) : 0,
+    can_start: !done && unlocked && !active,
+    hp: active ? Math.max(0, h.hp || 0) : 0,
+    max_hp: maxHp,
+    elapsed: active ? (h.elapsed || 0) : 0,
+    limit,
+    remaining: active ? Math.max(0, limit - (h.elapsed || 0)) : baseTimer,
+    time_bonus: h.time_bonus || 0,
+    fails: h.fails || 0,
+    ascension_zone: ASCENSION_ZONE,
+  };
+}
+
+/**
+ * 主动开启下一层心魔挑战。只改 state，不自动把普通战斗的层数/敌人重置。
+ * 到层数门槛才解锁；已飞升/已激活则不可再开；本次血量重置为满，bonus 归零。
+ */
+export function startHeart(state) {
+  const h = heartOf(state);
+  const info = getHeartInfo(state);
+  if (info.done) return { ok: false, reason: "ascended" };
+  if (h.active) return { ok: false, reason: "already_active" };
+  if (!info.unlocked) return { ok: false, reason: "locked", need_zone: info.need_zone, max_zone: state.max_zone };
+  h.active = true;
+  h.hp = heartEnemyMaxHp(state, info.next_index);
+  h.elapsed = 0.0;
+  h.time_bonus = 0.0;
+  pushEvent(state, "heart_start", {
+    realm: info.next_index, name: info.next_name, zone: info.need_zone,
+    hp: h.hp, limit: (state.settings && state.settings.boss_timer) || 30,
+  });
+  return { ok: true, realm: info.next_index, name: info.next_name, zone: info.need_zone, hp: h.hp };
+}
+
+/** 中途退出心魔副本（不扣层数/不算失败）。主战斗的敌人仍在原位，回来继续。 */
+export function leaveHeart(state) {
+  const h = heartOf(state);
+  if (!h.active) return { ok: false, reason: "not_active" };
+  const info = getHeartInfo(state);
+  h.active = false;
+  h.hp = 0.0;
+  h.elapsed = 0.0;
+  h.time_bonus = 0.0;
+  pushEvent(state, "heart_leave", { realm: info.next_index, name: info.next_name });
+  return { ok: true };
+}
+
+/** 心魔战胜利（内部）：主动通关才把 state.realm 推到下一境；不改层数，不给道果或灵石。 */
+function winHeart(S) {
+  const h = heartOf(S);
+  const info = getHeartInfo(S);
+  if (!h.active || info.done) return false;
+  h.active = false;
+  h.hp = 0.0;
+  h.elapsed = 0.0;
+  h.time_bonus = 0.0;
+  S.realm = info.next_index;
+  pushEvent(S, "heart_win", {
+    realm: S.realm, name: REALM_NAMES[S.realm], zone: info.need_zone,
+    max_zone: S.max_zone, ascended: S.realm >= REALMS.length,
+  });
+  return true;
+}
+
 /**
  * @deprecated v0.9：境界不再提供时间/修为战斗倍率（对齐 realms=()），mult 恒为 1.0。
  * 兼容保留：第一个参数按「本世最高层 max_zone」解释，返回 {mult: 1.0, realm: realmFromZone(maxZone)}。
@@ -464,20 +579,6 @@ function pushEvent(S, type, data) {
 }
 
 /**
- * 让兼容字段 state.realm 与 max_zone 里程碑保持一致；首次跨过阈值时发 'realm' 事件。
- * v0.9：境界只看本世最高层 max_zone（不再看 xp），也没有任何倍率（gain 恒 1.0）。
- */
-function syncRealm(S) {
-  const realm = realmFromZone(S.max_zone);
-  if (realm !== S.realm) {
-    S.realm = realm;
-    pushEvent(S, "realm", { realm, name: REALM_NAMES[realm], gain: 1.0, max_zone: S.max_zone });
-    return true;
-  }
-  return false;
-}
-
-/**
  * 取最近事件（只读引用，勿修改返回对象）。
  * opts: { since?: number（只返回 seq > since）, limit?: number（默认 50，<=0 表示全部）, types?: string|string[] }
  */
@@ -503,8 +604,8 @@ export function recentEvents(state, opts = {}) {
  *   没有生命；dps = atk*aps；战力 power 直接取 dps（唯一输出维度）。
  *   v4 新手门槛：技能链总级为 0（开局 / 每次转世后）时 atk/aps/dps/power 全为 0，人物不自动攻击；
  *   学会任意 1 级技能链后恢复正常公式。
- *   v0.9：境界不再提供战斗倍率（realm_mult 恒 1.0）；realm / realm_name 按本世最高层 max_zone
- *   的里程碑返回（不是 state.realm 缓存，也不是 xp）。atk/aps/dps 只含技能链 × 转世倍率。
+ *   心魔版：境界不再提供战斗倍率（realm_mult 恒 1.0）；realm / realm_name 取 state.realm
+ *   （由玩家主动击败心魔后晋升，不由 max_zone 自动改变）。atk/aps/dps 只含技能链 × 转世倍率。
  */
 export function computeStats(S) {
   const G = S.settings;
@@ -517,7 +618,7 @@ export function computeStats(S) {
     if (SKILL_CHAIN[i].stat === "atk") atkM *= f;
     else apsM *= f;
   }
-  const realm = realmFromZone(S.max_zone);
+  const realm = Math.max(0, Math.min(REALM_NAMES.length - 1, Math.floor(S.realm || 0)));
   const learned = chainTotalLevels(S) > 0;
   const atk = learned ? G.base_atk * atkM * S.prestige_mult : 0;
   const aps = learned ? G.base_aps * apsM * S.prestige_mult : 0;
@@ -581,6 +682,7 @@ function startZone(S) {
 function tryCastSkills(S) {
   const G = S.settings;
   if (G.auto_skill === false) return;
+  const heartOn = !!(S.heart && S.heart.active);
   let any = false;
   for (let i = 0; i < SKILL_COUNT; i++) {
     if ((S.skill_tiers[i] || 0) > 0) {
@@ -595,7 +697,8 @@ function tryCastSkills(S) {
     if (tier <= 0 || S.t + 1e-9 < S.skill_ready[i]) continue;
     const cond = sk.condition;
     if (cond === "boss") {
-      if (!S.enemy_is_boss || S.boss_time_bonus > 0) continue;
+      if (!(S.enemy_is_boss || heartOn)) continue;
+      if (heartOn ? S.heart.time_bonus > 0 : S.boss_time_bonus > 0) continue;
     }
     const value = skillTierValue(i, tier);
     const kind = sk.kind;
@@ -605,13 +708,17 @@ function tryCastSkills(S) {
       S.skill_until[i] = S.t + sk.duration;
     } else if (kind === "nuke") {
       const now = computeCombatStats(S);
-      S.enemy_hp -= now.dps * value * now.damage_mult;
+      if (heartOn) S.heart.hp -= now.dps * value * now.damage_mult;
+      else S.enemy_hp -= now.dps * value * now.damage_mult;
     } else if (kind === "gold_burst") {
       // 回灵诀：按当前层 mobMaxHp × gold_ratio × gold_mult × value；v0.9 明确不乘尾段金币倍率。
       const now = computeCombatStats(S);
-      S.gold += mobMaxHp(S.z, G) * G.gold_ratio * now.gold_mult * value;
+      // 心魔战里主战斗的 z 冻结，用「对应心魔的门槛层」作金币基值，避免拿 z=5000 刷回灵诀。
+      const targetZone = heartOn ? REALM_ZONE_THRESHOLDS[Math.max(0, Math.min(REALMS.length - 1, Math.floor(S.realm || 0)))] : S.z;
+      S.gold += mobMaxHp(targetZone, G) * G.gold_ratio * now.gold_mult * value;
     } else if (kind === "boss_time") {
-      S.boss_time_bonus += value;
+      if (heartOn) S.heart.time_bonus += value;
+      else S.boss_time_bonus += value;
     }
     S.skill_ready[i] = S.t + skillCooldown(i, tier);
     S.skill_casts[i] += 1;
@@ -750,7 +857,6 @@ function killEnemy(S) {
         S.max_zone = S.z;
         S.last_progress_t = S.t;
         pushEvent(S, "zone", { z: S.z });
-        syncRealm(S); // max_zone 跨过里程碑时同步 state.realm 并发 'realm' 事件（zone 事件之后）
       }
       startZone(S);
     }
@@ -767,8 +873,6 @@ function combatTick(S, dt, snapEnabled) {
 
   // 修为随在线时间累积（v0.9 起仅展示/兼容，不再推动境界、也不提供倍率）。
   S.xp += dt;
-  // 境界只看本世最高层 max_zone 的里程碑；正常流程已在 killEnemy 内同步，这里是兜底（如外部改过 max_zone）。
-  syncRealm(S);
   S.t += dt;
 
   // 神通：冷却好且满足自动条件就放（全部自动，无蓝条 / 公共冷却）。
@@ -777,23 +881,52 @@ function combatTick(S, dt, snapEnabled) {
   const dps = cs.dps;
   const damageMult = cs.damage_mult;
 
-  // 我方只输出，不会受伤；金刚裂甲的易伤倍率直接乘到伤害里。
-  S.enemy_hp -= dps * dt * damageMult;
-
-  // BOSS 限时：超时回本层起点，不扣任何资源。
-  if (S.enemy_is_boss && S.enemy_hp > 0) {
-    S.boss_elapsed += dt;
-    if (S.boss_elapsed > G.boss_timer + S.boss_time_bonus) {
-      S.boss_fails += 1;
-      S.boss_fail_zones[S.z] = (S.boss_fail_zones[S.z] || 0) + 1;
-      pushEvent(S, "boss_timeout", { z: S.z, elapsed: S.boss_elapsed, limit: G.boss_timer + S.boss_time_bonus });
-      startZone(S);
-      return;
+  if (S.heart && S.heart.active) {
+    // 心魔副本进行中：只打心魔，主战斗的敌人血量/限时原样冻结。
+    const h = S.heart;
+    if (h.hp > 0) {
+      h.hp -= dps * dt * damageMult;
+      if (h.hp > 0) {
+        h.elapsed += dt;
+        if (h.elapsed > G.boss_timer + (h.time_bonus || 0)) {
+          const limit = G.boss_timer + (h.time_bonus || 0);
+          h.fails = (h.fails || 0) + 1;
+          pushEvent(S, "heart_timeout", {
+            realm: Math.min(REALMS.length, Math.floor(S.realm || 0) + 1),
+            name: REALMS[Math.min(REALMS.length - 1, Math.floor(S.realm || 0))].name,
+            elapsed: h.elapsed, limit,
+          });
+          h.active = false;
+          h.hp = 0.0;
+          h.elapsed = 0.0;
+          h.time_bonus = 0.0;
+          return;
+        }
+      } else {
+        winHeart(S);
+      }
+    } else {
+      winHeart(S);
     }
-  }
+  } else {
+    // 我方只输出，不会受伤；金刚裂甲的易伤倍率直接乘到伤害里。
+    S.enemy_hp -= dps * dt * damageMult;
 
-  // 击杀 / 推进。
-  if (S.enemy_hp <= 0) killEnemy(S);
+    // BOSS 限时：超时回本层起点，不扣任何资源。
+    if (S.enemy_is_boss && S.enemy_hp > 0) {
+      S.boss_elapsed += dt;
+      if (S.boss_elapsed > G.boss_timer + S.boss_time_bonus) {
+        S.boss_fails += 1;
+        S.boss_fail_zones[S.z] = (S.boss_fail_zones[S.z] || 0) + 1;
+        pushEvent(S, "boss_timeout", { z: S.z, elapsed: S.boss_elapsed, limit: G.boss_timer + S.boss_time_bonus });
+        startZone(S);
+        return;
+      }
+    }
+
+    // 击杀 / 推进。
+    if (S.enemy_hp <= 0) killEnemy(S);
+  }
 
   // 自动购买技能链：每个节拍买到买不起或次数用完。
   if (G.auto_buy && S.t >= S.next_buy - 1e-12) {
@@ -863,7 +996,7 @@ export function createRun(opts = {}) {
     enemy_hp: 0.0, enemy_is_boss: false, boss_elapsed: 0.0,
     max_zone: 1, boss_fails: 0, boss_fail_zones: {}, buys: 0, taps: 0, tap_damage_total: 0.0,
     skill_tiers: tiers, skill_ready: zeros8(), skill_until: zeros8(), skill_casts: zeros8(),
-    boss_time_bonus: 0.0,
+    boss_time_bonus: 0.0, heart: newHeart(),
     prestige_mult: opts.prestigeMult !== undefined ? opts.prestigeMult : Math.pow(DAO_MULT, daoLevel),
     prestige_count: prestigeCount, dao_level: daoLevel,
     wallet: opts.wallet === undefined ? 0 : opts.wallet,
@@ -931,7 +1064,7 @@ export function runFor(state, seconds = 0, opts = {}) {
 function offlineSummary(S) {
   let casts = 0;
   for (let i = 0; i < SKILL_COUNT; i++) casts += S.skill_casts[i];
-  const realm = realmFromZone(S.max_zone);
+  const realm = Math.max(0, Math.min(REALM_NAMES.length - 1, Math.floor(S.realm || 0)));
   return {
     t: S.t, max_zone: S.max_zone, z: S.z, realm, realm_name: REALM_NAMES[realm],
     chain_levels: S.chain_levels.slice(), chain_total: chainTotalLevels(S),
@@ -954,6 +1087,15 @@ function offlineSummary(S) {
  */
 export function advanceOffline(state, seconds, opts = {}) {
   if (typeof seconds !== "number" || !Number.isFinite(seconds) || seconds < 0) throw new RangeError("advanceOffline(state, seconds): seconds must be a finite number >= 0");
+  // 离线自动挂机绝不自动打/自动通过心魔副本：如正在挑战，离线前先退出（回到本世主战斗，不扣次数/资源）。
+  if (state.heart && state.heart.active) {
+    const hr = Math.min(REALMS.length, Math.max(0, Math.floor(state.realm || 0)) + 1);
+    state.heart.active = false;
+    state.heart.hp = 0.0;
+    state.heart.elapsed = 0.0;
+    state.heart.time_bonus = 0.0;
+    pushEvent(state, "heart_leave", { realm: hr, name: REALMS[hr - 1] ? REALMS[hr - 1].name : null, reason: "offline" });
+  }
   const level = Math.max(0, Math.min(SKILL_COUNT, Math.floor(state.offline_level || 0)));
   const ratePct = OFFLINE_RATES[level];
   const efficiency = opts.efficiency !== undefined ? opts.efficiency : ratePct / 100;
@@ -1064,6 +1206,7 @@ function resetRun(state, keepEvents) {
   state.max_zone = 1; state.boss_fails = 0; state.boss_fail_zones = {};
   state.buys = 0; state.taps = 0; state.tap_damage_total = 0.0;
   state.skill_ready = zeros8(); state.skill_until = zeros8(); state.skill_casts = zeros8(); state.boss_time_bonus = 0.0;
+  state.heart = newHeart();
   state.acc = 0.0; state.next_buy = G.buy_every; state.next_snapshot = snap;
   state.last_progress_t = 0.0; state.last_buy = null;
   state.log = [];
@@ -1177,6 +1320,20 @@ export function tapDamage(state) {
  */
 export function tapEnemy(state) {
   const dmg = tapDamage(state);
+  if (state.heart && state.heart.active) {
+    // 心魔副本：点剑只扣心魔自己的血；血量归零即完成升境（不给灵石/道果，不推进主战斗层数）。
+    state.heart.hp -= dmg;
+    state.taps = (state.taps || 0) + 1;
+    state.tap_damage_total = (state.tap_damage_total || 0) + dmg;
+    let heartWon = false;
+    if (state.heart.hp <= 0.0) heartWon = winHeart(state);
+    return {
+      ok: true, damage: dmg, killed: heartWon, reward: 0, enemy_hp: state.enemy_hp,
+      z: state.z, idx: state.idx, enemy_is_boss: state.enemy_is_boss,
+      heart_active: !!(state.heart && state.heart.active), heart_hp: state.heart ? state.heart.hp : 0,
+      heart_won: heartWon,
+    };
+  }
   state.enemy_hp -= dmg;
   state.taps = (state.taps || 0) + 1;
   state.tap_damage_total = (state.tap_damage_total || 0) + dmg;
@@ -1189,6 +1346,7 @@ export function tapEnemy(state) {
   return {
     ok: true, damage: dmg, killed, reward, enemy_hp: state.enemy_hp,
     z: state.z, idx: state.idx, enemy_is_boss: state.enemy_is_boss,
+    heart_active: false, heart_hp: 0, heart_won: false,
   };
 }
 
@@ -1227,25 +1385,25 @@ export function getSkills(state) {
 }
 
 /**
- * v0.9 境界里程碑进度（按本世最高层 max_zone）。
+ * 心魔版境界进度：realm 只由主动击败心魔晋升；max_zone 达到 need_zone 仅解锁挑战资格。
  * → {realm, name, max_zone, xp, realm_mult: 1.0, gain: 1.0, ascended, ascension_zone,
- *    next: null | {index, name, need_zone, remaining_zones, gain: 1.0}}
- *   next.index 是下一境界的 realm 索引（0 练气时 next.index=1 筑基）；remaining_zones = 还差多少层。
- *   到达 5000 层（飞升，realm=9）后 next=null、ascended=true。
- *   xp 仅作为 legacy 存档字段原样返回（不参与境界，也不参与战斗）；不再有 need/remaining 秒数。
+ *    next: null | {index, name, need_zone, remaining_zones, gain: 1.0, unlocked, zone_ready, heart_active}}
+ *   飞升（realm=9）后 next=null、ascended=true；xp 仅 legacy 字段。
  */
 export function getRealmInfo(state) {
   const maxZone = state.max_zone || 0;
-  const realm = realmFromZone(maxZone);
+  const realm = Math.max(0, Math.min(REALMS.length, Math.floor(state.realm || 0)));
   const nextRow = realm < REALMS.length ? REALMS[realm] : null;
   const next = nextRow === null ? null : {
     index: realm + 1, name: nextRow.name, need_zone: nextRow.need_zone,
     remaining_zones: Math.max(0, nextRow.need_zone - maxZone), gain: 1.0,
+    unlocked: maxZone >= nextRow.need_zone, zone_ready: maxZone >= nextRow.need_zone,
+    heart_active: !!(state.heart && state.heart.active),
   };
   return {
     realm, name: REALM_NAMES[realm], max_zone: maxZone, xp: state.xp,
     realm_mult: 1.0, gain: 1.0,
-    ascended: maxZone >= ASCENSION_ZONE, ascension_zone: ASCENSION_ZONE,
+    ascended: realm >= REALMS.length, ascension_zone: ASCENSION_ZONE,
     next,
   };
 }

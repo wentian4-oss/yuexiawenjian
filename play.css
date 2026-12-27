@@ -635,7 +635,7 @@ img { display: block; }
 }
 
 /* ───────────── 底部主按钮 ───────────── */
-.actionbar { flex: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.actionbar { flex: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
 .act {
   position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
   min-height: 54px; padding: 6px 3px 5px; border-radius: 14px; color: var(--paper);
@@ -659,6 +659,16 @@ img { display: block; }
 .act--fruit .act__ico { color: #3c2107; background: linear-gradient(145deg, #ffe0b8, #f5b56e); box-shadow: 0 0 10px rgba(245, 181, 110, .2); }
 .act--prestige { border-color: rgba(237, 96, 76, .35); }
 .act--prestige .act__ico { color: #3b130b; background: linear-gradient(145deg, #ffd0c2, #ed8a6c); box-shadow: 0 0 10px rgba(237, 96, 76, .2); }
+.act--heart { border-color: rgba(237, 96, 76, .42); background: linear-gradient(170deg, rgba(48, 18, 27, .94), rgba(16, 9, 19, .97)); }
+.act--heart .act__ico { color: #3b130b; background: linear-gradient(145deg, #ffe1c7, #ef9a7a); box-shadow: 0 0 10px rgba(237, 96, 76, .24); }
+.act--heart.is-on { border-color: rgba(255, 187, 131, .82); box-shadow: 0 0 16px rgba(237, 96, 76, .3), inset 0 0 18px rgba(237, 96, 76, .18); }
+.act--heart.is-on .act__ico { color: #2c0e0b; background: linear-gradient(145deg, #fff1cd, #f1a16f); }
+.act--heart.is-on .act__txt b { color: #ffe7c0; }
+.act--heart:not(.is-locked):not(.is-on) { animation: heartReady 1.8s ease-in-out infinite; }
+@keyframes heartReady {
+  0%, 100% { box-shadow: 0 8px 20px rgba(0, 0, 0, .3); }
+  50% { box-shadow: 0 0 18px rgba(245, 160, 120, .46), inset 0 0 14px rgba(237, 96, 76, .16); }
+}
 .act--auto.is-on { background: linear-gradient(170deg, rgba(18, 64, 70, .95), rgba(6, 29, 37, .97)); border-color: rgba(122, 244, 223, .5); }
 .act--auto.is-on .act__ico { background: linear-gradient(145deg, #d6fff7, var(--jade)); }
 .act--auto:not(.is-on) { background: rgba(6, 20, 30, .86); border-color: rgba(145, 179, 174, .24); }
@@ -675,6 +685,8 @@ img { display: block; }
 .act:disabled { cursor: not-allowed; }
 /* 三键等宽后：副标题略放大一号，保证「100层解锁 · 最高 99/100」不靠省略号 */
 .act__txt small { font-size: 9px; letter-spacing: 0; }
+.actionbar .act__txt b { font-size: 12.5px; }
+.actionbar .act__txt small { font-size: 8px; }
 
 /* ───────────── Toast ───────────── */
 .toast {
@@ -867,6 +879,30 @@ img { display: block; }
 .engine-error p { margin: 0; max-width: 32ch; font-size: 13px; line-height: 1.85; color: rgba(214, 238, 232, .82); }
 .engine-error code { padding: 2px 6px; border-radius: 5px; font-family: var(--num); font-size: 12px; color: var(--jade-soft); background: rgba(122, 244, 223, .08); }
 
+/* ───────────── 心魔试炼：最高层只开资格，亲手斩过才晋境 ───────────── */
+.realm-bar.is-heart i { background: linear-gradient(90deg, #b23d46, #ef7a70 68%, #ffd0a6); box-shadow: 0 0 12px rgba(237, 96, 76, .55); }
+.battle.is-heart .enemy-aura { background: radial-gradient(ellipse at center, #e06154 0%, rgba(237, 96, 76, 0) 68%); opacity: .5; }
+.battle.is-heart .enemy-art { max-width: 96%; filter: drop-shadow(0 0 24px rgba(255, 120, 94, .45)) drop-shadow(0 18px 22px rgba(0, 0, 0, .64)); }
+.battle.is-heart .enemy-name { color: #ffe9c9; text-shadow: 0 0 22px rgba(255, 120, 90, .62), 0 2px 8px rgba(0, 0, 0, .82); }
+.boss-line.is-heart { border-color: rgba(255, 160, 120, .68); background: rgba(60, 12, 19, .78); color: #fff1d8; }
+.boss-line.is-heart .boss-line__bar i { background: linear-gradient(90deg, rgba(190, 57, 60, .6), rgba(255, 184, 132, .38)); }
+.boss-line.is-heart .boss-line__tag { background: rgba(170, 46, 46, .48); border-color: rgba(255, 186, 140, .55); color: #ffe7be; }
+.heart-hero { margin-bottom: 9px; padding: 13px 12px 12px; border-radius: 15px; text-align: center; background: linear-gradient(145deg, rgba(68, 24, 36, .86), rgba(8, 24, 35, .9)); border: 1px solid rgba(243, 154, 118, .38); }
+.heart-hero.is-active { border-color: rgba(255, 189, 128, .68); box-shadow: 0 0 22px rgba(237, 96, 76, .2), inset 0 0 24px rgba(237, 96, 76, .13); }
+.heart-hero--done { border-color: rgba(245, 212, 146, .55); }
+.heart-hero__seal { display: grid; place-items: center; width: 46px; height: 46px; margin: 0 auto 6px; border-radius: 50%; border: 1px solid rgba(255, 204, 150, .6); background: radial-gradient(circle at 34% 28%, #782d3b, #1b111c 74%); font-family: var(--kai); font-size: 25px; color: #ffe3bf; box-shadow: 0 0 18px rgba(237, 96, 76, .28); }
+.heart-hero small { display: block; margin-bottom: 3px; font-size: 9.5px; letter-spacing: .1em; color: #e9b9a4; }
+.heart-hero b { display: block; margin: 0 0 4px; font-family: var(--kai); font-weight: 400; font-size: 23px; letter-spacing: .07em; color: #fff0d0; }
+.heart-hero p { margin: 0 auto; max-width: 34ch; font-size: 10.5px; line-height: 1.7; color: rgba(231, 224, 213, .86); }
+.heart-meter { margin: 0 0 9px; padding: 10px 12px; border-radius: 12px; background: rgba(6, 19, 30, .78); border: 1px solid rgba(247, 160, 125, .25); }
+.heart-meter > div:first-child { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 5px; }
+.heart-meter small { font-size: 9.5px; color: #e9b9a4; letter-spacing: .06em; }
+.heart-meter b { font-family: var(--num); font-size: 14px; color: #ffe4be; }
+.heart-meter p { margin: 5px 0 0; text-align: right; font-size: 10px; color: rgba(226, 224, 212, .8); }
+.heart-meter p b { color: #ffb996; }
+.heart-bar { height: 10px; border-radius: 99px; background: #1a1620; overflow: hidden; border: 1px solid rgba(255, 170, 135, .16); }
+.heart-bar i { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #9c313a, #ed6f69 64%, #ffc69b); box-shadow: 0 0 10px rgba(237, 96, 76, .6); transition: width .15s linear; }
+
 /* ───────────── 紧凑高度适配 ───────────── */
 @media (max-height: 800px) {
   .game { gap: 6px; padding-top: 8px; padding-bottom: 8px; }
@@ -965,6 +1001,17 @@ img { display: block; }
 .float-dmg--kill {
   font-family: var(--kai); font-size: 17px; font-weight: 700; letter-spacing: .04em; color: #fff3c4;
   text-shadow: 0 0 14px rgba(245, 212, 146, .95), 0 0 26px rgba(237, 96, 76, .55), 0 2px 4px rgba(0, 0, 0, .9);
+}
+.float-dmg--heartwin {
+  z-index: 7; top: 32%; font-family: var(--kai); font-size: 25px; font-weight: 700; letter-spacing: .08em;
+  color: #fff1c4; text-shadow: 0 0 18px rgba(255, 187, 131, .95), 0 0 34px rgba(237, 96, 76, .68), 0 2px 4px rgba(0, 0, 0, .92);
+  animation: heartWinFloat 1.2s cubic-bezier(.16, .7, .3, 1) forwards;
+}
+@keyframes heartWinFloat {
+  0% { opacity: 0; transform: translate(-50%, 5px) scale(.82); }
+  18% { opacity: 1; transform: translate(-50%, -7px) scale(1.06); }
+  72% { opacity: 1; }
+  100% { opacity: 0; transform: translate(-50%, -48px) scale(.98); }
 }
 .enemy-wrap.is-kill .enemy-art { filter: brightness(1.7) saturate(.65) drop-shadow(0 0 24px rgba(245, 212, 146, .55)) !important; animation: enemyKilled .34s ease-out both; }
 @keyframes enemyKilled {

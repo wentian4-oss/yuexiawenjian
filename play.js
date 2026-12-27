@@ -17,7 +17,7 @@
 
   /* ───────────────────────── 常量与妖兽池 ───────────────────────── */
   var LS_KEY = 'yuexiawenjian.play.v1';
-  var SAVE_VERSION = 5; // v5（v0.9 规则）：境界改为按本世最高层的里程碑（练气→…→飞升 5000 层），只作称号/通关证明、不给倍率；旧 v4 及更早存档不兼容，载入时归档重开
+var SAVE_VERSION = 5; // v5（v0.9 规则）：最高层只解锁下一境「心魔」挑战，击败心魔才晋境（不给倍率）；旧 v4 及更早存档不兼容，载入时归档重开
   var ARCHIVE_KEY = LS_KEY + '.archive';
   var SAVE_EVERY_MS = 6000;
   var RENDER_MS = 120;
@@ -81,7 +81,9 @@
     speed2Allowed: null,
     speed3Allowed: null,
     prestigeAllowed: null,
-    fruitAllowed: null
+    fruitAllowed: null,
+    heartReady: null,
+    heartActive: null
   };
   var chainRefs = null;
   var skillRefs = [];
@@ -200,7 +202,7 @@
     return typeof E.fruitUnlocked === 'function' ? !!E.fruitUnlocked(state) : ((state.prestige_count || 0) >= gateFruitPrestiges());
   }
 
-  /* ───────────── v0.9 境界里程碑（按本世最高层 max_zone；只作称号与通关证明，不给属性倍率） ───────────── */
+  /* ───────────── 心魔版境界：最高层只解锁挑战资格，击败心魔才晋升；仍无属性倍率 ───────────── */
   function ascensionZone() {
     return typeof E.ASCENSION_ZONE === 'number' ? E.ASCENSION_ZONE : 5000;
   }
@@ -208,9 +210,10 @@
     var n = String(name || '练气');
     return n === '飞升' ? '飞升' : n + '期';
   }
-  // 统一读取引擎 getRealmInfo(state)：不自己算境界，只把里程碑换算成进度条与文案。
+  // 统一读取引擎 getRealmInfo / getHeartInfo：只换算进度条与文案，不自己复制规则。
   function readRealm() {
     var info = E.getRealmInfo(state);
+    var heart = E.getHeartInfo(state);
     var maxZone = Math.max(0, Math.floor(Number(state.max_zone) || 0));
     var goal = (typeof info.ascension_zone === 'number') ? info.ascension_zone : ascensionZone();
     var nx = info.next || null;
@@ -218,7 +221,7 @@
     if (nx) {
       var needZone = (typeof nx.need_zone === 'number') ? nx.need_zone : ((typeof nx.zone === 'number') ? nx.zone : goal);
       var remaining = (typeof nx.remaining_zones === 'number') ? nx.remaining_zones : Math.max(0, needZone - maxZone);
-      next = { index: nx.index, name: nx.name, needZone: needZone, remaining: Math.max(0, remaining) };
+      next = { index: nx.index, name: nx.name, needZone: needZone, remaining: Math.max(0, remaining), unlocked: !!nx.unlocked };
     }
     // 当前境界的起算层：已达成列表中最后一项的里程碑层数（练气从 0 层起算）。
     var list = Array.isArray(E.REALMS) ? E.REALMS : [];
@@ -229,7 +232,7 @@
       if (typeof cur.zone === 'number') startZone = cur.zone;
       else if (typeof cur.need_zone === 'number') startZone = cur.need_zone;
     }
-    var ascended = !!info.ascended || !next || maxZone >= goal;
+    var ascended = !!info.ascended;
     var pct = 100;
     if (next && !ascended) {
       var span = Math.max(1, next.needZone - startZone);
@@ -237,7 +240,8 @@
     }
     return {
       realm: realmIndex, name: info.name || '练气', next: next, goal: goal,
-      maxZone: maxZone, startZone: startZone, pct: pct, ascended: ascended
+      maxZone: maxZone, startZone: startZone, pct: pct, ascended: ascended,
+      heart: heart, unlocked: !!(next && maxZone >= next.needZone)
     };
   }
   // 任何低于 30 层（含新局、旧档恢复、转世后回到第 1 层）的状态都不能带着自动购买：强制关闭。
@@ -424,18 +428,33 @@
     } catch (err) {}
     setText($('stageHint'), '点按试剑 · 每剑 ' + fmtTap(tapNow));
 
-    // v0.9 境界进度：只按本世最高层 max_zone 的里程碑推进，不再是挂机时间/修为，也不给任何倍率。
+    // 心魔版境界：最高层只解锁挑战资格；击败心魔才晋升。进行中心魔战时，把这一条进度条切成心魔气血与剩余时间。
+    var hi = info.heart || E.getHeartInfo(state);
     var pct = info.pct, realmText, realmTitle, realmAria;
-    if (!info.ascended && info.next) {
-      realmText = '距下一境还差 ' + fmtInt(info.next.remaining) + ' 层 · ' + info.next.name;
-      realmTitle = '下一境「' + info.next.name + '」：最高层达 ' + fmtInt(info.next.needZone) + ' 层（当前最高 ' + fmtInt(info.maxZone) +
-        ' 层，距下一境还差 ' + fmtInt(info.next.remaining) + ' 层）。境界按本世最高层晋升，只作称号与通关证明，不提供属性倍率。';
-      realmAria = '距下一境' + info.next.name + '还差 ' + fmtInt(info.next.remaining) + ' 层';
+    if (hi.active) {
+      pct = hi.max_hp > 0 ? clamp(hi.hp / hi.max_hp * 100, 0, 100) : 0;
+      realmText = '心魔战 · ' + hi.next_name + ' · 剩 ' + fmtSec(hi.remaining, 1) + ' 秒';
+      realmTitle = '心魔试炼进行中：在限时 ' + fmtSec(hi.limit, 1) + ' 秒内击败「' + hi.next_name + '」心魔，即可晋入' +
+        realmLabel(hi.next_name) + '。超时只记一次失败、退回主战斗，不扣任何资源；限时可被「光阴逆流」延长。';
+      realmAria = '心魔试炼进行中，' + hi.next_name + '心魔气血 ' + fmt(hi.hp) + ' / ' + fmt(hi.max_hp) + '，剩余 ' + fmtSec(hi.remaining, 1) + ' 秒';
+    } else if (!info.ascended && info.next) {
+      if (info.next.unlocked) {
+        pct = 100;
+        realmText = '心魔已现 · 点「心魔」挑战' + info.next.name;
+        realmTitle = '最高层已达 ' + fmtInt(info.next.needZone) + ' 层，解锁「' + info.next.name + '」心魔试炼。点底部「心魔」查看并由你亲手选择是否挑战；击败它才会晋入' +
+          realmLabel(info.next.name) + '。境界只作称号与通关证明，不提供属性倍率。';
+        realmAria = '已达心魔门槛，可挑战' + info.next.name + '心魔';
+      } else {
+        realmText = '距心魔门槛还差 ' + fmtInt(info.next.remaining) + ' 层 · ' + info.next.name;
+        realmTitle = '下一境「' + info.next.name + '」：最高层达到 ' + fmtInt(info.next.needZone) + ' 层只解锁心魔挑战（当前最高 ' +
+          fmtInt(info.maxZone) + ' 层，还差 ' + fmtInt(info.next.remaining) + ' 层）；击败心魔后才晋升。境界只作称号与通关证明，不提供属性倍率。';
+        realmAria = '距' + info.next.name + '心魔门槛还差 ' + fmtInt(info.next.remaining) + ' 层';
+      }
     } else {
       pct = 100;
       realmText = '已至飞升 · 最高 ' + fmtInt(info.maxZone) + ' 层';
-      realmTitle = '已至飞升线（' + fmtInt(info.goal) + ' 层）：本世飞升里程碑已达成，本世圆满。不会自动转世，仍可自行决定何时转世。';
-      realmAria = '已至飞升线 ' + fmtInt(info.goal) + ' 层，本世飞升里程碑已达成';
+      realmTitle = '已至飞升（' + fmtInt(info.goal) + ' 层）：飞升心魔已被击败，本世圆满。不会自动转世，仍可自行决定何时转世。';
+      realmAria = '已至飞升，本世九重心魔已伏';
     }
     var bar = $('realmBar');
     setText($('realmText'), realmText);
@@ -452,6 +471,9 @@
     row.dataset.goalZone = String(info.goal);
     row.dataset.maxZone = String(info.maxZone);
     row.dataset.ascended = info.ascended ? 'true' : 'false';
+    row.dataset.heartActive = hi.active ? 'true' : 'false';
+    row.dataset.heartUnlocked = hi.unlocked ? 'true' : 'false';
+    bar.classList.toggle('is-heart', !!hi.active);
     var badge = $('realmBadge');
     badge.dataset.realm = info.name;
     badge.classList.toggle('is-ascended', info.ascended);
@@ -491,24 +513,27 @@
 
   function renderEnemy() {
     var beast = BEAST_MAP[meta.bag.currentId] || BEASTS[0];
-    var isBoss = !!state.enemy_is_boss;
+    var hi = E.getHeartInfo(state);
+    var heartOn = !!hi.active;
+    var isBoss = heartOn || !!state.enemy_is_boss;
     var battle = $('battle');
     var enKind = $('enemyKind');
     battle.style.setProperty('--tone', beast.tone);
     battle.classList.toggle('is-boss', isBoss);
-    enKind.textContent = isBoss ? '妖王 · 暗红加冕' : '普通妖兽 · 本色';
+    battle.classList.toggle('is-heart', heartOn);
+    enKind.textContent = heartOn ? '心魔试炼 · 暗红加冕' : (isBoss ? '妖王 · 暗红加冕' : '普通妖兽 · 本色');
     enKind.classList.toggle('chip--boss', isBoss);
     var mpz = (state.settings && state.settings.mobs_per_zone) || 10;
-    setText($('slotChip'), '本层第 ' + (state.idx + 1) + ' / ' + mpz + ' 只');
-    setText($('enemyName'), beast.name + (isBoss ? ' · 妖王' : ''));
-    setText($('enemyTitle'), (isBoss ? '暗红加冕 · ' : '') + beast.title);
+    setText($('slotChip'), heartOn ? '心魔副本 · 第 ' + hi.next_index + ' 重' : ('本层第 ' + (state.idx + 1) + ' / ' + mpz + ' 只'));
+    setText($('enemyName'), heartOn ? ('心魔 · ' + hi.next_name) : (beast.name + (isBoss ? ' · 妖王' : '')));
+    setText($('enemyTitle'), heartOn ? ('击败心魔，晋入' + realmLabel(hi.next_name)) : ((isBoss ? '暗红加冕 · ' : '') + beast.title));
 
-    var artKey = beast.id + '|' + (isBoss ? 'boss' : 'normal');
+    var artKey = beast.id + '|' + ((heartOn || state.enemy_is_boss) ? 'boss' : 'normal') + (heartOn ? '|heart' : '');
     var img = $('enemyArt');
     var wrap = $('enemyWrap');
     if (prev.artKey !== artKey) {
-      img.src = (isBoss ? 'assets/bosses/' : 'assets/bestiary/') + beast.id + '.svg';
-      img.alt = beast.name + (isBoss ? ' · 暗红加冕妖王形态' : ' · 本色形态正面像');
+      img.src = ((heartOn || state.enemy_is_boss) ? 'assets/bosses/' : 'assets/bestiary/') + beast.id + '.svg';
+      img.alt = heartOn ? (hi.next_name + '心魔 · 暗红加冕妖王形态') : (beast.name + (isBoss ? ' · 暗红加冕妖王形态' : ' · 本色形态正面像'));
       wrap.classList.remove('is-enter');
       void wrap.offsetWidth;
       wrap.classList.add('is-enter');
@@ -516,8 +541,8 @@
     }
 
     // 敌人血条
-    var maxHp = E.enemyMaxHp(state);
-    var hp = clamp(state.enemy_hp, 0, maxHp);
+    var maxHp = heartOn ? hi.max_hp : E.enemyMaxHp(state);
+    var hp = heartOn ? clamp(hi.hp, 0, maxHp) : clamp(state.enemy_hp, 0, maxHp);
     var hpPct = maxHp > 0 ? hp / maxHp * 100 : 0;
     $('enemyHpFill').style.width = hpPct.toFixed(1) + '%';
     $('enemyHpBar').setAttribute('aria-valuenow', String(Math.round(hpPct)));
@@ -530,9 +555,21 @@
     var fill = $('bossTimeFill');
     var timerBase = (state.settings && state.settings.boss_timer) || 30;
     var bonus = state.boss_time_bonus || 0;
-    if (isBoss) {
+    if (heartOn) {
+      var heartLimit = hi.limit;
+      var heartRemain = Math.max(0, hi.remaining);
+      line.classList.add('is-boss');
+      line.classList.add('is-heart');
+      tag.hidden = false;
+      setText(tag, hi.time_bonus > 0 ? '心魔试炼 · 逆流加时' : '心魔试炼');
+      $('bossText').innerHTML = '心魔限时 <b>' + fmtSec(heartRemain, 1) + ' 秒</b> / ' + fmtSec(heartLimit, heartLimit % 1 ? 1 : 0) + ' 秒 · 击败后晋入' + realmLabel(hi.next_name);
+      fill.style.width = clamp(heartRemain / Math.max(1, heartLimit) * 100, 0, 100).toFixed(1) + '%';
+      line.setAttribute('aria-label', '心魔试炼限时 ' + fmtSec(heartLimit, 1) + ' 秒，剩余 ' + fmtSec(heartRemain, 1) + ' 秒');
+      line.setAttribute('role', 'timer');
+    } else if (isBoss) {
       var limit = timerBase + bonus;
       var remain = Math.max(0, limit - (state.boss_elapsed || 0));
+      line.classList.remove('is-heart');
       line.classList.add('is-boss');
       tag.hidden = false;
       setText(tag, bonus > 0 ? '妖王降世 · 逆流加时' : '妖王降世');
@@ -544,6 +581,7 @@
     } else {
       var left = Math.max(0, mpz - (state.idx + 1));
       line.classList.remove('is-boss');
+      line.classList.remove('is-heart');
       tag.hidden = true;
       $('bossText').textContent = left > 0
         ? '本层进度 ' + (state.idx + 1) + ' / ' + mpz + ' · 距妖王还有 ' + left + ' 只'
@@ -725,6 +763,45 @@
         ? '自动购买百技能链：已开启。引擎按收益在已解锁式中择一购买，或攒灵石把前沿式升到 10 级以整包解锁下一式。点击关闭，改为手动购买。'
         : '自动购买百技能链：已关闭。点击开启，由引擎按收益自动购买已解锁的技能，并攒灵石解锁前沿式。'));
 
+    /* 心魔：#4 位；最高层达标只解锁挑战资格，玩家点「心魔」亲手选择是否开战 */
+    var hi = E.getHeartInfo(state);
+    var hb = $('btnHeart');
+    var heartReady = hi.unlocked && !hi.done && !hi.active;
+    var heartSubText, heartTitleText, heartAriaText;
+    if (hi.active) {
+      heartTitleText = '心魔 · 激战中';
+      heartSubText = hi.next_name + ' · 剩 ' + fmtSec(hi.remaining, 1) + ' 秒';
+      heartAriaText = '心魔试炼进行中，' + hi.next_name + '心魔，剩余 ' + fmtSec(hi.remaining, 1) + ' 秒。点击查看并选择继续或暂退。';
+    } else if (hi.done) {
+      heartTitleText = '心魔 · 已圆满';
+      heartSubText = '九重已过 · 已至飞升';
+      heartAriaText = '心魔试炼已全部通过，已至飞升。';
+    } else if (heartReady) {
+      heartTitleText = '心魔 · 可战';
+      heartSubText = hi.next_name + ' · 点击挑战';
+      heartAriaText = '心魔试炼已开启：可挑战' + hi.next_name + '心魔，击败后晋入' + realmLabel(hi.next_name) + '。由你选择是否开战。';
+    } else {
+      heartTitleText = '心魔 · 未启';
+      heartSubText = hi.need_zone + '层开启 · 最高 ' + fmtInt(state.max_zone) + '/' + hi.need_zone;
+      heartAriaText = '心魔试炼未开启：最高层达到 ' + hi.need_zone + ' 层后开放。当前最高 ' + fmtInt(state.max_zone) + ' 层。';
+    }
+    if (hb) {
+      setText($('heartTitle'), heartTitleText);
+      setText($('heartSub'), heartSubText);
+      var heartClickable = hi.active || heartReady;
+      hb.disabled = !heartClickable;
+      hb.classList.toggle('is-locked', !heartClickable);
+      hb.classList.toggle('is-on', !!hi.active);
+      hb.setAttribute('aria-disabled', heartClickable ? 'false' : 'true');
+      hb.setAttribute('aria-label', heartAriaText);
+      hb.title = heartAriaText;
+    }
+    if (prev.heartReady === false && heartReady && !prev.heartActive && modalMode !== 'heart') {
+      toast('最高层达 ' + hi.need_zone + ' 层：心魔试炼已开启，点底部「心魔」由你亲手挑战；击败后晋入' + realmLabel(hi.next_name) + '。', 'good');
+    }
+    prev.heartReady = heartReady;
+    prev.heartActive = !!hi.active;
+
     // 跨过门限的那一刻给一声提示（只提示，绝不替玩家打开自动购买）
     if (prev.autoAllowed === false && canAuto) toast('最高层达 ' + gateAutoZone() + ' 层：自动购买已解锁。是否开启由你决定，点底部「自动」即可。', 'good');
     if (prev.prestigeAllowed === false && canPrestige) toast('最高层达 ' + gatePrestigeZone() + ' 层：转世已解锁，可点底部「转世」查看结算。', 'good');
@@ -818,13 +895,12 @@
       var ev = events[i];
       if (ev.type === 'cast') {
         lastCast = ev;
-      } else if (ev.type === 'realm') {
-        var evZone = (typeof ev.max_zone === 'number') ? ev.max_zone : state.max_zone;
-        if (ev.name === '飞升' || evZone >= ascensionZone()) {
-          toast('飞升里程碑达成 · 最高层已至 ' + fmtInt(evZone) + ' 层！此世圆满。境界只作称号与通关证明，不会自动转世。', 'good');
-        } else {
-          toast('境界晋升 · 踏入' + realmLabel(ev.name) + '（最高 ' + fmtInt(evZone) + ' 层）。境界只作称号与通关证明，不提供属性倍率。', 'good');
-        }
+      } else if (ev.type === 'heart_win') {
+        toast('心魔伏诛 · 境界晋升为' + realmLabel(ev.name) + '！这是你亲手斩出来的境界；只作称号与通关证明，不提供属性倍率。', 'good', true);
+        saveGame('heart-win');
+      } else if (ev.type === 'heart_timeout') {
+        toast('心魔试炼超时，未晋境。退回原战斗，不扣灵石、道果或层数；调强百技能链、开好神通后点「心魔」可再战。', 'warn', true);
+        saveGame('heart-timeout');
       } else if (ev.type === 'boss_timeout') {
         toast('妖王限时耗尽！退回第 ' + fmtInt(state.z) + ' 层起点重打，同一只妖王不换。', 'warn');
       }
@@ -837,8 +913,17 @@
   /* ───────────────────────── 自动伤害：按真实扣血汇总，每 0.5 秒飘一次 ─────────────────────────
    * 引擎没有“普攻”事件，所以从 stepRun 前后的妖怪气血差 + kill 事件还原本轮挂机伤害。
    * 不增加引擎状态/事件，避免只为显示而改动被对拍锁死的战斗规则。 */
-  function autoDamageFromStep(hpBefore, events) {
-    if (!state || !(hpBefore > 0) || !events) return 0;
+  function autoDamageFromStep(hpBefore, events, heartHpBefore) {
+    if (!state || !events) return 0;
+    // 心魔战：主战斗血量冻结，自动挂机伤害来自心魔自己的气血差。
+    if (heartHpBefore !== undefined && heartHpBefore !== null) {
+      for (var h = 0; h < events.length; h++) if (events[h].type === 'heart_timeout') return 0;
+      if (state.heart && state.heart.active) {
+        return Math.max(0, Number(heartHpBefore) - Math.max(0, Number(state.heart.hp) || 0));
+      }
+      return Math.max(0, Number(heartHpBefore) || 0); // 这一轮击败了心魔：显示到血尽为止的真实有效伤害
+    }
+    if (!(hpBefore > 0)) return 0;
     var kills = [];
     for (var i = 0; i < events.length; i++) {
       if (events[i].type === 'boss_timeout') return 0; // 超时重置满血会掩盖本帧真实扣血，宁可不飘
@@ -1011,6 +1096,7 @@
     opts = opts || {};
     var c;
     if (mode === 'help') c = contentHelp();
+    else if (mode === 'heart') c = contentHeart();
     else if (mode === 'chain') c = contentChain(opts);
     else if (mode === 'fruit') c = contentFruit(opts);
     else if (mode === 'prestige-confirm') c = contentPrestigeConfirm();
@@ -1029,6 +1115,77 @@
     }
   }
 
+  /* ───── 心魔副本：最高层只给挑战资格；玩家亲手开场、亲手退场；击败才晋境（不给灵石/道果） ───── */
+  function contentHeart() {
+    var hi = E.getHeartInfo(state);
+    var timer = (state.settings && state.settings.boss_timer) || 30;
+    var closeBtn = '<button class="btn btn--gold" id="modalPrimary" type="button" data-action="close">回去修行</button>';
+    if (hi.done) {
+      return {
+        kicker: '心魔 · 九重尽破',
+        title: '心魔已伏 · 本世圆满',
+        sub: '九重心魔尽数伏诛，已至飞升。',
+        body: '<div class="heart-hero heart-hero--done"><span class="heart-hero__seal" aria-hidden="true">破</span>' +
+          '<small>练气 → 筑基 → 金丹 → 元婴 → 化神 → 炼虚 → 合体 → 大乘 → 渡劫 → 飞升</small>' +
+          '<b>此世九重，皆是亲手斩过</b><p>境界只作称号与通关证明，不提供任何属性倍率。本世仍可继续推层或转世；转世后境界重新从练气期开始，心魔也要重新挑战。</p></div>' +
+          '<p class="offline-foot">此页只是查看。心魔完成后不再需要也不可再战；去留由你决定。</p>',
+        actions: closeBtn
+      };
+    }
+    var nm = hi.next_name || '';
+    var subName = realmLabel(nm);
+    var zoneLine = hi.unlocked ? '已达门槛（最高 ' + fmtInt(state.max_zone) + ' / ' + fmtInt(hi.need_zone) + ' 层）' : '尚未达标（最高 ' + fmtInt(state.max_zone) + ' / ' + fmtInt(hi.need_zone) + ' 层）';
+    var pct = hi.active && hi.max_hp > 0 ? clamp(hi.hp / hi.max_hp * 100, 0, 100) : 0;
+    var hero = '<div class="heart-hero' + (hi.active ? ' is-active' : '') + '">' +
+      '<span class="heart-hero__seal" aria-hidden="true">魇</span>' +
+      '<small>心魔试炼 · 第 ' + hi.next_index + ' 重 · 晋入' + subName + '</small>' +
+      '<b>' + (hi.active ? ('心魔 · ' + nm) : (hi.unlocked ? ('心魔已现 · 可战' + nm) : ('心魔未现 · 尚需登临 ' + fmtInt(hi.need_zone) + ' 层'))) + '</b>' +
+      '<p>' + (hi.active
+        ? '试炼进行中：主战斗与妖王计时已冻结，击败它便晋入' + subName + '；超时或暂退只回到原战斗，不扣层数、灵石或道果。'
+        : (hi.unlocked
+          ? '最高层已达门槛。是否挑战由你亲手选择：点下方开战后，心魔以暗红加冕妖王现世；心魔气血来自 ' + fmtInt(hi.need_zone) + ' 层妖王的血量。'
+          : '通关最高层达标只解锁挑战资格，不会自动晋境。继续推层到 ' + fmtInt(hi.need_zone) + ' 层，再回来亲手挑战心魔。')) + '</p>' +
+      '</div>';
+    if (hi.active) {
+      hero += '<div class="heart-meter"><div><small>心魔气血</small><b>' + fmt(hi.hp) + ' / ' + fmt(hi.max_hp) + '</b></div>' +
+        '<div class="heart-bar" role="progressbar" aria-label="心魔气血" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + Math.round(pct) + '"><i style="width:' + pct.toFixed(1) + '%"></i></div>' +
+        '<p>剩余 <b>' + fmtSec(hi.remaining, 1) + ' 秒</b> / 限时 ' + fmtSec(hi.limit, 1) + ' 秒' + (hi.time_bonus > 0 ? ' · 逆流加时 +' + fmtSec(hi.time_bonus, 1) + 's' : '') + '</p></div>';
+    }
+    hero += '<div class="result-grid">' +
+      '<div><small>当前境界</small><b>' + realmLabel(hi.realm === 0 ? '练气' : (E.REALM_NAMES[hi.realm] || '')) + '</b><span>仍需你亲手斩过心魔</span></div>' +
+      '<div><small>下一境界</small><b class="gold">' + subName + '</b><span>' + (hi.unlocked ? '挑战资格已解锁' : '还差 ' + fmtInt(hi.remaining_zones) + ' 层解锁') + '</span></div>' +
+      '<div><small>心魔门槛</small><b>' + fmtInt(hi.need_zone) + ' 层</b><span>' + zoneLine + '</span></div>' +
+      '<div><small>心魔气血 / 限时</small><b>' + fmt(hi.max_hp) + ' / ' + fmtSec(timer, 0) + ' 秒</b><span>与同层妖王同血同限时</span></div>' +
+      '<div><small>本世试炼失败</small><b>' + fmtInt(hi.fails) + ' 次</b><span>超时不扣资源，可再战</span></div>' +
+      '<div><small>通关奖励</small><b>境界晋升</b><span>不另给灵石或道果</span></div>' +
+      '</div>';
+    hero += '<div class="report-card" style="margin-bottom:8px"><h3>心魔试炼规则<small>由你亲手开战，绝不自动通过</small></h3><ul>' +
+      '<li>心魔以你当前所在位置的暗红加冕妖王形态现世（立绘与名号随当前妖兽）。</li>' +
+      '<li>开战后主战斗冻结；试炼限时与妖王同为 ' + fmtSec(timer, 0) + ' 秒，「光阴逆流」的加时也会加给心魔战。</li>' +
+      '<li>击败即晋入' + subName + '，并继续原主战斗；不给灵石或道果，也不自动推进层数。</li>' +
+      '<li>超时只记一次失败（不扣资源）并自动退出；也可主动「暂退试炼」，同样不扣层数。</li>' +
+      '<li>离线或切到后台不会替你打心魔，也不会自动通关；回来后仍在原战斗。</li>' +
+      '<li>转世后本世境界回到练气期，九重心魔须在新一世重新挑战；已获得的先天道体等不受影响。</li>' +
+      '</ul></div>';
+    var actions;
+    if (hi.active) {
+      actions = '<button class="btn btn--ghost" id="btnHeartRetreat" type="button" data-action="heart-retreat">暂退心魔</button>' +
+        '<button class="btn btn--gold" id="modalPrimary" type="button" data-action="close">继续心魔战</button>';
+    } else if (hi.unlocked) {
+      actions = '<button class="btn btn--ghost" id="modalSecondary" type="button" data-action="close">再等等</button>' +
+        '<button class="btn btn--gold" id="btnHeartStart" type="button" data-action="heart-start">挑战心魔 · ' + nm + '</button>';
+    } else {
+      actions = closeBtn;
+    }
+    return {
+      kicker: hi.active ? '心魔 · 试炼中' : '心魔 · 试炼未启/可战',
+      title: hi.active ? ('心魔试炼 · ' + subName) : (hi.unlocked ? ('斩心魔，登' + subName) : '心魔未现'),
+      sub: hi.active ? '心魔气血归零便晋境。也可以暂退，主战斗会原样等你回来。'
+        : (hi.unlocked ? '门槛已达，是否挑战由你亲手决定。' : '最高层到 ' + fmtInt(hi.need_zone) + ' 层解锁挑战资格；击败心魔才晋入' + subName + '。'),
+      body: hero, actions: actions
+    };
+  }
+
   function contentHelp() {
     return {
       kicker: '手记 · 玩法与存档',
@@ -1042,9 +1199,9 @@
           '<li><b>八神通 · 自动施放（默认关闭）</b><span>每完成一次转世解锁一尊：1 转剑开天门、2 转追星赶月……「八神通」标题旁的「自动施放」开关默认关闭，点一下开启。开启后满足条件与冷却就会自动出手，无需手动；关掉则不再自动施放（已生效的增益持续到结束）。四转「金刚裂甲」令妖易伤，五转「回灵诀」瞬得一笔灵石。点神通槽可看当前效果、冷却与累计施放。</span></li>' +
           '<li><b>战斗倍速 · 右上角</b><span>右上角可选 1× / 2× / 3×。1× 常开；首世最高层达到 10 层解锁 2×，达到 50 层解锁 3×；完成首次转世后 2× 与 3× 永久解锁，之后新一世开局就能用。倍速会同时加快战斗、神通冷却与自动购买的游戏进程；离线收益仍只按真实离开时间 × 离线效率结算，不乘倍速。转世后最高层清零，但首次转世后倍速不再重新上锁（境界只看最高层里程碑，倍速不会让境界提前晋升）。</span></li>' +
           '<li><b>每层十只 · 第十只妖王</b><span>普通与妖王从同一 15 只妖兽池按袋抽选，每层只抽一次；「袋」的进度随存档保存。妖王限时 30 秒（「光阴逆流」可加时）；超时记一次妖王超时，并从本层第 1 只重打，妖王不换。</span></li>' +
-          '<li><b>境界 · 里程碑 · 5000 层飞升</b><span>境界只按本世最高层晋升，不靠挂机时长，也不提供任何属性倍率：练气（起步）→ 筑基（最高 20 层）→ 金丹（50）→ 元婴（100）→ 化神（200）→ 炼虚（350）→ 合体（500）→ 大乘（700）→ 渡劫（900）→ 飞升（5000）。HUD 进度条显示「距下一境还差 N 层」，只随本世最高层变化；境界只作称号与通关证明，真正让你变强的是百技能链、神通与道果阁。本世总目标是第 5000 层飞升线：到达后显示飞升里程碑、本世圆满，不会自动转世，也没有更多后续仙阶；转世仍在 100 层开放，由你决定何时转世。</span></li>' +
-          '<li><b>转世 · 道果 · 道果阁</b><span>最高层达到 100 层后「转世」才开放（到达 5000 层飞升线也不会自动转世）；完成首次转世后「道果阁」才开放。转世按最高层结算先天道果并解锁下一尊神通；层数、灵石与百技能链归零，境界随本世最高层清零而回到练气期并重新攀登（境界不带倍率）。道果不会自动花用，全部保留：进道果阁，由你亲手选择提升先天道体（全属性）、已解锁神通升阶或离线效率，每一项都要你自己决定。</span></li>' +
-          '<li><b>离线与存档</b><span>进度每 6 秒及关键操作时写入本机浏览器。回到页面时调用引擎离线结算：真实离开时间 × 当前离线效率，12 小时封顶，并展示报告。v0.9 规则改版后，旧规则存档（v4 及更早、按挂机时长推演境界的旧口径）不再兼容：原文会归档备份并自动重开新一世，新局仍走新手引导。本轮装备暂隐，不提供加成。</span></li>' +
+          '<li><b>境界 · 心魔试炼 · 5000 层飞升</b><span>最高层只解锁下一境的「心魔」挑战，不会自动晋境。九重心魔门槛：筑基（最高 30 层）→ 金丹（80）→ 元婴（150）→ 化神（250）→ 炼虚（400）→ 合体（600）→ 大乘（900）→ 渡劫（1300）→ 飞升（5000）。达标后点底部「心魔」亲手开战：心魔与你当前的暗红加冕妖王同血，同为 30 秒限时（「光阴逆流」可加时），击败即晋入下一境；超时记一次心魔失败并退回原战斗，不扣灵石、道果或层数；中途暂退不算失败。境界只作称号与通关证明，不提供属性倍率；真正让你变强的是百技能链、神通与道果阁。到达 5000 层后仍须亲手击败飞升心魔，才算本世圆满；不会自动转世。</span></li>' +
+          '<li><b>转世 · 道果 · 道果阁</b><span>最高层达到 100 层后「转世」才开放（到达 5000 层飞升线也不会自动转世）；完成首次转世后「道果阁」才开放。转世按最高层结算先天道果并解锁下一尊神通；层数、灵石与百技能链归零，本世境界回到练气期，九重心魔须在新一世重新挑战（境界不带倍率）。道果不会自动花用，全部保留：进道果阁，由你亲手选择提升先天道体（全属性）、已解锁神通升阶或离线效率，每一项都要你自己决定。</span></li>' +
+          '<li><b>离线与存档</b><span>进度每 6 秒及关键操作时写入本机浏览器。回到页面时调用引擎离线结算：真实离开时间 × 当前离线效率，12 小时封顶，并展示报告。离线期间不会替你打心魔，进行中的心魔试炼会先取消（不记失败），回到主战斗后再由你亲手重开。旧规则存档（v4 及更早、按挂机时长推演境界）不再兼容：原文会归档备份并自动重开新一世。心魔版更新前留下的同版旧档没有心魔战绩，本世境界回到练气期、其余层数与资源保留。本轮装备暂隐，不提供加成。</span></li>' +
         '</ul>' +
         '<div class="danger-zone"><div><b>重置存档（重新开始）</b><p>清空本机这份存档，回到第 1 层、0 转的新一世；不可撤销。</p></div>' +
         '<button class="btn btn--danger btn--sm" id="btnResetRequest" type="button" data-action="reset-request">重置存档</button></div>',
@@ -1268,15 +1425,17 @@
       '<span>第 ' + fmtInt(q.prestige_count_before) + ' 转 → 第 ' + fmtInt(q.prestige_count_after) + ' 转</span></div>';
     body += '<p class="modal-lead">当前最高 <b>' + fmtInt(realmNow.maxZone) + '</b> 层，境界 <b>' + realmLabel(realmNow.name) + '</b>。' +
       (realmNow.ascended
-        ? '本世已达成 <b>' + fmtInt(realmNow.goal) + ' 层飞升里程碑</b>；转世后新一世仍需从第 1 层重新攀登。'
-        : '本世尚未到达 ' + fmtInt(realmNow.goal) + ' 层飞升线（距飞升线还差 ' + fmtInt(Math.max(0, realmNow.goal - realmNow.maxZone)) + ' 层）；转世后新一世从第 1 层重新攀登。') +
-      '境界只作称号与通关证明，不提供属性倍率。本世总目标 5000 层飞升，到达后只授予飞升里程碑、不会自动转世；转世仍 100 层开放，由你亲自确认。</p>';
+        ? '本世已亲手击败飞升心魔，已至飞升；转世后新一世仍需从第 1 层重新攀登，并重新挑战九重心魔。'
+        : (realmNow.maxZone >= realmNow.goal
+          ? '本世最高层已达 <b>' + fmtInt(realmNow.goal) + ' 层飞升线</b>，但尚未击败飞升心魔；最高层只解锁挑战资格，可点底部「心魔」亲手完成试炼。'
+          : '本世尚未到达 ' + fmtInt(realmNow.goal) + ' 层飞升线（距飞升线还差 ' + fmtInt(Math.max(0, realmNow.goal - realmNow.maxZone)) + ' 层）；转世后新一世从第 1 层重新攀登。')) +
+      '境界只作称号与通关证明，不提供属性倍率；最高层达标只开启心魔挑战，击败后才晋境。到达 5000 层不会自动转世；转世仍 100 层开放，由你亲自确认。</p>';
     if (q.fruit === 0) {
       body += '<p class="modal-lead">当前最高仅第 <b>' + fmtInt(q.max_zone) + '</b> 层，本次转世不会获得道果；仍会完成转世计数' + (nextSk ? '并解锁「' + nextSk.name + '」' : '') + '。建议推得更高再转世。</p>';
     }
     body += '<div class="rule-cols">' +
       '<div class="rule-col rule-col--lost"><h3>本世重置</h3><ul>' +
-        '<li>层数回到第 1 层，最高层清空</li><li>境界按本世最高层重新攀登，回到练气期（境界只是称号，不带任何倍率）</li><li>百技能链 100 式清零、灵石归零（转世重修，不可带入下世）</li><li>当前妖兽重抽，神通冷却/生效与累计施放清零</li>' +
+        '<li>层数回到第 1 层，最高层清空</li><li>境界回到练气期，九重心魔须在新一世重新挑战（境界只是称号，不带任何倍率）</li><li>百技能链 100 式清零、灵石归零（转世重修，不可带入下世）</li><li>当前妖兽重抽，神通冷却/生效与累计施放清零</li>' +
       '</ul></div>' +
       '<div class="rule-col rule-col--keep"><h3>随你入下世</h3><ul>' +
         '<li>转世次数 +1，并解锁下一尊神通</li><li>已解锁神通与阶数全部保留</li><li>先天道体等级与全属性乘数</li><li>道果余额与离线档位（道果一枚不花，全部带入下世）</li>' +
@@ -1286,7 +1445,7 @@
         ? '<b>' + nextSk.name + ' · ' + E.SKILL_TIER_NAMES[1] + '</b><small>' + nextSk.unlock + ' 转解锁｜' + conditionLabel(nextSk.condition) + '｜' + describeValue(nextSk, E.skillTierValue(nextSk.index, 1)) + '｜冷却 ' + fmtSec(E.skillCooldown(nextSk.index, 1), 1) + ' 秒</small>'
         : '<b>八尊神通已齐</b><small>本次不再新增槽位；可继续在道果阁把神通升至大成、圆满。</small>') +
       '</div>';
-    body += '<p class="autospend-note">转世结算只会发放道果并重置本世进度，<strong>不会替你花用任何一枚道果</strong>。转世后若已解锁「道果阁」（首次转世后永久开启），请亲自到阁中在<em>先天道体 / 已解锁神通升阶 / 离线效率</em>之间选择要买哪一项。转世只在 100 层开放后由你亲自确认，任何情况下都不会自动转世；到达 5000 层飞升线只授予飞升里程碑，不会自动开启后续玩法。</p>';
+    body += '<p class="autospend-note">转世结算只会发放道果并重置本世进度，<strong>不会替你花用任何一枚道果</strong>。转世后若已解锁「道果阁」（首次转世后永久开启），请亲自到阁中在<em>先天道体 / 已解锁神通升阶 / 离线效率</em>之间选择要买哪一项。转世只在 100 层开放后由你亲自确认，任何情况下都不会自动转世；到达 5000 层只解锁飞升心魔挑战，仍须亲手击败才算本世圆满。</p>';
     return {
       kicker: '转世 · 轮回',
       title: '斩断此世，再问一剑',
@@ -1302,7 +1461,7 @@
     var newSk = r.newly_unlocked_skill ? E.SKILLS.find(function (x) { return x.key === r.newly_unlocked_skill; }) : null;
     var goal = ascensionZone();
     var body = '<div class="result-hero"><small>本世结算 · 第 ' + fmtInt(r.prestige_count) + ' 转</small><b>+' + fmtInt(r.fruit_gained) + ' 道果</b>' +
-      '<span>最高 ' + fmtInt(r.max_zone) + ' 层' + (r.max_zone >= goal ? '（已达飞升线 · 飞升里程碑）' : '（距飞升线还差 ' + fmtInt(Math.max(0, goal - r.max_zone)) + ' 层）') +
+      '<span>最高 ' + fmtInt(r.max_zone) + ' 层' + (r.max_zone >= goal ? '（已达 5000 层飞升线）' : '（距飞升线还差 ' + fmtInt(Math.max(0, goal - r.max_zone)) + ' 层）') +
       ' · 本次获得 ' + fmtInt(r.fruit_gained) + ' 果 · 现有道果 ' + fmtInt(r.wallet) + ' 果（全部保留，未自动花用）</span></div>';
     body += '<div class="result-grid">' +
       '<div><small>先天道体</small><b>Lv.' + fmtInt(r.dao_level) + '</b><span>全属性 ×' + fmtMult(r.prestige_mult) + ' · 未自动提升，等你亲手加点</span></div>' +
@@ -1311,8 +1470,8 @@
       '<div><small>累计获得道果</small><b>' + fmtInt(r.total_fruit) + '</b><span>历次转世合计</span></div>' +
       '</div>';
     body += '<div class="report-card" style="margin-bottom:8px"><h3>本世余韵<small>新一世已开启</small></h3><p>' +
-      '新一世从第 1 层起步，境界回到练气期（按本世最高层的里程碑重新攀登，只作称号与通关证明），百技能链归零（100 式待重修）、灵石归零；先天道体、' + r.unlocked_skills + ' 个神通槽与离线档位已带入新一世。' +
-      (r.max_zone >= goal ? '上一世已达 ' + fmtInt(goal) + ' 层飞升线，飞升里程碑已记入本世结算。' : '') +
+      '新一世从第 1 层起步，境界回到练气期，九重心魔须重新挑战（只作称号与通关证明、没有倍率），百技能链归零（100 式待重修）、灵石归零；先天道体、' + r.unlocked_skills + ' 个神通槽与离线档位已带入新一世。' +
+      (r.max_zone >= goal ? '上一世最高层已达 ' + fmtInt(goal) + ' 层飞升线。' : '') +
       (newSk ? '「' + newSk.name + '」已解锁；自动施放开关在「八神通」标题旁（默认关闭），开启后才会自动出手。' : '可继续在道果阁提升神通阶位。') + '</p></div>';
     body += '<div class="report-card" style="margin-bottom:8px"><h3>道果已全部保留<small>现有 ' + fmtInt(r.wallet) + ' 果 · 本次自动花用 0 果</small></h3>' +
       '<p>道果 ' + fmtInt(r.wallet) + ' 已全部保留，可去道果阁自行选择。先天道体、已解锁神通升阶、离线效率三处出口都明码标价，买哪一项由你亲手点选。</p>' +
@@ -1341,15 +1500,14 @@
     var body = '<div class="offline-hero"><small>离线有效修行</small><b>' + fmtDuration(r.effective_seconds) + '</b>' +
       '<span>离开了 ' + fmtDuration(r.real_seconds) + ' · 效率 ' + r.offline_rate_pct + '%（第 ' + r.offline_level + ' 档）</span></div>';
     body += '<p class="offline-formula">有效时长 = min(离开时间, ' + E.OFFLINE_CAP_HOURS + ' 小时) × ' + r.offline_rate_pct + '%<br>' + formula + '</p>';
-    var realmFromLabel = realmLabel(d.realm_from_name);
     var realmToLabel = realmLabel(d.realm_to_name);
-    var realmStep = d.realm_to > d.realm_from ? '期间晋升 ' + (d.realm_to - d.realm_from) + ' 次（按最高层里程碑）' : '最高层未跨越晋升线 · 境界只作称号';
+    var realmStep = '离线不代打心魔 · 境界只作称号与通关证明';
     var goalAfter = Math.max(goal, a.max_zone);
     var offlineGoal = '<div><small>飞升线进度</small><b>' + fmtInt(a.max_zone) + ' / ' + fmtInt(goalAfter) + ' 层</b><span>' +
-      (a.max_zone >= goal ? '已至飞升线 · 本世飞升里程碑达成' : '距飞升线还差 ' + fmtInt(Math.max(0, goal - a.max_zone)) + ' 层（按本世最高层）') + '</span></div>';
+      (a.max_zone >= goal ? '已至飞升线 · 仍需亲手击败飞升心魔' : '距飞升线还差 ' + fmtInt(Math.max(0, goal - a.max_zone)) + ' 层（按本世最高层）') + '</span></div>';
     body += '<div class="result-grid">' +
       '<div><small>最深层数</small><b>' + fmtInt(b.max_zone) + ' → ' + fmtInt(a.max_zone) + ' 层</b><span>' + (d.max_zone > 0 ? '推进 ' + d.max_zone + ' 层' : '最高层未变') + '</span></div>' +
-      '<div><small>境界（按最高层）</small><b>' + realmFromLabel + (d.realm_to > d.realm_from ? ' → ' + realmToLabel : '') + '</b><span>' + realmStep + '</span></div>' +
+      '<div><small>境界（心魔授予）</small><b>' + realmToLabel + '</b><span>' + realmStep + '</span></div>' +
       offlineGoal +
       '<div><small>灵石</small><b class="gold">+' + fmt(Math.max(0, d.gold)) + '</b><span>' + fmt(b.gold) + ' → ' + fmt(a.gold) + '</span></div>' +
       '<div><small>神通施放</small><b>+' + fmtInt(d.skill_casts) + ' 次</b><span>' + (autoSkillOn ? '离线期间自动施放' : '离线时自动施放未开启') + '</span></div>' +
@@ -1463,16 +1621,22 @@
     slash.style.setProperty('--rot', (-55 + Math.random() * 96).toFixed(0) + 'deg');
     layer.appendChild(slash);
     setTimeout(function () { if (slash.parentNode) slash.parentNode.removeChild(slash); }, 400);
-    // 飘字 = 引擎真实伤害（E.tapEnemy 已扣 enemy_hp）；击杀时显示实际奖励并刷新到推进后的新妖兽。
-    var killed = !!res.killed;
+    // 飘字 = 引擎真实伤害（E.tapEnemy 已扣 enemy_hp / 心魔血量）；心魔胜利有独立晋境文案。
+    var heartWon = !!res.heart_won;
+    var killed = !!res.killed && !heartWon;
     var floater = document.createElement('span');
-    floater.className = 'float-dmg' + (killed ? ' float-dmg--kill' : '');
-    floater.textContent = killed ? '击杀 · 灵石 +' + fmt(Number(res.reward) || 0) : '−' + fmtTap(res.damage);
-    floater.style.left = clamp(x + (Math.random() * 22 - 11), 38, rect.width - 38).toFixed(1) + 'px';
-    floater.style.top = clamp(y - 16, 14, rect.height - 24).toFixed(1) + 'px';
+    floater.className = 'float-dmg' + (heartWon ? ' float-dmg--heartwin' : (killed ? ' float-dmg--kill' : ''));
+    floater.textContent = heartWon ? '心魔伏诛 · 晋境' : (killed ? '击杀 · 灵石 +' + fmt(Number(res.reward) || 0) : '−' + fmtTap(res.damage));
+    if (heartWon) {
+      floater.style.left = '50%';
+      floater.style.top = '32%';
+    } else {
+      floater.style.left = clamp(x + (Math.random() * 22 - 11), 38, rect.width - 38).toFixed(1) + 'px';
+      floater.style.top = clamp(y - 16, 14, rect.height - 24).toFixed(1) + 'px';
+    }
     layer.appendChild(floater);
-    setTimeout(function () { if (floater.parentNode) floater.parentNode.removeChild(floater); }, killed ? 1150 : 850);
-    pulseClass($('enemyWrap'), killed ? 'is-kill' : 'is-hit', killed ? 320 : 160);
+    setTimeout(function () { if (floater.parentNode) floater.parentNode.removeChild(floater); }, heartWon ? 1250 : (killed ? 1150 : 850));
+    pulseClass($('enemyWrap'), (killed || heartWon) ? 'is-kill' : 'is-hit', (killed || heartWon) ? 320 : 160);
     afterStep();
     render();
     lastRender = performance.now();
@@ -1570,6 +1734,59 @@
     openModal('fruit');
   }
 
+  /* ───────────────────────── 心魔副本：亲手开战 / 暂退 / 晋境 ───────────────────────── */
+  function openHeart() {
+    if (!state || modalMode) return;
+    var hi = E.getHeartInfo(state);
+    if (!hi.active && !hi.done && !hi.unlocked) {
+      toast('心魔试炼尚未开启：本世最高层达到 ' + fmtInt(hi.need_zone) + ' 层后解锁挑战资格（当前最高 ' + fmtInt(state.max_zone) + ' 层）。', 'warn', true);
+      return;
+    }
+    openModal('heart');
+  }
+  function beginHeart() {
+    if (!state) return;
+    var hi = E.getHeartInfo(state);
+    if (hi.done) { renderModal('heart'); return; }
+    if (hi.active) { closeModal(); return; }
+    var res;
+    try { res = E.startHeart(state); } catch (err) {
+      console.error('startHeart failed', err);
+      toast('心魔试炼开启失败，请刷新页面再试。', 'warn', true);
+      return;
+    }
+    if (!res || !res.ok) {
+      if (res && res.reason === 'locked') toast('心魔试炼尚未开启：本世最高层达到 ' + fmtInt(res.need_zone) + ' 层后解锁（当前最高 ' + fmtInt(res.max_zone || state.max_zone) + ' 层）。', 'warn', true);
+      renderModal('heart');
+      return;
+    }
+    // 开战是手动动作：吞下 heart_start 事件，不留作普通战斗提示；主战斗原样冻住等我们回来。
+    lastEventSeq = Math.max(lastEventSeq, state.event_seq || 0);
+    autoFx.pending = 0; autoFx.lastAt = 0;
+    prev.heartReady = false; prev.heartActive = true;
+    closeModal();
+    saveGame('heart-start');
+    toast('心魔试炼开始：' + fmtSec((state.settings && state.settings.boss_timer) || 30, 0) + ' 秒内击败「' + res.name + '」心魔，即晋入' + realmLabel(res.name) + '。点试剑台可出手，也可挂机自动打。', 'good', true);
+  }
+  function retreatHeart() {
+    if (!state) return;
+    var hi = E.getHeartInfo(state);
+    if (!hi.active) { closeModal(); return; }
+    var res;
+    try { res = E.leaveHeart(state); } catch (err) {
+      console.error('leaveHeart failed', err);
+      toast('暂退心魔失败，请刷新页面再试。', 'warn', true);
+      return;
+    }
+    if (!res || !res.ok) return;
+    lastEventSeq = Math.max(lastEventSeq, state.event_seq || 0);
+    autoFx.pending = 0; autoFx.lastAt = 0;
+    prev.heartReady = false; prev.heartActive = false;
+    closeModal();
+    saveGame('heart-leave');
+    toast('已暂退心魔试炼，主战斗原样继续。暂退不记失败、不扣层数与资源；准备好后再点「心魔」重开。', '', true);
+  }
+
   /* ───────────────────────── 转世 / 重置 ───────────────────────── */
   function openPrestige() {
     if (!state || modalMode) return;
@@ -1608,6 +1825,8 @@
     prev.z = null;
     prev.realm = null;
     prev.ascended = null;
+    prev.heartReady = null;
+    prev.heartActive = null;
     lastRender = performance.now();
     render();
     saveGame('prestige');
@@ -1636,6 +1855,8 @@
     prev.z = null;
     prev.realm = null;
     prev.ascended = null;
+    prev.heartReady = null;
+    prev.heartActive = null;
     ensureMob();
     closeModal();
     lastFrame = performance.now();
@@ -1724,12 +1945,23 @@
     merged.chain_levels = s.chain_levels.slice();
     merged.events = Array.isArray(s.events) ? s.events.slice() : [];
     merged.log = Array.isArray(s.log) ? s.log.slice() : [];
+    // 心魔进度不是派生值：它是玩家亲手选择并击败心魔的真实记录，绝不按最高层回推。
+    // 心魔版更新前的同版 v5 旧档没有 s.heart：保留层数/灵石/技能链等进度，但本世境界回到练气期，
+    // 必须在新规则下亲手挑战九重心魔（不让旧规则自动晋出的境界直接跳过试炼）。
+    if (s.heart !== undefined && (!s.heart || typeof s.heart !== 'object')) return null;
+    var savedHeart = (s.heart && typeof s.heart === 'object') ? s.heart : null;
+    merged.heart = Object.assign({}, fresh.heart, savedHeart || {});
+    merged.heart.active = !!merged.heart.active;
+    merged.heart.hp = Number.isFinite(Number(merged.heart.hp)) ? Math.max(0, Number(merged.heart.hp)) : 0;
+    merged.heart.elapsed = Number.isFinite(Number(merged.heart.elapsed)) ? Math.max(0, Number(merged.heart.elapsed)) : 0;
+    merged.heart.time_bonus = Number.isFinite(Number(merged.heart.time_bonus)) ? Math.max(0, Number(merged.heart.time_bonus)) : 0;
+    merged.heart.fails = Number.isFinite(Number(merged.heart.fails)) ? Math.max(0, Math.floor(Number(merged.heart.fails))) : 0;
+    if (!Number.isFinite(merged.realm) || merged.realm < 0 || merged.realm > (Array.isArray(E.REALM_NAMES) ? E.REALM_NAMES.length : 10) || Math.floor(merged.realm) !== merged.realm) return null;
     merged.wallet = Math.max(0, Number(merged.wallet) || 0);
     merged.dao_level = Math.max(0, Math.floor(Number(merged.dao_level) || 0));
     merged.offline_level = Math.max(0, Math.floor(Number(merged.offline_level) || 0));
     merged.prestige_count = Math.max(0, Math.floor(Number(merged.prestige_count) || 0));
-    // 境界只是 max_zone 的派生称号：载入时按新口径对齐，避免旧口径残留。
-    if (typeof E.realmFromZone === 'function') merged.realm = E.realmFromZone(merged.max_zone);
+    if (!savedHeart) merged.realm = 0; // 旧 v5 无 heart 字段：旧规则晋出的境界不计入心魔试炼
     state = merged;
     // 旧规则允许低层带自动购买：载入后一律按 30 层门限强制关掉。
     applyLockRules();
@@ -1739,7 +1971,7 @@
     meta.speed = (m.speed === 2 || m.speed === 3) ? m.speed : 1;
     meta.bag = validBag(m.bag);
     var savedAt = Number(data.savedAt) || 0;
-    return { savedAt: savedAt, version: data.v };
+    return { savedAt: savedAt, version: data.v, heartMigrated: !savedHeart };
   }
 
   function applyOfflineAway(awaySec) {
@@ -1768,6 +2000,7 @@
     try { raw = localStorage.getItem(LS_KEY); } catch (err) { storageOk = false; }
     var restored = raw ? restore(raw) : null;
     var legacyArchived = false;
+    var heartMigrated = false;
     if (restored && restored.legacy) {
       // 规则改版：旧规则存档（v4 及更早：修为进度/旧成长口径，或含 hp/levels 等）原文归档到备份键，主键随后写入新一世。
       try {
@@ -1779,6 +2012,7 @@
       raw = null;
     }
     if (restored) {
+      heartMigrated = !!restored.heartMigrated;
       var awaySec = Math.max(0, (Date.now() - restored.savedAt) / 1000);
       lastEventSeq = state.event_seq || 0;
       ensureMob();
@@ -1798,6 +2032,7 @@
       }
       saveGame('load');
       if (!storageOk) toast('浏览器不允许本地存档：本次进度刷新后会丢失。', 'warn', true);
+      if (heartMigrated) toast('心魔规则已生效：旧档没有心魔战绩，本世境界回到练气期；层数、灵石与技能链保留。点底部「心魔」亲手挑战下一境。', 'good', true);
       return;
     }
     if (raw) {
@@ -1873,6 +2108,10 @@
     $('clickStage').addEventListener('click', tapStage);
     $('clickStage').addEventListener('keydown', function (ev) {
       if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); tapStage(null); }
+    });
+    $('btnHeart').addEventListener('click', function () {
+      if (!state || modalMode) return;
+      openHeart();
     });
     $('btnAuto').addEventListener('click', toggleAuto);
     // 三个底部按钮都先过门禁（disabled 只是第一道；处理函数内再守卫一次，防调试/合成事件绕过）。
@@ -1957,6 +2196,8 @@
   }
   function handleModalAction(action, btn) {
     if (action === 'close') { closeModal(); return; }
+    if (action === 'heart-start') { beginHeart(); return; }
+    if (action === 'heart-retreat') { retreatHeart(); return; }
     if (action === 'prestige-confirm') { confirmPrestige(); return; }
     if (action === 'reset-request') { switchModal('reset-confirm'); return; }
     if (action === 'reset-confirm') { resetGame(); return; }
@@ -1978,6 +2219,7 @@
       var speed = currentSpeed();
       if (speed > 1) dt *= speed;
       var autoHpBefore = Number(state.enemy_hp) || 0;
+      var heartHpBefore = (state.heart && state.heart.active) ? Number(state.heart.hp) : null;
       try {
         E.stepRun(state, dt);
       } catch (err) {
@@ -1988,7 +2230,7 @@
         return;
       }
       var stepEvents = afterStep();
-      accumulateAutoDamage(autoDamageFromStep(autoHpBefore, stepEvents), now);
+      accumulateAutoDamage(autoDamageFromStep(autoHpBefore, stepEvents, heartHpBefore), now);
     }
     if (!lastRender || now - lastRender >= RENDER_MS) {
       render();
@@ -2051,7 +2293,7 @@
       // 仅测试：直接打开白名单内的既有弹层（help / chain / fruit / prestige-confirm），返回当前 mode。
       openModal: function (mode) {
         if (!state) return null;
-        if (['help', 'chain', 'fruit', 'prestige-confirm'].indexOf(mode) < 0) return modalMode;
+        if (['help', 'chain', 'fruit', 'prestige-confirm', 'heart'].indexOf(mode) < 0) return modalMode;
         openModal(mode);
         return modalMode;
       },

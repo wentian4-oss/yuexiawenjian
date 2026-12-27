@@ -38,7 +38,7 @@
         <li><span aria-hidden="true">贰</span><p><b>神通自动施放</b>每转解锁一尊，冷却好、条件到即出手。四转「金刚裂甲」令妖易伤，五转「回灵诀」瞬得灵石。</p></li>
         <li><span aria-hidden="true">叁</span><p><b>每 10 层末位是妖王</b>限时 30 秒；超时从本层第 1 只重打，妖王不换。点按试剑台造成真实剑伤，可补刀。</p></li>
         <li><span aria-hidden="true">肆</span><p><b>100 层转世，首次转世后开道果阁</b>转世按最高层结算道果；本世层数、技能链与灵石归零，道果、道体、神通与离线档位随你入下一世。道果不会自动花用，进道果阁由你亲手选择先天道体 / 神通升阶 / 离线效率。</p></li>
-        <li><span aria-hidden="true">伍</span><p><b>境界是里程碑，总目标 5000 层飞升</b>按本世最高层晋升：练气 → 筑基 20 → 金丹 50 → 元婴 100 → 化神 200 → 炼虚 350 → 合体 500 → 大乘 700 → 渡劫 900 → 飞升 5000。境界只作称号与通关证明，不提供属性倍率。转世仍在 100 层开放、不会自动转世；到达 5000 层即达成飞升里程碑，本世圆满。</p></li>
+        <li><span aria-hidden="true">伍</span><p><b>最高层只解锁心魔挑战，亲手击败才晋境</b>九重心魔门槛：筑基 30 → 金丹 80 → 元婴 150 → 化神 250 → 炼虚 400 → 合体 600 → 大乘 900 → 渡劫 1300 → 飞升 5000。达标后点底部「心魔」开战，同血同 30 秒限时；击败即晋入下一境，超时记一次失败、不降境。境界只作称号与通关证明，不提供属性倍率；转世仍在 100 层开放、不会自动转世；到 5000 层后仍须亲手击败飞升心魔。</p></li>
       </ul>
 
       <nav class="side__links" aria-label="相关页面">
@@ -76,17 +76,17 @@
           <button type="button" id="tipDismiss" aria-label="关闭首次提示">知道了</button>
         </p>
 
-        <section class="hud" aria-label="层数与境界里程碑">
+        <section class="hud" aria-label="层数与心魔境界">
           <div class="hud__floor">
             <span class="hud__floor-side">第</span>
             <strong id="floorNum">1</strong>
             <span class="hud__floor-side">层</span>
             <span class="hud__max" id="maxChip" title="本世最高层 / 飞升线 5000 层">最高 <b id="maxZone">1</b> / <b id="goalZone">5000</b> 层</span>
           </div>
-          <div class="hud__realm" id="realmRow" data-realm="练气" data-next-realm="筑基" data-layers-to-next="19" data-goal-zone="5000" data-ascended="false">
+          <div class="hud__realm" id="realmRow" data-realm="练气" data-next-realm="筑基" data-layers-to-next="29" data-goal-zone="5000" data-ascended="false">
             <span class="realm-badge" id="realmBadge" data-realm="练气"><i aria-hidden="true"></i><span id="realmName">练气期</span></span>
-            <div class="realm-bar" id="realmBar" role="progressbar" aria-label="境界里程碑进度（按本世最高层）" aria-valuemin="0" aria-valuemax="100" aria-valuenow="5" aria-valuetext="距下一境筑基还差 19 层"><i id="realmFill"></i></div>
-            <span class="realm-text" id="realmText">距下一境还差 19 层 · 筑基</span>
+            <div class="realm-bar" id="realmBar" role="progressbar" aria-label="心魔挑战进度（按本世最高层）" aria-valuemin="0" aria-valuemax="100" aria-valuenow="3" aria-valuetext="距筑基心魔门槛还差 29 层"><i id="realmFill"></i></div>
+            <span class="realm-text" id="realmText">距心魔门槛还差 29 层 · 筑基</span>
           </div>
           <p class="hud__ascend" id="ascendFlag" role="status" hidden>✦ 飞升里程碑已达成 · 5000 层</p>
         </section>
@@ -149,6 +149,10 @@
         </section>
 
         <nav class="actionbar" aria-label="主要操作">
+          <button class="act act--heart is-locked" id="btnHeart" type="button" aria-haspopup="dialog" aria-disabled="true" disabled title="心魔试炼：最高层达 30 层开启，击败心魔才晋境">
+            <span class="act__ico" aria-hidden="true">魇</span>
+            <span class="act__txt"><b id="heartTitle">心魔 · 未启</b><small id="heartSub">30层开启 · 最高 1/30</small></span>
+          </button>
           <button class="act act--prestige is-locked" id="btnPrestige" type="button" aria-haspopup="dialog" aria-disabled="true" disabled title="转世：最高层达到 100 层后开放">
             <span class="act__ico" aria-hidden="true">转</span>
             <span class="act__txt"><b>转世</b><small id="prestigeSub">100层解锁 · 最高 1/100</small></span>
