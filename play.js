@@ -53,6 +53,8 @@
   var state = null;
   var meta = emptyMeta();
   var lastEventSeq = 0;
+  var autoFx = { owner: null, pending: 0, lastAt: 0, total: 0, shown: 0, lastDamage: 0 };
+  var AUTO_FX_INTERVAL_MS = 500;
   var lastFrame = performance.now();
   var lastRender = 0;
   var lastSave = 0;
@@ -375,7 +377,6 @@
         '<span class="skill__top">' +
           '<span class="skill__rune" aria-hidden="true">' + (SKILL_GLYPH[i] || '诀') + '</span>' +
           '<span class="skill__name">' + sk.name + '</span>' +
-          '<em class="skill__tier" data-tier></em>' +
         '</span>' +
         '<span class="skill__status" data-status>' + sk.unlock_at + ' 转解锁</span>' +
         '<span class="skill__foot" aria-hidden="true">' +
@@ -385,7 +386,6 @@
       root.appendChild(b);
       skillRefs[i] = {
         root: b,
-        tier: b.querySelector('[data-tier]'),
         status: b.querySelector('[data-status]'),
         bar: b.querySelector('[data-bar]'),
         casts: b.querySelector('[data-casts]')
@@ -632,7 +632,6 @@
       var ref = skillRefs[i];
       if (!ref) continue;
       var cls = '';
-      var tierText = '';
       var status = '';
       var barW = 0;
       var casts = info.casts || 0;
@@ -642,7 +641,6 @@
       } else {
         unlocked++;
         totalCasts += casts;
-        tierText = info.tier_name || '';
         if (info.active && info.duration > 0) {
           cls = 'is-active';
           var left = Math.max(0, info.active_until - state.t);
@@ -663,7 +661,6 @@
       root.dataset.state = cls.replace('is-', '');
       root.dataset.tier = info.unlocked ? String(info.tier) : '0';
       root.dataset.casts = String(casts);
-      setText(ref.tier, tierText);
       setText(ref.status, status);
       ref.bar.style.width = barW.toFixed(1) + '%';
       setText(ref.casts, '×' + (casts < 10000 ? fmtInt(casts) : fmt(casts)));
@@ -834,6 +831,68 @@
     }
     lastEventSeq = Math.max(lastEventSeq, state.event_seq || 0);
     if (lastCast) showCast(lastCast);
+    return events;
+  }
+
+  /* ───────────────────────── 自动伤害：按真实扣血汇总，每 0.5 秒飘一次 ─────────────────────────
+   * 引擎没有“普攻”事件，所以从 stepRun 前后的妖怪气血差 + kill 事件还原本轮挂机伤害。
+   * 不增加引擎状态/事件，避免只为显示而改动被对拍锁死的战斗规则。 */
+  function autoDamageFromStep(hpBefore, events) {
+    if (!state || !(hpBefore > 0) || !events) return 0;
+    var kills = [];
+    for (var i = 0; i < events.length; i++) {
+      if (events[i].type === 'boss_timeout') return 0; // 超时重置满血会掩盖本帧真实扣血，宁可不飘
+      if (events[i].type === 'kill') kills.push(events[i]);
+    }
+    if (!kills.length) {
+      return Math.max(0, hpBefore - Math.max(0, Number(state.enemy_hp) || 0));
+    }
+    // 第一只怪的扣血就是入帧血量（它可能包含上一只剩余的溢出伤害）；
+    // 同帧连续击杀时，从第二只起每只都是满血倒下；最后再计当前新怪已损失的血量。
+    var dmg = hpBefore;
+    for (var j = 1; j < kills.length; j++) {
+      try { dmg += E.enemyMaxHp(state, kills[j].z, !!kills[j].boss); } catch (err) {}
+    }
+    try {
+      var curMax = E.enemyMaxHp(state, state.z, state.enemy_is_boss);
+      dmg += Math.max(0, curMax - Math.max(0, Number(state.enemy_hp) || 0));
+    } catch (err) {}
+    return dmg > 0 ? dmg : 0;
+  }
+
+  function spawnAutoDamage(amount) {
+    var stage = $('clickStage');
+    var layer = $('fxLayer');
+    if (!stage || !layer) return;
+    var rect = stage.getBoundingClientRect();
+    if (rect.width <= 0 || rect.height <= 0) return;
+    var floater = document.createElement('span');
+    floater.className = 'float-dmg float-dmg--auto';
+    floater.textContent = '自动 −' + fmt(amount);
+    floater.style.left = (rect.width * (0.70 + Math.random() * 0.08)).toFixed(1) + 'px';
+    floater.style.top = (rect.height * (0.36 + Math.random() * 0.14)).toFixed(1) + 'px';
+    layer.appendChild(floater);
+    setTimeout(function () { if (floater.parentNode) floater.parentNode.removeChild(floater); }, 950);
+  }
+
+  function accumulateAutoDamage(amount, now) {
+    if (!state || !(amount > 0) || !isFinite(amount)) return;
+    if (autoFx.owner !== state) {
+      autoFx.owner = state;
+      autoFx.pending = 0; autoFx.lastAt = 0; autoFx.total = 0; autoFx.shown = 0; autoFx.lastDamage = 0;
+    }
+    autoFx.pending += amount;
+    autoFx.total += amount;
+    autoFx.lastDamage = amount;
+    // 新开局/重载/转世后的第一帧只开始计时，不飘“自动 −0”。
+    if (!autoFx.lastAt) { autoFx.lastAt = now; return; }
+    if (now - autoFx.lastAt < AUTO_FX_INTERVAL_MS) return;
+    if (autoFx.pending < 1) return;
+    var shown = autoFx.pending;
+    autoFx.pending = 0;
+    autoFx.lastAt = now;
+    autoFx.shown += shown;
+    spawnAutoDamage(shown);
   }
 
   function castText(sk, ev) {
@@ -1918,6 +1977,7 @@
     if (dt > 0) {
       var speed = currentSpeed();
       if (speed > 1) dt *= speed;
+      var autoHpBefore = Number(state.enemy_hp) || 0;
       try {
         E.stepRun(state, dt);
       } catch (err) {
@@ -1927,7 +1987,8 @@
         toast('引擎推进出现异常，已重新开始一世并保存。', 'warn', true);
         return;
       }
-      afterStep();
+      var stepEvents = afterStep();
+      accumulateAutoDamage(autoDamageFromStep(autoHpBefore, stepEvents), now);
     }
     if (!lastRender || now - lastRender >= RENDER_MS) {
       render();
@@ -2008,7 +2069,10 @@
       render: render,
       getSpeed: function () { return currentSpeed(); },
       setSpeed: setSpeed,
-      toggleAutoSkill: toggleAutoSkill
+      toggleAutoSkill: toggleAutoSkill,
+      getAutoFx: function () {
+        return { total: autoFx.total, shown: autoFx.shown, pending: autoFx.pending, lastDamage: autoFx.lastDamage, owner: autoFx.owner === state };
+      }
     };
   }
 
