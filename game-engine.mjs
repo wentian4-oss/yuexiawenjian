@@ -406,12 +406,12 @@ export function fruitFor(zMax) {
 
 /**
  * 解锁门槛判断（纯函数，UI 的单一来源；引擎不据此硬挡 autoBuy/战斗）。
- *   自动升级按钮：本轮最高层 >= AUTO_UNLOCK_ZONE(30) 才开放。
+ *   自动升级按钮：本轮最高层 >= AUTO_UNLOCK_ZONE(30) 才开放；完成首次转世后永久开放。
  *   转世按钮：    本轮最高层 >= PRESTIGE_UNLOCK_ZONE(100) 才开放。
  *   道果阁：      完成至少 FRUIT_UNLOCK_PRESTIGES(1) 次转世后才开放。
  */
 export function autoUnlocked(S) {
-  return S.max_zone >= AUTO_UNLOCK_ZONE;
+  return (S.prestige_count || 0) >= 1 || S.max_zone >= AUTO_UNLOCK_ZONE;
 }
 export function prestigeUnlocked(S) {
   return S.max_zone >= PRESTIGE_UNLOCK_ZONE;
@@ -422,10 +422,12 @@ export function fruitUnlocked(S) {
 /** 战斗倍速是否已解锁（UI 的单一来源；实际倍速由 UI 把 stepRun 的 dt 乘上该倍率）。 */
 export function speedUnlocked(S, mult) {
   const m = Number(mult);
-  return SPEED_VALUES.indexOf(m) >= 0 && S.max_zone >= SPEED_UNLOCK_ZONES[m];
+  return SPEED_VALUES.indexOf(m) >= 0
+    && ((S.prestige_count || 0) >= 1 || S.max_zone >= SPEED_UNLOCK_ZONES[m]);
 }
 /** 本轮此刻允许选的最大倍速（1 / 2 / 3）。 */
 export function maxSpeedUnlocked(S) {
+  if ((S.prestige_count || 0) >= 1) return 3;
   return S.max_zone >= SPEED_UNLOCK_ZONES[3] ? 3 : S.max_zone >= SPEED_UNLOCK_ZONES[2] ? 2 : 1;
 }
 
