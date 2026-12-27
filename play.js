@@ -868,7 +868,7 @@
     if (rect.width <= 0 || rect.height <= 0) return;
     var floater = document.createElement('span');
     floater.className = 'float-dmg float-dmg--auto';
-    floater.textContent = '自动 −' + fmt(amount);
+    floater.textContent = '−' + fmt(amount);
     floater.style.left = (rect.width * (0.70 + Math.random() * 0.08)).toFixed(1) + 'px';
     floater.style.top = (rect.height * (0.36 + Math.random() * 0.14)).toFixed(1) + 'px';
     layer.appendChild(floater);
@@ -884,7 +884,7 @@
     autoFx.pending += amount;
     autoFx.total += amount;
     autoFx.lastDamage = amount;
-    // 新开局/重载/转世后的第一帧只开始计时，不飘“自动 −0”。
+    // 新开局/重载/转世后的第一帧只开始计时，不飘“−0”。
     if (!autoFx.lastAt) { autoFx.lastAt = now; return; }
     if (now - autoFx.lastAt < AUTO_FX_INTERVAL_MS) return;
     if (autoFx.pending < 1) return;
