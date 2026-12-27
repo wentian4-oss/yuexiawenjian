@@ -1,0 +1,653 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 480" width="400" height="480" role="img" aria-label="暗红加冕妖王形态：戌狗 · 天罡灵獒正面像" class="boss-form" data-form="boss" data-species="dog">
+  <title>戌狗 · 天罡灵獒 · 正面 · 暗红妖王形态</title>
+  <defs>
+    <!-- 天罡星阵光晕 -->
+    <radialGradient id="d-aura" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#ffd97a" stop-opacity=".34"/>
+      <stop offset=".45" stop-color="#ffb648" stop-opacity=".16"/>
+      <stop offset=".8" stop-color="#32b9a0" stop-opacity=".08"/>
+      <stop offset="1" stop-color="#102a3a" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="d-bodyGlow" cx=".5" cy=".42" r=".58">
+      <stop offset="0" stop-color="#4d8bb0" stop-opacity=".42"/>
+      <stop offset=".6" stop-color="#1c4a6b" stop-opacity=".18"/>
+      <stop offset="1" stop-color="#0c2138" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="d-sparkGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff6d8"/>
+      <stop offset=".55" stop-color="#ffd36b"/>
+      <stop offset="1" stop-color="#ffb347"/>
+    </linearGradient>
+
+    <!-- 鬃毛：外层玄蓝、内层银灰 -->
+    <linearGradient id="d-maneDark" x1="0" y1="-148" x2="0" y2="12" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#8fb6d8"/>
+      <stop offset=".14" stop-color="#5486b0"/>
+      <stop offset=".36" stop-color="#245078"/>
+      <stop offset=".66" stop-color="#112f4f"/>
+      <stop offset="1" stop-color="#071627"/>
+    </linearGradient>
+    <linearGradient id="d-maneLight" x1="0" y1="-148" x2="0" y2="12" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#f6fbff"/>
+      <stop offset=".2" stop-color="#c9deef"/>
+      <stop offset=".45" stop-color="#7ba6c8"/>
+      <stop offset=".75" stop-color="#2c567c"/>
+      <stop offset="1" stop-color="#112b47"/>
+    </linearGradient>
+    <radialGradient id="d-maneSheen" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#cfe6fa" stop-opacity=".26"/>
+      <stop offset=".55" stop-color="#5f9bc6" stop-opacity=".1"/>
+      <stop offset="1" stop-color="#0a1a2c" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- 头面 -->
+    <radialGradient id="d-skullGrad" cx=".5" cy=".3" r=".82">
+      <stop offset="0" stop-color="#4b7ca3"/>
+      <stop offset=".38" stop-color="#274c72"/>
+      <stop offset=".76" stop-color="#132c49"/>
+      <stop offset="1" stop-color="#0a1a2e"/>
+    </radialGradient>
+    <linearGradient id="d-earGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#6b96b9"/>
+      <stop offset=".38" stop-color="#2b5277"/>
+      <stop offset="1" stop-color="#0b1b30"/>
+    </linearGradient>
+    <radialGradient id="d-earInner" cx=".42" cy=".36" r=".7">
+      <stop offset="0" stop-color="#c79a9c"/>
+      <stop offset=".45" stop-color="#6b5266"/>
+      <stop offset="1" stop-color="#1a2b42"/>
+    </radialGradient>
+    <linearGradient id="d-cheekGrad" x1=".2" y1="0" x2=".65" y2="1">
+      <stop offset="0" stop-color="#e3edf6"/>
+      <stop offset=".35" stop-color="#a7bfd5"/>
+      <stop offset=".7" stop-color="#587a9d"/>
+      <stop offset="1" stop-color="#1b3654"/>
+    </linearGradient>
+    <linearGradient id="d-browGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#4f7ca0"/>
+      <stop offset=".4" stop-color="#1d3b5d"/>
+      <stop offset="1" stop-color="#071324"/>
+    </linearGradient>
+    <linearGradient id="d-browTuft" x1="1" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#5b88ae"/>
+      <stop offset=".55" stop-color="#c5dbee"/>
+      <stop offset="1" stop-color="#fff1bd"/>
+    </linearGradient>
+    <radialGradient id="d-eyeGrad" cx=".42" cy=".4" r=".68">
+      <stop offset="0" stop-color="#fffbd0"/>
+      <stop offset=".38" stop-color="#ffe067"/>
+      <stop offset=".8" stop-color="#ffa51f"/>
+      <stop offset="1" stop-color="#a84c07"/>
+    </radialGradient>
+    <radialGradient id="d-irisGrad" cx=".42" cy=".36" r=".66">
+      <stop offset="0" stop-color="#fff8b5"/>
+      <stop offset=".42" stop-color="#ffc93a"/>
+      <stop offset=".82" stop-color="#e07a0d"/>
+      <stop offset="1" stop-color="#7e3304"/>
+    </radialGradient>
+    <linearGradient id="d-starGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff8c8"/>
+      <stop offset=".4" stop-color="#ffd35c"/>
+      <stop offset=".8" stop-color="#d98c20"/>
+      <stop offset="1" stop-color="#8a4a0b"/>
+    </linearGradient>
+    <radialGradient id="d-thirdGrad" cx=".5" cy=".42" r=".62">
+      <stop offset="0" stop-color="#fffbd8"/>
+      <stop offset=".42" stop-color="#b1f5d8"/>
+      <stop offset=".8" stop-color="#39bfa8"/>
+      <stop offset="1" stop-color="#0c6a66"/>
+    </radialGradient>
+    <radialGradient id="d-jadeIris" cx=".42" cy=".36" r=".68">
+      <stop offset="0" stop-color="#e6fff2"/>
+      <stop offset=".45" stop-color="#4ddcc0"/>
+      <stop offset="1" stop-color="#0d6e70"/>
+    </radialGradient>
+    <linearGradient id="d-bridgeGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#dfe9f3"/>
+      <stop offset=".4" stop-color="#a2bbd3"/>
+      <stop offset="1" stop-color="#577896"/>
+    </linearGradient>
+    <radialGradient id="d-muzzleGrad" cx=".5" cy=".22" r=".86">
+      <stop offset="0" stop-color="#eef4fa"/>
+      <stop offset=".35" stop-color="#c0d1e2"/>
+      <stop offset=".7" stop-color="#7c9bb8"/>
+      <stop offset="1" stop-color="#3f5e80"/>
+    </radialGradient>
+    <radialGradient id="d-noseGrad" cx=".38" cy=".24" r=".82">
+      <stop offset="0" stop-color="#8fb1d1"/>
+      <stop offset=".26" stop-color="#37597c"/>
+      <stop offset=".62" stop-color="#13283f"/>
+      <stop offset="1" stop-color="#050b14"/>
+    </radialGradient>
+    <linearGradient id="d-mouthGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#5a1320"/>
+      <stop offset=".45" stop-color="#2f0a14"/>
+      <stop offset="1" stop-color="#12040a"/>
+    </linearGradient>
+    <linearGradient id="d-tongueGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#d6545d"/>
+      <stop offset=".5" stop-color="#a82c3d"/>
+      <stop offset="1" stop-color="#6a1224"/>
+    </linearGradient>
+    <linearGradient id="d-fangGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset=".45" stop-color="#edf3f8"/>
+      <stop offset=".8" stop-color="#b9cbd9"/>
+      <stop offset="1" stop-color="#7f98ad"/>
+    </linearGradient>
+    <linearGradient id="d-jowlGrad" x1=".2" y1="0" x2=".8" y2="1">
+      <stop offset="0" stop-color="#dfe9f2"/>
+      <stop offset=".4" stop-color="#9db6cd"/>
+      <stop offset=".8" stop-color="#547594"/>
+      <stop offset="1" stop-color="#243f5e"/>
+    </linearGradient>
+    <linearGradient id="d-chinGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#9fb7ce"/>
+      <stop offset="1" stop-color="#344f70"/>
+    </linearGradient>
+
+    <!-- 身躯、胸鬃、爪 -->
+    <radialGradient id="d-bodyGrad" cx=".5" cy=".36" r=".78">
+      <stop offset="0" stop-color="#2f5c82"/>
+      <stop offset=".45" stop-color="#1a3a5b"/>
+      <stop offset="1" stop-color="#091a2e"/>
+    </radialGradient>
+    <linearGradient id="d-bibGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#5a89ad"/>
+      <stop offset=".5" stop-color="#274c6e"/>
+      <stop offset="1" stop-color="#0e2239"/>
+    </linearGradient>
+    <linearGradient id="d-bibLight" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#d5e6f4"/>
+      <stop offset=".45" stop-color="#8bb2d0"/>
+      <stop offset="1" stop-color="#3c6487"/>
+    </linearGradient>
+    <linearGradient id="d-legGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#234a6e"/>
+      <stop offset=".6" stop-color="#122d4b"/>
+      <stop offset="1" stop-color="#0a1a2e"/>
+    </linearGradient>
+    <radialGradient id="d-pawGrad" cx=".5" cy=".2" r=".9">
+      <stop offset="0" stop-color="#6b97bb"/>
+      <stop offset=".55" stop-color="#31597e"/>
+      <stop offset="1" stop-color="#102944"/>
+    </radialGradient>
+    <radialGradient id="d-toeGrad" cx=".42" cy=".24" r=".8">
+      <stop offset="0" stop-color="#9fc2df"/>
+      <stop offset=".45" stop-color="#4e7ea5"/>
+      <stop offset="1" stop-color="#1a3b5c"/>
+    </radialGradient>
+    <linearGradient id="d-clawGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f4f9fc"/>
+      <stop offset=".5" stop-color="#b8cbd9"/>
+      <stop offset="1" stop-color="#536b80"/>
+    </linearGradient>
+
+    <!-- 古金、青玉、肩甲、铃 -->
+    <linearGradient id="d-goldGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff5b8"/>
+      <stop offset=".35" stop-color="#ffd45e"/>
+      <stop offset=".72" stop-color="#e09a24"/>
+      <stop offset="1" stop-color="#8f5310"/>
+    </linearGradient>
+    <linearGradient id="d-collarGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#7c4a12"/>
+      <stop offset=".14" stop-color="#d79b32"/>
+      <stop offset=".32" stop-color="#ffe487"/>
+      <stop offset=".5" stop-color="#ffd25a"/>
+      <stop offset=".7" stop-color="#ffe487"/>
+      <stop offset=".88" stop-color="#d0912a"/>
+      <stop offset="1" stop-color="#74430f"/>
+    </linearGradient>
+    <linearGradient id="d-jadeGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#d9fff1"/>
+      <stop offset=".35" stop-color="#67e6c6"/>
+      <stop offset=".75" stop-color="#1b9d90"/>
+      <stop offset="1" stop-color="#0b5559"/>
+    </linearGradient>
+    <radialGradient id="d-jadeGem" cx=".36" cy=".3" r=".78">
+      <stop offset="0" stop-color="#e8fff7"/>
+      <stop offset=".3" stop-color="#6ff0d1"/>
+      <stop offset=".7" stop-color="#179b91"/>
+      <stop offset="1" stop-color="#073e46"/>
+    </radialGradient>
+    <linearGradient id="d-armorGrad" x1=".15" y1="0" x2=".85" y2="1">
+      <stop offset="0" stop-color="#3a88a0"/>
+      <stop offset=".35" stop-color="#1f5978"/>
+      <stop offset=".75" stop-color="#113653"/>
+      <stop offset="1" stop-color="#082033"/>
+    </linearGradient>
+    <linearGradient id="d-armorPlate" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2a6a86"/>
+      <stop offset=".5" stop-color="#143a58"/>
+      <stop offset="1" stop-color="#081b2e"/>
+    </linearGradient>
+    <radialGradient id="d-bellGrad" cx=".36" cy=".28" r=".82">
+      <stop offset="0" stop-color="#fffbe0"/>
+      <stop offset=".25" stop-color="#ffe27a"/>
+      <stop offset=".58" stop-color="#e7a52e"/>
+      <stop offset=".86" stop-color="#a05d12"/>
+      <stop offset="1" stop-color="#633507"/>
+    </radialGradient>
+    <linearGradient id="d-medGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#d9fbef"/>
+      <stop offset=".5" stop-color="#42c9b1"/>
+      <stop offset="1" stop-color="#0c6868"/>
+    </linearGradient>
+
+    <filter id="d-glowGold" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="3.2" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="d-glowJade" x="-80%" y="-80%" width="260%" height="260%">
+      <feGaussianBlur stdDeviation="3.4" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="d-soft" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="6"/>
+    </filter>
+
+    <!-- 星芒单元：位于星环顶端 -->
+    <path id="d-spark" d="M200 12 l2.3 7.4 l7.4 2.3 l-7.4 2.3 l-2.3 7.4 l-2.3 -7.4 l-7.4 -2.3 l7.4 -2.3 Z"/>
+    <!-- 单簇鬃毛：以根部为原点向上收尖 -->
+    <g id="d-tuftDark">
+      <path d="M-36 14 C-52 -14 -47 -44 -33 -68 C-24 -84 -15 -102 -8 -120 L0 -148 L8 -120 C15 -102 24 -84 33 -68 C47 -44 52 -14 36 14 C18 30 -18 30 -36 14 Z" fill="url(#d-maneDark)" stroke="#04101d" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M-21 -28 C-35 -46 -31 -66 -18 -86" fill="none" stroke="#8fb9dc" stroke-opacity=".5" stroke-width="2.4" stroke-linecap="round"/>
+      <path d="M21 -28 C35 -46 31 -66 18 -86" fill="none" stroke="#6fa3ca" stroke-opacity=".32" stroke-width="2" stroke-linecap="round"/>
+      <path d="M0 -140 C1 -116 5 -94 9 -74" fill="none" stroke="#e2f1ff" stroke-opacity=".42" stroke-width="2" stroke-linecap="round"/>
+    </g>
+    <g id="d-tuftLight">
+      <path d="M-32 12 C-46 -12 -41 -40 -28 -62 C-18 -78 -11 -94 -5 -110 L0 -132 L5 -110 C11 -94 18 -78 28 -62 C41 -40 46 -12 32 12 C16 25 -16 25 -32 12 Z" fill="url(#d-maneLight)" stroke="#0a1c30" stroke-width="1.8" stroke-linejoin="round"/>
+      <path d="M-19 -24 C-31 -42 -27 -60 -15 -78" fill="none" stroke="#ffffff" stroke-opacity=".7" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M19 -24 C31 -42 27 -60 15 -78" fill="none" stroke="#e7f4ff" stroke-opacity=".4" stroke-width="1.8" stroke-linecap="round"/>
+      <path d="M0 -124 C1 -102 4 -82 8 -64" fill="none" stroke="#ffffff" stroke-opacity=".7" stroke-width="1.8" stroke-linecap="round"/>
+    </g>
+    <!-- 左耳 -->
+    <g id="d-earL">
+      <path d="M154 132 C138 112 112 96 84 84 C84 114 94 146 112 172 C130 160 148 148 154 132 Z" fill="url(#d-earGrad)" stroke="#040c17" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M139 130 C124 116 110 108 97 102 C99 122 106 140 118 156 C128 148 136 140 139 130 Z" fill="url(#d-earInner)" stroke="#0a1728" stroke-width="1"/>
+      <g fill="none" stroke="#d9e9f8" stroke-linecap="round" opacity=".55">
+        <path d="M128 128 C120 117 110 109 101 105" stroke-width="1.6"/>
+        <path d="M133 138 C125 128 116 120 107 114" stroke-width="1.2" opacity=".7"/>
+      </g>
+    </g>
+    <!-- 左眼与怒眉 -->
+    <g id="d-eyeL">
+      <path d="M117 173 C133 157 161 162 184 184 C172 200 148 202 132 196 C124 192 119 184 117 173 Z" fill="#040b15"/>
+      <path d="M127 177 C140 167 161 171 176 183 C166 195 148 196 136 191 C131 188 128 183 127 177 Z" fill="url(#d-eyeGrad)" filter="url(#d-glowGold)"/>
+      <circle cx="151" cy="182" r="10.2" fill="url(#d-irisGrad)" stroke="#5a2a06" stroke-width="1"/>
+      <ellipse cx="152" cy="182" rx="4" ry="6.6" fill="#120a05"/>
+      <circle cx="147.9" cy="177.3" r="2.6" fill="#fffce8"/>
+      <circle cx="156.2" cy="186.5" r="1.15" fill="#fff0a0" opacity=".82"/>
+      <path d="M124 173 C141 164 164 170 180 186" fill="none" stroke="#030911" stroke-width="3.2" stroke-linecap="round"/>
+      <path d="M133 192 C147 197 164 194 177 184" fill="none" stroke="#ffcf6b" stroke-opacity=".55" stroke-width="1.2" stroke-linecap="round"/>
+      <path d="M107 167 C126 147 162 149 191 176 C187 184 176 183 164 176 C148 166 130 162 107 171 Z" fill="url(#d-browGrad)" stroke="#040a13" stroke-width="1.2" stroke-linejoin="round"/>
+      <path d="M126 155 C146 150 167 159 182 173" fill="none" stroke="#ffe29a" stroke-opacity=".62" stroke-width="1.6" stroke-linecap="round"/>
+      <path d="M118 156 C104 150 92 138 86 123 C100 133 115 140 131 144 Z" fill="url(#d-browTuft)" stroke="#071320" stroke-width="1.1" stroke-linejoin="round"/>
+    </g>
+    <!-- 青玉镶边瑞云 -->
+    <g id="d-cloudMotif" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M80 370 C72 356 86 340 100 348 C111 355 106 371 95 367" stroke="#ffd66b" stroke-width="3"/>
+      <path d="M102 352 C112 345 120 339 127 329" stroke="#ffe38a" stroke-width="2.4"/>
+      <path d="M84 384 C94 394 108 397 122 389" stroke="#6fe6ca" stroke-width="2.4"/>
+      <path d="M98 378 C104 366 114 358 124 354" stroke="#ffd66b" stroke-width="2" opacity=".9"/>
+      <circle cx="95" cy="357" r="2.4" fill="#8bf2d6" stroke="none"/>
+      <circle cx="127" cy="327" r="1.8" fill="#ffe38a" stroke="none"/>
+    </g>
+  <filter id="boss-tint" color-interpolation-filters="sRGB" x="-12%" y="-12%" width="124%" height="124%"><feColorMatrix type="matrix" values="0.32 0.28 0.11 0 0.020 0.053 0.066 0.030 0 0.008 0.055 0.066 0.036 0 0.012 0 0 0 1 0"/></filter><linearGradient id="boss-crown-gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3ba"/><stop offset=".32" stop-color="#f2cf74"/><stop offset=".68" stop-color="#c68a39"/><stop offset="1" stop-color="#8e4a22"/></linearGradient><linearGradient id="boss-crown-rim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d0542e"/><stop offset=".55" stop-color="#8c1d19"/><stop offset="1" stop-color="#4f0c10"/></linearGradient><radialGradient id="boss-crown-gem" cx=".38" cy=".3" r=".78"><stop offset="0" stop-color="#ffe3c2"/><stop offset=".25" stop-color="#ff8a6e"/><stop offset=".62" stop-color="#e63e3d"/><stop offset="1" stop-color="#731228"/></radialGradient><radialGradient id="boss-crown-halo" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ff8f57" stop-opacity=".30"/><stop offset=".62" stop-color="#c32e26" stop-opacity=".12"/><stop offset="1" stop-color="#7a1518" stop-opacity="0"/></radialGradient></defs>
+  <g id="boss-body" filter="url(#boss-tint)"><g id="d-stage" transform="translate(16 19.2) scale(.92)">
+
+  <!-- ============ 天罡星阵光晕 ============ -->
+  <ellipse cx="200" cy="238" rx="196" ry="226" fill="url(#d-aura)"/>
+  <g transform="translate(0 0)">
+    <circle cx="200" cy="186" r="178" fill="url(#d-aura)" opacity=".9"/>
+    <circle cx="200" cy="186" r="171" fill="none" stroke="#ffd36b" stroke-opacity=".32" stroke-width="1.3"/>
+    <circle cx="200" cy="186" r="160" fill="none" stroke="#ffd36b" stroke-opacity=".7" stroke-width="3" stroke-linecap="round" stroke-dasharray="0.1 27.92"/>
+    <circle cx="200" cy="186" r="165" fill="none" stroke="#79ead0" stroke-opacity=".58" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="0.1 28.79" stroke-dashoffset="14.4"/>
+    <circle cx="200" cy="186" r="142" fill="none" stroke="#8fe8d8" stroke-opacity=".26" stroke-width="1" stroke-dasharray="3 9" stroke-linecap="round"/>
+    <g fill="url(#d-sparkGrad)" opacity=".9">
+      <use href="#d-spark"/>
+      <use href="#d-spark" transform="rotate(30 200 186)"/>
+      <use href="#d-spark" transform="rotate(60 200 186)"/>
+      <use href="#d-spark" transform="rotate(90 200 186)"/>
+      <use href="#d-spark" transform="rotate(120 200 186)"/>
+      <use href="#d-spark" transform="rotate(150 200 186)"/>
+      <use href="#d-spark" transform="rotate(180 200 186)"/>
+      <use href="#d-spark" transform="rotate(210 200 186)"/>
+      <use href="#d-spark" transform="rotate(240 200 186)"/>
+      <use href="#d-spark" transform="rotate(270 200 186)"/>
+      <use href="#d-spark" transform="rotate(300 200 186)"/>
+      <use href="#d-spark" transform="rotate(330 200 186)"/>
+    </g>
+    <circle cx="200" cy="186" r="124" fill="none" stroke="#b6d5ee" stroke-opacity=".12" stroke-width="7"/>
+  </g>
+
+  <!-- ============ 身躯后背 ============ -->
+  <path d="M200 248 C138 250 90 288 66 346 C50 386 52 432 80 458 C112 468 288 468 320 458 C348 432 350 386 334 346 C310 288 262 250 200 248 Z" fill="url(#d-bodyGrad)" stroke="#04101d" stroke-width="2"/>
+  <ellipse cx="200" cy="362" rx="132" ry="100" fill="url(#d-bodyGlow)"/>
+
+  <!-- ============ 前肢与巨爪 ============ -->
+  <g id="d-legL">
+    <path d="M98 386 C90 408 92 430 102 446 C120 452 148 452 164 444 C170 420 168 398 160 380 Z" fill="url(#d-legGrad)" stroke="#04101d" stroke-width="1.8"/>
+    <g fill="none" stroke="#6d9cc2" stroke-linecap="round" opacity=".38">
+      <path d="M112 418 C108 428 108 436 112 444" stroke-width="1.6"/>
+      <path d="M150 414 C154 424 154 434 150 444" stroke-width="1.6"/>
+    </g>
+  </g>
+  <g transform="translate(400 0) scale(-1 1)"><use href="#d-legL"/></g>
+
+  <!-- ============ 宽阔狮鬃：外层玄蓝 15 簇，内层银灰 16 簇 ============ -->
+  <g transform="translate(200 186)">
+    <g>
+      <use href="#d-tuftDark"/>
+      <use href="#d-tuftDark" transform="rotate(22.5)"/>
+      <use href="#d-tuftDark" transform="rotate(-22.5)"/>
+      <use href="#d-tuftDark" transform="rotate(45)"/>
+      <use href="#d-tuftDark" transform="rotate(-45)"/>
+      <use href="#d-tuftDark" transform="rotate(67.5)"/>
+      <use href="#d-tuftDark" transform="rotate(-67.5)"/>
+      <use href="#d-tuftDark" transform="rotate(90)"/>
+      <use href="#d-tuftDark" transform="rotate(-90)"/>
+      <use href="#d-tuftDark" transform="rotate(112.5)"/>
+      <use href="#d-tuftDark" transform="rotate(-112.5)"/>
+      <use href="#d-tuftDark" transform="rotate(135)"/>
+      <use href="#d-tuftDark" transform="rotate(-135)"/>
+      <use href="#d-tuftDark" transform="rotate(157.5)"/>
+      <use href="#d-tuftDark" transform="rotate(-157.5)"/>
+    </g>
+    <g transform="scale(1.1)">
+      <use href="#d-tuftLight" transform="rotate(11.25) scale(.84)"/>
+      <use href="#d-tuftLight" transform="rotate(-11.25) scale(.84)"/>
+      <use href="#d-tuftLight" transform="rotate(33.75) scale(.85)"/>
+      <use href="#d-tuftLight" transform="rotate(-33.75) scale(.85)"/>
+      <use href="#d-tuftLight" transform="rotate(56.25) scale(.86)"/>
+      <use href="#d-tuftLight" transform="rotate(-56.25) scale(.86)"/>
+      <use href="#d-tuftLight" transform="rotate(78.75) scale(.87)"/>
+      <use href="#d-tuftLight" transform="rotate(-78.75) scale(.87)"/>
+      <use href="#d-tuftLight" transform="rotate(101.25) scale(.86)"/>
+      <use href="#d-tuftLight" transform="rotate(-101.25) scale(.86)"/>
+      <use href="#d-tuftLight" transform="rotate(123.75) scale(.84)"/>
+      <use href="#d-tuftLight" transform="rotate(-123.75) scale(.84)"/>
+      <use href="#d-tuftLight" transform="rotate(146.25) scale(.82)"/>
+      <use href="#d-tuftLight" transform="rotate(-146.25) scale(.82)"/>
+      <use href="#d-tuftLight" transform="rotate(168.75) scale(.8)"/>
+      <use href="#d-tuftLight" transform="rotate(-168.75) scale(.8)"/>
+    </g>
+  </g>
+
+  <!-- ============ 双耳 ============ -->
+  <use href="#d-earL"/>
+  <use href="#d-earL" transform="translate(400 0) scale(-1 1)"/>
+
+  <!-- ============ 头颅 ============ -->
+  <path d="M200 106 C250 104 291 132 299 178 C305 216 288 252 247 269 C229 278 171 278 153 269 C112 252 95 216 101 178 C109 132 150 104 200 106 Z" fill="url(#d-skullGrad)" stroke="#040d19" stroke-width="2.2"/>
+  <!-- 头顶厚毛走势 -->
+  <g fill="none" stroke-linecap="round">
+    <g stroke="#a3cae8" stroke-opacity=".4" stroke-width="1.7">
+      <path d="M177 117 C164 122 152 132 145 146"/>
+      <path d="M223 117 C236 122 248 132 255 146"/>
+      <path d="M165 131 C153 140 144 153 140 166"/>
+      <path d="M235 131 C247 140 256 153 260 166"/>
+      <path d="M156 150 C143 164 134 180 130 196"/>
+      <path d="M244 150 C257 164 266 180 270 196"/>
+    </g>
+    <g stroke="#061221" stroke-opacity=".55" stroke-width="1.6">
+      <path d="M170 124 C158 132 148 142 142 156"/>
+      <path d="M230 124 C242 132 252 142 258 156"/>
+      <path d="M153 142 C141 156 132 172 127 188"/>
+      <path d="M247 142 C259 156 268 172 273 188"/>
+    </g>
+  </g>
+
+  <!-- 颊侧银灰厚毛 -->
+  <g id="d-cheekL">
+    <path d="M146 198 C118 202 94 222 84 250 C78 266 84 282 100 292 C110 278 128 270 152 272 C148 252 150 226 160 206 C156 202 151 199 146 198 Z" fill="url(#d-cheekGrad)" stroke="#0a1729" stroke-width="1.8" stroke-linejoin="round"/>
+    <g fill="none" stroke-linecap="round">
+      <path d="M133 214 C116 224 102 240 94 258" stroke="#ffffff" stroke-opacity=".62" stroke-width="1.8"/>
+      <path d="M139 230 C124 238 112 250 104 264" stroke="#eaf5ff" stroke-opacity=".5" stroke-width="1.5"/>
+      <path d="M143 246 C130 254 120 264 112 276" stroke="#eaf5ff" stroke-opacity=".4" stroke-width="1.3"/>
+      <path d="M126 220 C112 230 100 244 92 260" stroke="#35597c" stroke-opacity=".6" stroke-width="1.4"/>
+    </g>
+  </g>
+  <use href="#d-cheekL" transform="translate(400 0) scale(-1 1)"/>
+
+  <!-- ============ 额星 · 第三眼 ============ -->
+  <g>
+    <g fill="none" stroke="#ffd76a" stroke-linecap="round" opacity=".8">
+      <path d="M200 104 L200 93" stroke-width="2.2"/>
+      <path d="M171 114 L163 101" stroke-width="1.8"/>
+      <path d="M229 114 L237 101" stroke-width="1.8"/>
+      <path d="M155 139 L143 139" stroke-width="1.6"/>
+      <path d="M245 139 L257 139" stroke-width="1.6"/>
+      <path d="M160 154 L150 160" stroke-width="1.4" opacity=".8"/>
+      <path d="M240 154 L250 160" stroke-width="1.4" opacity=".8"/>
+    </g>
+    <path d="M200 109 L209 128 L229 138 L209 147 L200 168 L191 147 L171 138 L191 128 Z" fill="url(#d-starGrad)" stroke="#5a3007" stroke-width="1.5" stroke-linejoin="round"/>
+    <path d="M200 118 L206.5 131.5 L220 138 L206.5 144.5 L200 160 L193.5 144.5 L180 138 L193.5 131.5 Z" fill="#0b2434" stroke="#ffe699" stroke-width=".9" stroke-linejoin="round"/>
+    <g filter="url(#d-glowJade)">
+      <path d="M200 124 C209 131 210 141 200 153 C190 141 191 131 200 124 Z" fill="url(#d-thirdGrad)" stroke="#4a2206" stroke-width="1.1"/>
+      <circle cx="200" cy="138.5" r="4.9" fill="url(#d-jadeIris)" stroke="#0d4a45" stroke-width=".7"/>
+      <ellipse cx="200" cy="138.5" rx="1.5" ry="4.4" fill="#052421"/>
+      <circle cx="198.3" cy="136.1" r="1.25" fill="#ffffff" opacity=".92"/>
+    </g>
+    <circle cx="200" cy="109" r="2.2" fill="#fff6c8" stroke="#8a4a0b" stroke-width=".8"/>
+    <circle cx="200" cy="168" r="1.7" fill="#ffd76a"/>
+  </g>
+
+  <!-- ============ 金瞳怒目 ============ -->
+  <g>
+    <use href="#d-eyeL"/>
+    <use href="#d-eyeL" transform="translate(400 0) scale(-1 1)"/>
+  </g>
+
+  <!-- ============ 吻部：鼻梁、吻垫、口、獠牙、垂腮、鼻镜 ============ -->
+  <g>
+    <!-- 鼻梁 -->
+    <path d="M174 170 C184 161 216 161 226 170 C230 186 236 204 242 222 C228 234 214 236 200 236 C186 236 172 234 158 222 C164 204 170 186 174 170 Z" fill="url(#d-bridgeGrad)" stroke="#152a41" stroke-width="1.4" stroke-linejoin="round"/>
+    <path d="M199 172 C197 188 198 204 200 218" fill="none" stroke="#f4f9fe" stroke-opacity=".55" stroke-width="2.4" stroke-linecap="round"/>
+    <g fill="none" stroke="#4f6f8e" stroke-opacity=".55" stroke-width="1.2" stroke-linecap="round">
+      <path d="M183 182 C180 194 175 206 168 216"/>
+      <path d="M217 182 C220 194 225 206 232 216"/>
+    </g>
+    <!-- 宽厚吻垫 -->
+    <path d="M150 232 C152 212 172 202 200 202 C228 202 248 212 250 232 C252 248 244 264 232 270 C218 276 182 276 168 270 C156 264 148 248 150 232 Z" fill="url(#d-muzzleGrad)" stroke="#13263b" stroke-width="1.6" stroke-linejoin="round"/>
+    <!-- 吻垫纹理 -->
+    <g fill="none" stroke="#466887" stroke-opacity=".65" stroke-width="1.3" stroke-linecap="round">
+      <path d="M158 236 C150 238 146 244 147 250"/>
+      <path d="M155 246 C148 248 145 253 147 258"/>
+      <path d="M242 236 C250 238 254 244 253 250"/>
+      <path d="M245 246 C252 248 255 253 253 258"/>
+    </g>
+    <!-- 口腔 -->
+    <path d="M160 249 C175 265 189 261 200 256 C211 261 225 265 240 249 C239 265 234 280 222 290 C212 296 188 296 178 290 C166 280 161 265 160 249 Z" fill="url(#d-mouthGrad)"/>
+    <!-- 舌 -->
+    <path d="M190 290 C189 279 194 272 200 271 C206 272 211 279 210 290 C205 296 195 296 190 290 Z" fill="url(#d-tongueGrad)"/>
+    <path d="M200 274 L200 290" stroke="#5e1122" stroke-width="1.2" stroke-linecap="round" opacity=".7"/>
+    <!-- 下颌 -->
+    <path d="M170 285 C181 297 219 297 230 285 C229 301 217 313 200 316 C183 313 171 301 170 285 Z" fill="url(#d-chinGrad)" stroke="#0e2035" stroke-width="1.4" stroke-linejoin="round"/>
+    <g fill="none" stroke="#dbe9f5" stroke-opacity=".45" stroke-width="1.3" stroke-linecap="round">
+      <path d="M190 302 C188 306 187 310 188 313"/>
+      <path d="M210 302 C212 306 213 310 212 313"/>
+    </g>
+    <!-- 垂腮 -->
+    <g id="d-jowlL">
+      <path d="M150 230 C140 248 137 270 146 287 C156 300 177 300 186 289 C178 281 170 269 166 250 C162 241 156 234 150 230 Z" fill="url(#d-jowlGrad)" stroke="#112338" stroke-width="1.5" stroke-linejoin="round"/>
+      <path d="M148 250 C143 262 144 276 152 286" fill="none" stroke="#f4f9fe" stroke-opacity=".6" stroke-width="1.7" stroke-linecap="round"/>
+    </g>
+    <use href="#d-jowlL" transform="translate(400 0) scale(-1 1)"/>
+    <!-- 上唇墨线 -->
+    <path d="M156 249 C170 264 188 261 200 256 C212 261 230 264 244 249" fill="none" stroke="#0a1522" stroke-width="2.6" stroke-linecap="round"/>
+    <!-- 上排小齿 -->
+    <g fill="url(#d-fangGrad)" stroke="#41586e" stroke-width=".8" stroke-linejoin="round">
+      <path d="M187 262 L190 269 Q193 272 196 269 L197 259 Z"/>
+      <path d="M213 262 L210 269 Q207 272 204 269 L203 259 Z"/>
+    </g>
+    <!-- 上獠牙 -->
+    <g id="d-fangs">
+      <path d="M172 255 C164 265 159 278 160 294 C167 285 176 273 185 259 C181 256 176 254 172 255 Z" fill="url(#d-fangGrad)" stroke="#2e4458" stroke-width="1.1" stroke-linejoin="round"/>
+      <path d="M228 255 C236 265 241 278 240 294 C233 285 224 273 215 259 C219 256 224 254 228 255 Z" fill="url(#d-fangGrad)" stroke="#2e4458" stroke-width="1.1" stroke-linejoin="round"/>
+      <path d="M167 271 C166 280 165 285 164 288" fill="none" stroke="#ffffff" stroke-opacity=".8" stroke-width="1.3" stroke-linecap="round"/>
+      <path d="M233 271 C234 280 235 285 236 288" fill="none" stroke="#ffffff" stroke-opacity=".8" stroke-width="1.3" stroke-linecap="round"/>
+      <!-- 下獠牙上翘 -->
+      <path d="M184 292 C183 282 184 273 189 263 C193 273 196 282 197 291 Z" fill="url(#d-fangGrad)" stroke="#2e4458" stroke-width="1" stroke-linejoin="round"/>
+      <path d="M216 292 C217 282 216 273 211 263 C207 273 204 282 203 291 Z" fill="url(#d-fangGrad)" stroke="#2e4458" stroke-width="1" stroke-linejoin="round"/>
+    </g>
+    <!-- 圆厚鼻镜 -->
+    <path d="M161 230 C170 218 186 215 200 215 C214 215 230 218 239 230 C243 239 238 249 228 253 C216 257 184 257 172 253 C162 249 157 239 161 230 Z" fill="url(#d-noseGrad)" stroke="#03080f" stroke-width="1.7" stroke-linejoin="round"/>
+    <path d="M170 227 C180 219 191 217 200 217 C209 217 220 219 230 227" fill="none" stroke="#c0d9ef" stroke-opacity=".55" stroke-width="2" stroke-linecap="round"/>
+    <ellipse cx="178" cy="222.5" rx="6" ry="2.3" transform="rotate(-18 178 222.5)" fill="#d4e8f8" opacity=".35"/>
+    <g fill="#02060c">
+      <path d="M171 240 C173 234 183 233 188 238 C192 243 186 249 178 247 C173 246 170 243 171 240 Z"/>
+      <path d="M229 240 C227 234 217 233 212 238 C208 243 214 249 222 247 C227 246 230 243 229 240 Z"/>
+    </g>
+    <path d="M200 253 L200 263" fill="none" stroke="#060d18" stroke-width="2.6" stroke-linecap="round"/>
+    <path d="M194 252 C197 256 203 256 206 252" fill="none" stroke="#0a1626" stroke-opacity=".6" stroke-width="1.4" stroke-linecap="round"/>
+  </g>
+
+  <!-- ============ 胸鬃：胸前银蓝披毛 ============ -->
+  <g>
+    <path d="M138 326 C162 316 238 316 262 326 C266 360 246 398 200 438 C154 398 134 360 138 326 Z" fill="url(#d-bibGrad)" stroke="#071524" stroke-width="1.6"/>
+    <!-- 两侧长披毛 -->
+    <path d="M160 338 C132 352 112 378 100 408 C124 400 146 410 162 432 C166 404 176 380 190 350 C180 344 170 340 160 338 Z" fill="#23496c" stroke="#071524" stroke-width="1.5" stroke-linejoin="round"/>
+    <path d="M240 338 C268 352 288 378 300 408 C276 400 254 410 238 432 C234 404 224 380 210 350 C220 344 230 340 240 338 Z" fill="#23496c" stroke="#071524" stroke-width="1.5" stroke-linejoin="round"/>
+    <!-- 中央银蓝披鬃 -->
+    <path d="M200 340 C184 358 168 382 160 406 C176 398 190 386 200 372 C210 386 224 398 240 406 C232 382 216 358 200 340 Z" fill="url(#d-bibLight)" stroke="#122b45" stroke-width="1.5" stroke-linejoin="round"/>
+    <path d="M200 372 C190 390 184 408 182 428 C190 416 196 410 200 402 C204 410 210 416 218 428 C216 408 210 390 200 372 Z" fill="url(#d-bibLight)" stroke="#122b45" stroke-width="1.4" stroke-linejoin="round"/>
+    <g fill="none" stroke="#ffffff" stroke-opacity=".42" stroke-width="1.4" stroke-linecap="round">
+      <path d="M138 359 C126 370 116 384 111 396"/>
+      <path d="M262 359 C274 370 284 384 289 396"/>
+      <path d="M200 350 C194 358 188 368 183 378"/>
+      <path d="M200 382 C196 390 193 398 191 408"/>
+    </g>
+    <g fill="none" stroke="#6fa5c9" stroke-opacity=".5" stroke-width="1.4" stroke-linecap="round">
+      <path d="M146 356 C160 384 178 402 200 420 C222 402 240 384 254 356"/>
+    </g>
+  </g>
+
+  <!-- ============ 肩甲 · 左 ============ -->
+  <g id="d-armorL">
+    <!-- 下层叠片 -->
+    <path d="M68 392 C88 406 118 404 144 380 C146 400 134 420 112 432 C90 426 74 412 68 392 Z" fill="url(#d-armorPlate)" stroke="#e7b650" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M96 420 C110 420 126 410 138 394 C140 408 130 424 112 436 C104 432 98 426 96 420 Z" fill="#0a2238" stroke="#c69436" stroke-width="1.6" stroke-linejoin="round"/>
+    <!-- 主肩甲 -->
+    <path d="M54 342 C70 320 112 312 142 326 C154 334 156 350 150 366 C142 388 122 406 98 414 C78 408 60 390 52 366 C49 356 50 348 54 342 Z" fill="url(#d-armorGrad)" stroke="#f0c35c" stroke-width="2.6" stroke-linejoin="round"/>
+    <!-- 内沿描金 -->
+    <path d="M64 344 C78 328 112 322 136 334 C144 340 146 352 142 364 C134 382 118 396 98 404 C82 398 68 382 62 364 C59 356 60 350 64 344 Z" fill="none" stroke="#7fe0cd" stroke-opacity=".45" stroke-width="1.4"/>
+    <!-- 甲面高光与铆钉 -->
+    <path d="M64 340 C80 326 110 321 134 329" fill="none" stroke="#b9f3e6" stroke-opacity=".5" stroke-width="2.2" stroke-linecap="round"/>
+    <circle cx="70" cy="356" r="3" fill="url(#d-jadeGem)" stroke="#ffd66b" stroke-width="1.2"/>
+    <circle cx="136" cy="336" r="3" fill="url(#d-jadeGem)" stroke="#ffd66b" stroke-width="1.2"/>
+    <circle cx="104" cy="408" r="2.4" fill="#ffe08a" stroke="#6b3908" stroke-width=".8"/>
+    <!-- 祥云火纹 -->
+    <use href="#d-cloudMotif" transform="translate(24 8) scale(1.02)"/>
+    <!-- 青玉火舌 -->
+    <g fill="none" stroke-linecap="round">
+      <path d="M112 336 C116 328 124 322 134 320" stroke="#7cefd4" stroke-width="2.2"/>
+      <path d="M122 376 C128 370 132 362 134 354" stroke="#7cefd4" stroke-opacity=".8" stroke-width="1.8"/>
+    </g>
+  </g>
+  <use href="#d-armorL" transform="translate(400 0) scale(-1 1)"/>
+
+  <!-- ============ 护腕金箍 ============ -->
+  <g id="d-bracerL">
+    <path d="M98 420 C116 430 148 432 168 422 L172 438 C150 448 116 448 94 438 Z" fill="url(#d-collarGrad)" stroke="#5a3208" stroke-width="1.5" stroke-linejoin="round"/>
+    <path d="M104 425 C122 431 146 432 164 426" fill="none" stroke="#fff4bb" stroke-opacity=".75" stroke-width="1.4" stroke-linecap="round"/>
+    <circle cx="133" cy="436" r="5" fill="url(#d-jadeGem)" stroke="#ffe08a" stroke-width="1.4"/>
+  </g>
+  <use href="#d-bracerL" transform="translate(400 0) scale(-1 1)"/>
+
+  <!-- ============ 巨爪 · 左（四趾带钩爪） ============ -->
+  <g id="d-pawL">
+    <path d="M92 459 C88 444 96 430 114 423 C132 416 152 418 166 428 C177 436 181 448 177 459 C160 463 110 463 92 459 Z" fill="url(#d-pawGrad)" stroke="#04101d" stroke-width="1.9"/>
+    <!-- 趾 -->
+    <g fill="url(#d-toeGrad)" stroke="#071625" stroke-width="1.5" stroke-linejoin="round">
+      <path d="M100 448 C99 436 105 428 111 428 C118 428 123 436 122 448 C122 454 118 457 111 457 C104 457 100 454 100 448 Z"/>
+      <path d="M119 448 C118 432 124 424 131 424 C138 424 142 433 142 448 C142 455 138 458 131 458 C124 458 119 455 119 448 Z"/>
+      <path d="M140 448 C139 433 145 425 151 425 C158 425 163 434 162 448 C162 455 158 458 151 458 C144 458 140 455 140 448 Z"/>
+      <path d="M159 449 C158 437 163 430 169 431 C176 432 180 440 179 450 C179 455 175 458 169 458 C163 458 159 455 159 449 Z"/>
+    </g>
+    <!-- 趾节高光 -->
+    <g fill="none" stroke="#d5e9fa" stroke-opacity=".55" stroke-width="1.5" stroke-linecap="round">
+      <path d="M106 440 C106 435 108 432 111 432"/>
+      <path d="M126 436 C126 431 128 428 131 428"/>
+      <path d="M146 437 C146 432 148 429 151 429"/>
+      <path d="M165 441 C165 437 167 434 169 434"/>
+    </g>
+    <!-- 钩爪 -->
+    <g fill="url(#d-clawGrad)" stroke="#1a2e42" stroke-width="1.1" stroke-linejoin="round">
+      <path d="M106 454 C106 460 108 463 112 466 C115 462 118 459 118 454 C114 456 110 456 106 454 Z"/>
+      <path d="M125 455 C125 461 128 464 132 467 C135 463 138 460 138 455 C134 457 129 457 125 455 Z"/>
+      <path d="M146 455 C146 461 148 464 152 467 C155 463 158 460 158 455 C154 457 150 457 146 455 Z"/>
+      <path d="M163 454 C163 460 165 463 169 465 C172 462 175 458 175 454 C171 456 167 456 163 454 Z"/>
+    </g>
+  </g>
+  <use href="#d-pawL" transform="translate(400 0) scale(-1 1)"/>
+
+  <!-- ============ 古金青玉项圈 ============ -->
+  <g>
+    <!-- 底影 -->
+    <path d="M94 288 C120 322 158 336 200 336 C242 336 280 322 306 288" fill="none" stroke="#05111e" stroke-opacity=".65" stroke-width="32" stroke-linecap="round"/>
+    <!-- 古金主体 -->
+    <path d="M94 285 C120 319 158 333 200 333 C242 333 280 319 306 285" fill="none" stroke="url(#d-collarGrad)" stroke-width="24" stroke-linecap="round"/>
+    <!-- 上缘高光、下缘暗线 -->
+    <path d="M96 279 C122 312 160 325 200 325 C240 325 278 312 304 279" fill="none" stroke="#fff6c4" stroke-opacity=".6" stroke-width="2" stroke-linecap="round"/>
+    <path d="M96 294 C122 327 160 341 200 341 C240 341 278 327 304 294" fill="none" stroke="#6e3d0a" stroke-opacity=".6" stroke-width="2" stroke-linecap="round"/>
+    <!-- 青玉珐琅镶片 -->
+    <path d="M94 285 C120 319 158 333 200 333 C242 333 280 319 306 285" fill="none" stroke="url(#d-jadeGrad)" stroke-width="9" stroke-linecap="round" stroke-dasharray="24 11" stroke-dashoffset="1"/>
+    <path d="M94 282 C120 316 158 330 200 330 C242 330 280 316 306 282" fill="none" stroke="#ffffff" stroke-opacity=".4" stroke-width="1.3" stroke-linecap="round" stroke-dasharray="16 19" stroke-dashoffset="5"/>
+    <!-- 金铆钉 -->
+    <g fill="#fff0a6" stroke="#8a4d0e" stroke-width=".9">
+      <circle cx="109" cy="298" r="2.7"/>
+      <circle cx="131" cy="318" r="2.7"/>
+      <circle cx="156" cy="330" r="2.5"/>
+      <circle cx="291" cy="298" r="2.7"/>
+      <circle cx="269" cy="318" r="2.7"/>
+      <circle cx="244" cy="330" r="2.5"/>
+    </g>
+    <!-- 中央金牌 -->
+    <path d="M172 326 C182 316 218 316 228 326 C233 338 224 352 200 357 C176 352 167 338 172 326 Z" fill="url(#d-goldGrad)" stroke="#5b2e07" stroke-width="1.8" stroke-linejoin="round"/>
+    <path d="M179 328 C188 322 212 322 221 328" fill="none" stroke="#fff8d0" stroke-opacity=".75" stroke-width="1.6" stroke-linecap="round"/>
+    <!-- 八芒天罡徽 -->
+    <path d="M200 323 L203 333 L213 336 L203 339 L200 349 L197 339 L187 336 L197 333 Z" fill="url(#d-medGrad)" stroke="#073c40" stroke-width="1"/>
+    <circle cx="200" cy="336" r="2.2" fill="#eafff6"/>
+  </g>
+
+  <!-- ============ 鎏金法铃 ============ -->
+  <g>
+    <!-- 铃环 -->
+    <circle cx="200" cy="350" r="7" fill="none" stroke="#5b3208" stroke-width="5"/>
+    <circle cx="200" cy="350" r="7" fill="none" stroke="#ffd968" stroke-width="2.8"/>
+    <!-- 铃身 -->
+    <g filter="url(#d-glowGold)">
+      <path d="M181 352 C188 345 212 345 219 352 C228 358 233 370 230 380 C220 386 180 386 170 380 C167 370 172 358 181 352 Z" fill="url(#d-bellGrad)" stroke="#5a3207" stroke-width="1.7" stroke-linejoin="round"/>
+    </g>
+    <path d="M180 358 C188 353 212 353 220 358" fill="none" stroke="#fff6c8" stroke-opacity=".7" stroke-width="1.8" stroke-linecap="round"/>
+    <path d="M172 376 C182 381 218 381 228 376" fill="none" stroke="#7a440d" stroke-opacity=".75" stroke-width="1.6" stroke-linecap="round"/>
+    <!-- 铃身青玉星徽 -->
+    <path d="M200 360 L203.5 369.5 L213 373 L203.5 376.5 L200 386 L196.5 376.5 L187 373 L196.5 369.5 Z" fill="url(#d-medGrad)" stroke="#0b5052" stroke-width=".9" stroke-linejoin="round"/>
+    <!-- 铃口 -->
+    <path d="M186 378 C192 381 198 381 200 378 C202 381 208 381 214 378" fill="none" stroke="#5a3007" stroke-width="2.6" stroke-linecap="round"/>
+    <ellipse cx="185" cy="362" rx="4.2" ry="2.6" transform="rotate(-38 185 362)" fill="#ffffff" opacity=".7"/>
+    <!-- 铃舌 -->
+    <circle cx="200" cy="387" r="4" fill="url(#d-goldGrad)" stroke="#5a3207" stroke-width="1.2"/>
+  </g>
+
+  <!-- ============ 星尘与金火星 ============ -->
+  <g fill="#ffe08a" filter="url(#d-glowGold)">
+    <circle cx="58" cy="250" r="2"/>
+    <circle cx="342" cy="250" r="2"/>
+    <circle cx="120" cy="78" r="1.7"/>
+    <circle cx="280" cy="78" r="1.7"/>
+    <circle cx="46" cy="318" r="1.6"/>
+    <circle cx="354" cy="318" r="1.6"/>
+  </g>
+  <g fill="#8ff2db" opacity=".8">
+    <circle cx="72" cy="108" r="1.6"/>
+    <circle cx="328" cy="108" r="1.6"/>
+    <circle cx="36" cy="206" r="1.4"/>
+    <circle cx="364" cy="206" r="1.4"/>
+    <circle cx="152" cy="52" r="1.3"/>
+    <circle cx="248" cy="52" r="1.3"/>
+  </g>
+  </g>
+</g><g id="boss-crown" transform="translate(200 66) scale(0.94)" aria-hidden="true"><ellipse cx="0" cy="-26" rx="92" ry="66" fill="url(#boss-crown-halo)"/><path d="M -55 4 L -67 -49 L -35 -23 L 0 -64 L 35 -23 L 67 -49 L 55 4 Z" fill="url(#boss-crown-gold)" stroke="#4c150e" stroke-width="3.4" stroke-linejoin="round"/><path d="M -50 2 L -59 -32 L -32 -10 L 0 -47 L 32 -10 L 59 -32 L 50 2 Z" fill="url(#boss-crown-rim)" opacity=".92"/><path d="M -42 -4 L -51 -31 M -22 -2 L -4 -40 M 22 -2 L 4 -40 M 42 -4 L 51 -31" fill="none" stroke="#ffe6a4" stroke-width="2.4" stroke-linecap="round" opacity=".55"/><rect x="-58" y="-7" width="116" height="21" rx="7" fill="url(#boss-crown-gold)" stroke="#4c150e" stroke-width="3"/><rect x="-50" y="-1" width="100" height="7" rx="3.5" fill="none" stroke="#fff0b3" stroke-width="1.3" opacity=".7"/><circle cx="-67" cy="-49" r="6.4" fill="#ffe3a0" stroke="#6a2113" stroke-width="2"/><circle cx="-68.6" cy="-50.92" r="2.176" fill="#fffbe8" opacity=".9"/><circle cx="0" cy="-64" r="7" fill="#ffe3a0" stroke="#6a2113" stroke-width="2"/><circle cx="-1.75" cy="-66.1" r="2.3800000000000003" fill="#fffbe8" opacity=".9"/><circle cx="67" cy="-49" r="6.4" fill="#ffe3a0" stroke="#6a2113" stroke-width="2"/><circle cx="65.4" cy="-50.92" r="2.176" fill="#fffbe8" opacity=".9"/><circle cx="0" cy="3.5" r="9.2" fill="#5a1518" stroke="#ffd077" stroke-width="2.2"/><circle cx="0" cy="3.5" r="6.4" fill="url(#boss-crown-gem)"/><circle cx="-32" cy="3.5" r="4.1" fill="url(#boss-crown-gem)" stroke="#ffe3a0" stroke-width=".8"/><circle cx="32" cy="3.5" r="4.1" fill="url(#boss-crown-gem)" stroke="#ffe3a0" stroke-width=".8"/><ellipse cx="-1.8" cy="1.2" rx="2" ry="1.4" fill="#fff8e9" opacity=".9"/></g></svg>

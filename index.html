@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#050f19">
+  <meta name="description" content="修仙挂机小游戏 · 《月下问剑》UI 概念稿：月下云海、十五妖兽随机出怪、暗红加冕妖王，以及 1转解锁的自动神通「剑开天门」演示。">
+  <title>月下问剑 · 修仙挂机 UI 概念稿</title>
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    if (new URLSearchParams(location.search).has("still")) {
+      document.documentElement.classList.add("still");
+    }
+  </script>
+  <style>
+    /* 可玩 DEMO 入口：只新增这一枚直达 play.html 的入口，不动原有概念稿组件。 */
+    .play-entry {
+      position: fixed; top: 22px; right: 28px; z-index: 120;
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 10px 18px; border-radius: 999px;
+      color: #211908; background: linear-gradient(180deg, #ffe9b3, #f0c675);
+      border: 1px solid rgba(255, 244, 208, .92);
+      font: 700 14px/1 "Microsoft YaHei", "PingFang SC", sans-serif;
+      letter-spacing: .06em; text-decoration: none; white-space: nowrap;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, .38), 0 0 0 3px rgba(10, 25, 36, .55), inset 0 1px 0 rgba(255, 255, 255, .55);
+      transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
+    }
+    .play-entry:hover { transform: translateY(-2px); background: linear-gradient(180deg, #fff1c8, #f5d492); box-shadow: 0 12px 28px rgba(0, 0, 0, .45), 0 0 0 3px rgba(10, 25, 36, .55), 0 0 26px rgba(245, 212, 146, .4); }
+    .play-entry:focus-visible { outline: 2px solid #7af4df; outline-offset: 3px; }
+    .play-entry i { font-style: normal; font-size: 16px; line-height: 1; transform: translateY(-.5px); }
+    @media (max-width: 700px) {
+      .play-entry { top: 9px; right: 54px; padding: 7px 12px; font-size: 12px; gap: 5px; box-shadow: 0 4px 14px rgba(0, 0, 0, .35), 0 0 0 2px rgba(10, 25, 36, .6), inset 0 1px 0 rgba(255, 255, 255, .5); }
+      .play-entry i { font-size: 13px; }
+      .play-entry:hover { transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="showcase">
+    <!-- ============ 宽屏左栏：设计说明 ============ -->
+    <aside class="intro" aria-label="设计说明">
+      <p class="intro__eyebrow">修仙挂机小游戏 · UI 概念稿 <span class="ver">v0.8 / 2026.12</span></p>
+      <h1>月下问剑<em>一息一层</em></h1>
+      <p class="intro__lead">把「层数」放在最高处，把一轮又一轮的“好像能再撑一层”留在画面中央。极简竖屏挂机，像《点击英雄》一样不画主角，战斗舞台只留妖兽、飘字与月下云海。</p>
+
+      <div class="intro__meta">
+        <div><span>画布 / 屏幕</span><b>430 × 932</b></div>
+        <div><span>战斗画面</span><b>只放妖兽</b></div>
+        <div><span>首领</span><b id="introBossName">噬月玄蛟</b></div>
+      </div>
+
+      <div class="scene-switch" role="group" aria-label="切换演示场景">
+        <button class="scene-btn is-active" type="button" data-set-scene="boss" aria-pressed="true">首领战 · 第30层</button>
+        <button class="scene-btn" type="button" data-set-scene="normal" aria-pressed="false">普通层 · 第29层</button>
+      </div>
+      <p class="intro__hint">屏幕可以点着玩：点画面出伤害飘字；「一键升级」、转世、自动都有可点的反馈。切换场景会从同一妖兽池里重新抽一只。</p>
+
+      <a class="intro__bestiary" href="bestiary.html" aria-label="打开十五妖兽录：十五小兵与暗红加冕妖王双形态">
+        <span class="intro__bestiary-icon" aria-hidden="true">妖</span>
+        <span class="intro__bestiary-copy">
+          <small>图鉴 · 十五妖兽</small>
+          <strong>十五小兵 · 暗红加冕妖王</strong>
+        </span>
+        <i aria-hidden="true">→</i>
+      </a>
+      <a class="intro__bestiary intro__fruit" href="fruit.html" aria-label="打开道果阁：先天道体、神通升阶、离线效率，由你自己选择">
+        <span class="intro__bestiary-icon" aria-hidden="true">果</span>
+        <span class="intro__bestiary-copy">
+          <small>道果阁 · 三出口</small>
+          <strong>道果阁：三出口 · 自行选择</strong>
+        </span>
+        <i aria-hidden="true">→</i>
+      </a>
+
+      <div class="palette" aria-label="主色板">
+        <i style="background:#081726" title="夜墨 #081726"></i>
+        <i style="background:#102d3a" title="深青 #102d3a"></i>
+        <i style="background:#7af4df" title="青玉 #7af4df"></i>
+        <i style="background:#f5d492" title="月金 #f5d492"></i>
+        <i style="background:#ed604c" title="朱砂 #ed604c"></i>
+        <i style="background:#edf5e9" title="素纸 #edf5e9"></i>
+      </div>
+      <p class="intro__foot">※ 单机修仙挂机 · 竖屏 H5 方向 · 名称与展示数值为 UI 示意。<br>本页只负责画面与手感演示，不替代《设计共识》《数值设计》。</p>
+    </aside>
+
+    <a class="play-entry" id="playEntry" data-play-entry href="play.html" aria-label="开始试玩：打开可玩的《月下问剑》DEMO"><span>开始试玩</span><i aria-hidden="true">→</i></a>
+
+    <!-- ============ 竖屏 430 × 932 ============ -->
+    <div class="device-shell" id="deviceShell">
+      <div class="screen" id="screen">
+        <div class="app" id="app" data-scene="boss">
+          <img class="app__bg" src="assets/scene-bg.svg" alt="" draggable="false">
+
+          <!-- 战斗舞台：不画主角，只放怪物（SVG 矢量手绘） -->
+          <img class="boss-art" src="assets/bosses/dragon.svg" alt="" draggable="false">
+          <img class="mob-art" src="assets/bestiary/wolf.svg" alt="青鬃妖狼 · 本色小兵形态" draggable="false">
+
+          <!-- 剑开天门 · 施放中的剑光与光晕（纯 CSS；仅 #app.is-skill-active 时显现） -->
+          <div class="swordlight" id="swordLight" aria-hidden="true">
+            <i class="swordlight__halo"></i>
+            <i class="swordlight__slash swordlight__slash--one"></i>
+            <i class="swordlight__slash swordlight__slash--two"></i>
+            <i class="swordlight__slash swordlight__slash--three"></i>
+          </div>
+
+          <!-- 顶栏 -->
+          <header class="topbar">
+            <button class="icon-btn" id="helpBtn" type="button" aria-label="打开概念稿说明" aria-haspopup="dialog">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M5.5 8h13M5.5 12h13M5.5 16h8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+            </button>
+            <div class="location"><span>云海试炼</span></div>
+            <button class="icon-btn" id="soundBtn" type="button" aria-label="音效开关：概念演示，暂未接入声音" aria-pressed="true" title="音效开关（概念演示）">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M4.5 9.5h3.2L12 6v12l-4.3-3.5H4.5v-5Z" stroke="currentColor" stroke-width="1.45" stroke-linejoin="round"/>
+                <path d="M15.5 9.2c1.5 1.5 1.5 4.1 0 5.6M18.2 6.6c2.9 2.9 2.9 7.9 0 10.8" stroke="currentColor" stroke-width="1.45" stroke-linecap="round"/>
+              </svg>
+            </button>
+          </header>
+
+          <!-- 最高处：层数 -->
+          <section class="floor-block" aria-label="当前层数">
+            <div class="floor-line">
+              <span class="floor-affix">第</span>
+              <span class="floor-num" id="floorNum">30</span>
+              <span class="floor-affix">层</span>
+            </div>
+            <div class="floor-meta">
+              <span class="realm-badge"><i></i><span id="realmName">金丹境</span></span>
+              <div class="floor-dots" id="floorDots" aria-hidden="true"></div>
+            </div>
+          </section>
+
+          <!-- 资源 -->
+          <div class="resource-row" aria-label="资源">
+            <div class="pill pill--spirit" title="演示：战斗中每秒自动入账 1,500 灵石">
+              <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <circle cx="8" cy="8" r="6" stroke="#efd18c" stroke-width="1.25"/>
+                <rect x="6.45" y="6.45" width="3.1" height="3.1" rx=".45" transform="rotate(45 8 8)" stroke="#efd18c" stroke-width="1.05"/>
+              </svg>
+              <span class="res-label">灵石</span><b id="spiritNum">28,641</b>
+            </div>
+            <div class="pill pill--xp">
+              <span class="res-label">修为</span>
+              <div class="xp-track"><i class="xp-fill" id="xpFill"></i></div>
+              <b id="xpPct">64%</b>
+            </div>
+          </div>
+
+          <!-- 首领名牌 -->
+          <section class="boss-plate" id="bossPlate" aria-label="首领信息">
+            <div class="boss-meta"><span class="boss-chip">BOSS</span><span class="boss-title">镇关妖王</span></div>
+            <h2 class="boss-name" id="bossName">噬月玄蛟</h2>
+            <div class="boss-bar-row">
+              <div class="boss-hp" id="bossHpBar" role="progressbar" aria-label="首领生命" aria-valuemin="0" aria-valuemax="100" aria-valuenow="86"><i class="boss-hp-fill" id="bossHpFill"></i></div>
+              <span class="timer" id="bossTimer" aria-label="首领剩余时间">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <circle cx="12" cy="13" r="7.5" stroke="currentColor" stroke-width="1.5"/>
+                  <path d="M12 9.2V13l2.7 1.6M9.4 2.8h5.2M12 2.8v2.7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span id="timerNum">24.8</span><small>s</small>
+              </span>
+            </div>
+          </section>
+
+          <!-- 普通层敌人名牌（data-scene="normal" 时显示） -->
+          <div class="enemy-chip">
+            <b id="enemyName">青鬃妖狼</b>
+            <small>第 29 层 · 普通妖兽</small>
+            <span class="enemy-hp"><i></i></span>
+          </div>
+
+          <!-- 伤害飘字层 -->
+          <div class="damage-layer" id="damageLayer" aria-hidden="true"></div>
+
+          <!-- 剑开天门 · 施放瞬间的题字（短暂装饰动画，不拦截点击） -->
+          <div class="skill-flash" id="skillFlash" aria-hidden="true"><b>剑开天门</b><small>攻击 ×2 · 8 秒</small></div>
+
+          <!-- 底部修行面板 -->
+          <section class="dock" aria-label="修行面板">
+            <div class="dock-head">
+              <span class="dock-title">修行</span>
+              <span class="dock-status" id="dockStatus"><i></i><span id="dockStatusText">自动升级中</span></span>
+            </div>
+
+            <div class="gear-row" aria-label="装备三件">
+              <div class="gear gear--helmet" title="头盔 · 生命 ×2.44（2阶）">
+                <svg class="gear__icon" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+                  <path d="M6.2 17.6v-3.5C6.2 9.2 9.5 5.6 14 5.2c4.5.4 7.8 4 7.8 8.9v3.5h-5.1v-4.2c-1.8-1.1-3.6-1.1-5.4 0v4.2H6.2Z" stroke="currentColor" stroke-width="1.45" stroke-linejoin="round"/>
+                  <path d="M14 5.4v6.8M11 20.9h6M10.2 23.3h7.6" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/>
+                </svg>
+                <div class="gear__text">
+                  <span class="gear__name">头盔</span>
+                  <span class="gear__mult" id="helmetMult">生命 ×2.44</span>
+                </div>
+                <span class="gear__tier" id="helmetTier">2阶</span>
+              </div>
+
+              <div class="gear gear--weapon" title="武器 · 攻击 ×2.07（2阶）">
+                <svg class="gear__icon" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+                  <path d="M14 3.4 17.2 7.3 15.6 17.2h-3.2L10.8 7.3 14 3.4Z" stroke="currentColor" stroke-width="1.45" stroke-linejoin="round" fill="currentColor" fill-opacity=".10"/>
+                  <path d="M9.4 17.2h9.2M14 17.2v5.6M11.3 23.3h5.4" stroke="currentColor" stroke-width="1.45" stroke-linecap="round"/>
+                </svg>
+                <div class="gear__text">
+                  <span class="gear__name">武器</span>
+                  <span class="gear__mult" id="weaponMult">攻击 ×2.07</span>
+                </div>
+                <span class="gear__tier" id="weaponTier">2阶</span>
+              </div>
+
+              <div class="gear gear--boots" title="鞋子 · 速度 ×1.22（2阶）">
+                <svg class="gear__icon" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+                  <path d="M10.2 4.8h5.6v9.5l5 3.1c1.3.8 1.6 2 1.3 3.2-.2.9-.9 1.5-1.9 1.5H8.3c-1.2 0-2.1-.9-2.1-2.1v-4.2c0-1 .5-1.6 1.4-2.1l2.6-1.5V4.8Z" stroke="currentColor" stroke-width="1.45" stroke-linejoin="round" fill="currentColor" fill-opacity=".07"/>
+                  <path d="M7.2 19.5h11.2M10.2 8.6h5.6" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+                </svg>
+                <div class="gear__text">
+                  <span class="gear__name">鞋子</span>
+                  <span class="gear__mult" id="bootsMult">速度 ×1.22</span>
+                </div>
+                <span class="gear__tier" id="bootsTier">2阶</span>
+              </div>
+            </div>
+
+            <div class="tech-row" aria-label="功法三本">
+              <div class="tech tech--qi" title="引气诀：攻击 +5% / 级">
+                <span class="tech__glyph" aria-hidden="true">引</span>
+                <div class="tech__info">
+                  <span class="tech__name">引气诀</span>
+                  <span class="tech__lv">Lv.<b id="qiLv">48</b></span>
+                </div>
+              </div>
+              <div class="tech tech--wind" title="御风诀：速度 +2% / 级">
+                <span class="tech__glyph" aria-hidden="true">御</span>
+                <div class="tech__info">
+                  <span class="tech__name">御风诀</span>
+                  <span class="tech__lv">Lv.<b id="windLv">30</b></span>
+                </div>
+              </div>
+              <div class="tech tech--guard" title="玄龟诀：生命 +5% / 级">
+                <span class="tech__glyph" aria-hidden="true">玄</span>
+                <div class="tech__info">
+                  <span class="tech__name">玄龟诀</span>
+                  <span class="tech__lv">Lv.<b id="guardLv">47</b></span>
+                </div>
+              </div>
+            </div>
+
+            <!-- 主动神通：剑开天门（全自动；只是状态条，不是按钮，没有蓝条 / 公共冷却） -->
+            <div class="skill-strip" id="skillStrip" role="group" aria-label="剑开天门：初悟阶，1转解锁，冷却好自动施放">
+              <span class="skill-strip__rune" aria-hidden="true">剑</span>
+              <span class="skill-strip__id">
+                <span class="skill-strip__titleline">
+                  <b class="skill-strip__name">剑开天门</b>
+                  <i class="skill-strip__auto">自动</i>
+                </span>
+                <small class="skill-strip__tier">初悟阶 · 1转解锁</small>
+              </span>
+              <span class="skill-strip__state">
+                <span class="skill-strip__bar" aria-hidden="true"><i id="skillBarFill"></i></span>
+                <span class="skill-strip__text" id="skillStateText">冷却 12.0s</span>
+              </span>
+            </div>
+
+            <div class="actions">
+              <button class="round-action round-action--rebirth" id="rebirthBtn" type="button" aria-haspopup="dialog" aria-label="转世重修，当前可获 9 枚先天道果">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M19.6 12a7.6 7.6 0 1 1-2.2-5.37" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                  <path d="M19.6 4.6v5h-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  <circle cx="12" cy="12" r="2.1" stroke="currentColor" stroke-width="1.2"/>
+                </svg>
+                <span class="round-action__label">转世</span>
+                <span class="round-action__badge" id="rebirthBadge">9</span>
+              </button>
+
+              <button class="action-primary" id="upgradeBtn" type="button" aria-label="一键升级；自动选择最划算的功法">
+                <span class="action-primary__text">一键升级</span>
+                <span class="action-primary__sub">自动挑最划算</span>
+              </button>
+
+              <button class="round-action round-action--auto is-on" id="autoBtn" type="button" aria-pressed="true" aria-label="自动升级">
+                <svg class="auto-ico" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M19.2 9.2A8 8 0 0 0 5.3 7.4M4.8 4.2v3.9h3.9M4.8 14.8a8 8 0 0 0 13.9 1.8M19.2 19.8v-3.9h-3.9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span class="round-action__label" id="autoLabel">自动·开</span>
+              </button>
+            </div>
+            <div class="home-indicator" aria-hidden="true"></div>
+          </section>
+
+          <!-- 轻提示 -->
+          <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+          <!-- 转世确认单 -->
+          <div class="overlay" id="rebirthOverlay" aria-hidden="true">
+            <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="rebirthTitle">
+              <button class="modal-close" type="button" data-close aria-label="关闭转世弹窗">×</button>
+              <div class="sheet__icon">
+                <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                  <path d="M16 4.8c3.1 4.4 3.1 9.8 0 14.1-3.1-4.3-3.1-9.7 0-14.1Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+                  <path d="M7.8 10.3c4.1 1.4 6.6 4.5 7.4 9.1-4.4-.2-7.4-2.8-8.9-7M24.2 10.3c-4.1 1.4-6.6 4.5-7.4 9.1 4.4-.2 7.4-2.8 8.9-7M4.2 18.1c3.3 5.4 8.3 7.8 11.8 7.8s8.5-2.4 11.8-7.8c-4.6 1.8-8.3 2-11.8 2s-7.2-.2-11.8-2Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+                  <circle cx="16" cy="20.2" r="1.9" fill="currentColor" opacity=".8"/>
+                </svg>
+              </div>
+              <p class="sheet__eyebrow">轮 回 一 转</p>
+              <h2 class="sheet__title" id="rebirthTitle">转世重修</h2>
+              <p class="sheet__desc">此世修为归零，但先天道果与已解锁的神通会随你进入下一世。</p>
+              <div class="reward"><span>可获</span><b id="rewardNum">9</b><span>先天道果</span></div>
+              <div class="rule-cols">
+                <div class="rule-col rule-col--lost">
+                  <h3>此世归零</h3>
+                  <p>境界 · 功法 · 灵石<br>三件装备 · 关卡</p>
+                </div>
+                <div class="rule-col rule-col--keep">
+                  <h3>随你转世</h3>
+                  <p>先天道果<br>先天道体<br>已解锁神通</p>
+                </div>
+              </div>
+              <div class="unlock-note" id="rebirthUnlock">
+                <p class="unlock-note__title">下一世解锁：<b>剑开天门</b></p>
+                <small>1转解锁 · 初悟阶：8 秒内攻击 ×2，冷却 45 秒（本页演示压缩为 12 秒）· 冷却好自动施放 · 转世后保留神通</small>
+              </div>
+              <p class="sheet__linkrow"><a class="help-link" href="fruit.html">带着道果去『道果阁』：三出口，自行选择 →</a></p>
+              <div class="sheet__actions">
+                <button class="sheet-btn sheet-btn--ghost" type="button" data-close>再等等</button>
+                <button class="sheet-btn sheet-btn--gold" type="button" id="rebirthConfirm">确认转世（演示）</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- 概念稿手记 -->
+          <div class="overlay" id="helpOverlay" aria-hidden="true">
+            <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
+              <button class="modal-close" type="button" data-close aria-label="关闭概念稿说明">×</button>
+              <div class="sheet__icon">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M4 5.5c2.7 0 5.2.6 8 2.1 2.8-1.5 5.3-2.1 8-2.1v12.8c-2.7 0-5.2.6-8 2.1-2.8-1.5-5.3-2.1-8-2.1V5.5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+                  <path d="M12 7.6v12.8M7 9.7c1.2.1 2.2.4 3.2.8M7 13c1.2.1 2.2.4 3.2.8M17 9.7c-1.2.1-2.2.4-3.2.8M17 13c-1.2.1-2.2.4-3.2.8" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <p class="sheet__eyebrow">概 念 稿 手 记</p>
+              <h2 class="sheet__title" id="helpTitle">怎么看这版 UI</h2>
+              <p class="sheet__desc">这页是可点的 UI 概念演示，名称、数值与结算均为示意，不是完整游戏。</p>
+              <ul class="help-list">
+                <li><b>点场景</b>点战斗画面出伤害飘字。</li>
+                <li><b>剑开天门</b><span>1转解锁。初悟阶 8 秒内<em>攻击 ×2</em>，冷却 45 秒；冷却好自动施放，没有蓝条、手动技能按钮或公共冷却。跨阵亡、换层不重置，转世保留。演示冷却压缩为 12 秒（非正式数值）。</span></li>
+                <li><b>一键升级</b>演示购买：功法 +1 级。</li>
+                <li><b>转世</b>确认单只演示、不重置本页；下一世解锁「剑开天门」，转世保留神通。</li>
+                <li><b>自动 / 音效</b>自动升级开关；战斗中每秒有 1,500 演示灵石入账。顶部两侧是手记与音效占位。</li>
+                <li><b>随机妖兽</b>十五种妖兽共用一个出怪池：普通层抽到本色小兵，首领战抽到暗红加冕的妖王；切换场景重抽一只。</li>
+                <li><b>妖兽图鉴</b>双相图鉴：<a class="help-link" href="bestiary.html">翻开《十五妖兽录》→</a></li>
+                <li><b>道果阁</b><span>三出口，自行选择：<a class="help-link" href="fruit.html">去道果阁看看 →</a></span></li>
+              </ul>
+              <p class="help-note">首领战演示：第 30 层 · 金丹境 · 装备 2 阶。十格 = 本层十只怪，每 10 层第 10 只是首领。三件装备：头盔→生命（×1.5625/阶）、武器→攻击（×1.44/阶）、鞋子→速度（×1.1025/阶）。</p>
+              <div class="sheet__actions">
+                <button class="sheet-btn sheet-btn--gold" type="button" data-close>知道了</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

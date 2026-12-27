@@ -1,0 +1,207 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" width="300" height="300" role="img" aria-label="暗红加冕妖王形态：青鬃妖狼正面像" class="boss-form" data-form="boss" data-species="wolf">
+  <title>青鬃妖狼 · 正面 · 暗红妖王形态</title>
+  <defs>
+    <linearGradient id="w-body" x1="60" y1="30" x2="240" y2="300" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#35877f"/>
+      <stop offset=".44" stop-color="#174a54"/>
+      <stop offset="1" stop-color="#092432"/>
+    </linearGradient>
+    <linearGradient id="w-light" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#a5f2da"/>
+      <stop offset=".5" stop-color="#48b2a6"/>
+      <stop offset="1" stop-color="#1d6570"/>
+    </linearGradient>
+    <linearGradient id="w-tail" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#84ead0"/>
+      <stop offset=".45" stop-color="#2e948e"/>
+      <stop offset="1" stop-color="#113b4a"/>
+    </linearGradient>
+    <linearGradient id="w-muzzle" x1="100" y1="150" x2="200" y2="236" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#9defd4"/>
+      <stop offset=".58" stop-color="#4ba59e"/>
+      <stop offset="1" stop-color="#246572"/>
+    </linearGradient>
+    <linearGradient id="w-fang" x1="0" y1="244" x2="0" y2="284" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff5d6"/>
+      <stop offset=".7" stop-color="#ffe9b6"/>
+      <stop offset="1" stop-color="#d6ab72"/>
+    </linearGradient>
+    <radialGradient id="w-aura" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#85f4dc" stop-opacity=".24"/>
+      <stop offset=".55" stop-color="#4bd8c7" stop-opacity=".1"/>
+      <stop offset="1" stop-color="#36c2b5" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="w-eye" cx=".42" cy=".42" r=".62">
+      <stop offset="0" stop-color="#fff8c5"/>
+      <stop offset=".42" stop-color="#ffd368"/>
+      <stop offset="1" stop-color="#d88431"/>
+    </radialGradient>
+    <radialGradient id="w-mouth" cx=".5" cy=".45" r=".6">
+      <stop offset="0" stop-color="#1b5a63"/>
+      <stop offset=".5" stop-color="#0a2b36"/>
+      <stop offset="1" stop-color="#04141b"/>
+    </radialGradient>
+    <filter id="w-glow" x="-80%" y="-80%" width="260%" height="260%">
+      <feGaussianBlur stdDeviation="3.2" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="w-soft" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="6"/>
+    </filter>
+    <filter id="w-soft-sm" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="1.6"/>
+    </filter>
+  <filter id="boss-tint" color-interpolation-filters="sRGB" x="-12%" y="-12%" width="124%" height="124%"><feColorMatrix type="matrix" values="0.32 0.28 0.11 0 0.020 0.053 0.066 0.030 0 0.008 0.055 0.066 0.036 0 0.012 0 0 0 1 0"/></filter><linearGradient id="boss-crown-gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3ba"/><stop offset=".32" stop-color="#f2cf74"/><stop offset=".68" stop-color="#c68a39"/><stop offset="1" stop-color="#8e4a22"/></linearGradient><linearGradient id="boss-crown-rim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d0542e"/><stop offset=".55" stop-color="#8c1d19"/><stop offset="1" stop-color="#4f0c10"/></linearGradient><radialGradient id="boss-crown-gem" cx=".38" cy=".3" r=".78"><stop offset="0" stop-color="#ffe3c2"/><stop offset=".25" stop-color="#ff8a6e"/><stop offset=".62" stop-color="#e63e3d"/><stop offset="1" stop-color="#731228"/></radialGradient><radialGradient id="boss-crown-halo" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ff8f57" stop-opacity=".30"/><stop offset=".62" stop-color="#c32e26" stop-opacity=".12"/><stop offset="1" stop-color="#7a1518" stop-opacity="0"/></radialGradient></defs>
+
+  <!-- 灵息 / 妖气 -->
+  <g id="boss-body" filter="url(#boss-tint)"><ellipse cx="150" cy="168" rx="148" ry="130" fill="url(#w-aura)"/>
+  <g fill="none" stroke="#9df5e1" stroke-width="1.8" stroke-linecap="round" opacity=".26">
+    <path d="M16 150 C26 113 47 86 82 68"/>
+    <path d="M284 150 C274 113 253 86 218 68"/>
+    <path d="M24 236 C41 254 64 266 90 270"/>
+    <path d="M276 236 C259 254 236 266 210 270"/>
+  </g>
+  <g fill="none" stroke="#c6fbee" stroke-width="1" stroke-linecap="round" opacity=".23">
+    <path d="M31 133 C39 106 55 86 78 73"/>
+    <path d="M269 133 C261 106 245 86 222 73"/>
+  </g>
+
+  <path d="M220 278 C254 262 281 230 287 194 C292 162 283 138 262 120 C285 123 302 152 297 192 C290 238 262 274 221 292 Z" fill="url(#w-tail)" opacity=".72"/>
+  <path d="M243 276 C267 249 279 211 273 173 C288 205 283 247 245 285 Z" fill="#0b303d" opacity=".54"/>
+  <path d="M279 154 C293 179 289 215 271 244" fill="none" stroke="#b9f8e8" stroke-width="2" stroke-linecap="round" opacity=".31"/>
+
+  <path d="M80 187 C55 210 42 240 43 270 C44 286 53 295 67 300 L233 300 C247 295 256 286 257 270 C258 240 245 210 220 187 Z" fill="url(#w-body)"/>
+  <path d="M66 210 C51 233 47 257 53 279" fill="none" stroke="#99f0d8" stroke-width="3.4" stroke-linecap="round" opacity=".27"/>
+  <path d="M234 210 C249 233 253 257 247 279" fill="none" stroke="#99f0d8" stroke-width="3.4" stroke-linecap="round" opacity=".27"/>
+  <g id="w-shoulderL" opacity=".6">
+    <path d="M71 198 L38 211 L63 214 L34 236 L64 232 L48 254 L79 234 Z" fill="url(#w-light)" opacity=".33"/>
+    <path d="M94 195 L80 214 L95 204 L87 225 L105 208 Z" fill="#1e5f68" opacity=".6"/>
+  </g>
+  <use href="#w-shoulderL" transform="translate(300 0) scale(-1 1)"/>
+  <path d="M150 214 L127 241 L142 234 L123 266 L140 255 L133 291 L150 273 L167 291 L160 255 L177 266 L158 234 L173 241 Z" fill="url(#w-light)" opacity=".32"/>
+  <path d="M150 224 L138 245 L150 238 L162 245 Z" fill="#b9f8e4" opacity=".32"/>
+
+  <g id="w-legL">
+    <path d="M70 249 C68 266 65 282 60 299 L101 300 C102 284 107 265 114 248 Z" fill="#1e5b64"/>
+    <path d="M105 253 C104 270 103 286 102 300 L138 300 C134 278 137 257 147 238 Z" fill="#164a58"/>
+    <path d="M56 294 C62 284 83 285 96 297 L98 300 L52 300 C52 297 54 295 56 294 Z" fill="#113846"/>
+    <path d="M108 295 C115 285 133 286 143 298 L145 300 L106 300 C106 298 107 296 108 295 Z" fill="#0f3c48"/>
+    <path d="M65 295 L62 300 M76 294 L74 300 M88 295 L86 300 M114 296 L112 300 M125 295 L123 300 M134 296 L133 300" stroke="#7fe6d0" stroke-width="1.3" stroke-linecap="round" opacity=".34"/>
+  </g>
+  <use href="#w-legL" transform="translate(300 0) scale(-1 1)"/>
+
+  <g>
+    <path d="M150 66 C138 55 128 38 128 20 C138 30 146 38 152 48 C149 35 147 24 148 13 C157 24 162 40 163 56 C169 42 178 29 191 19 C182 34 176 50 173 66 Z" fill="url(#w-body)"/>
+    <path d="M150 60 C140 47 135 35 135 25 C144 37 150 45 156 55 Z" fill="#8aecd6" opacity=".38"/>
+    <path d="M168 55 C173 43 179 33 188 25 C180 40 176 52 174 63 Z" fill="#8aecd6" opacity=".3"/>
+  </g>
+
+  <g id="w-earL">
+    <path d="M100 98 C88 77 72 45 57 15 C86 30 113 48 129 77 Z" fill="url(#w-body)"/>
+    <path d="M100 88 C88 65 77 44 67 27 C86 42 103 56 116 76 Z" fill="url(#w-light)" opacity=".53"/>
+    <path d="M80 59 L92 71 M87 47 L99 61 M94 78 L105 86" fill="none" stroke="#c9f9ec" stroke-width="1.4" stroke-linecap="round" opacity=".42"/>
+    <path d="M79 73 L61 57 L82 64 L70 44 L91 59 Z" fill="#8aecd6" opacity=".5"/>
+    <path d="M58 19 C69 36 82 57 92 81" fill="none" stroke="#b9f8e8" stroke-width="1.2" opacity=".3" stroke-linecap="round"/>
+  </g>
+  <use href="#w-earL" transform="translate(300 0) scale(-1 1)"/>
+
+  <path d="M150 61 C131 61 113 69 102 85 C84 99 71 120 66 144 C62 164 66 184 78 198 C87 208 98 214 108 218 L120 237 L150 248 L180 237 L192 218 C202 214 213 208 222 198 C234 184 238 164 234 144 C229 120 216 99 198 85 C187 69 169 61 150 61 Z" fill="url(#w-body)"/>
+
+  <path d="M104 86 C121 70 139 64 150 64 C161 64 179 70 196 86 C177 75 163 72 150 72 C137 72 123 75 104 86 Z" fill="#b9f8e4" opacity=".28"/>
+  <path d="M86 126 C95 109 112 97 130 92 C113 103 102 116 95 134 Z" fill="#8aecd6" opacity=".22"/>
+  <path d="M214 126 C205 109 188 97 170 92 C187 103 198 116 205 134 Z" fill="#8aecd6" opacity=".22"/>
+
+  <g id="w-cheekL">
+    <path d="M80 172 L46 188 L78 192 L42 214 L82 208 L53 236 L94 222 Z" fill="url(#w-light)" opacity=".4"/>
+    <path d="M101 209 L119 233 L100 221 L94 246 L84 226 Z" fill="#1e5f68" opacity=".64"/>
+    <path d="M58 190 L76 186 M54 213 L78 206" fill="none" stroke="#d1fff0" stroke-width="1.1" stroke-linecap="round" opacity=".3"/>
+  </g>
+  <use href="#w-cheekL" transform="translate(300 0) scale(-1 1)"/>
+
+  <g id="w-padL" opacity=".45">
+    <path d="M150 152 C131 152 116 166 110 186 C105 205 117 222 136 228 C144 230 150 228 150 228 Z" fill="url(#w-muzzle)"/>
+    <path d="M119 182 C125 169 135 160 148 154" fill="none" stroke="#b9f8e8" stroke-width="1.5" stroke-linecap="round" opacity=".6"/>
+  </g>
+  <use href="#w-padL" transform="translate(300 0) scale(-1 1)"/>
+  <path d="M150 151 C139 165 136 186 141 201 C146 210 154 210 159 201 C164 186 161 165 150 151 Z" fill="#a5f2da" opacity=".2"/>
+
+  <g id="w-faceSide">
+    <path d="M80 150 C93 135 125 134 146 150 C136 164 112 172 96 167 C88 165 83 158 80 150 Z" fill="#061a21" opacity=".92"/>
+    <path d="M86 149 C99 139 123 139 138 150 C127 160 110 165 97 161 C92 158 88 154 86 149 Z" fill="url(#w-eye)" filter="url(#w-glow)"/>
+    <ellipse cx="109" cy="151" rx="3.4" ry="7.2" transform="rotate(15 109 151)" fill="#071921"/>
+    <circle cx="104.8" cy="146.8" r="2.1" fill="#fff9d8"/>
+    <circle cx="122" cy="153" r="1.1" fill="#fff8c5" opacity=".7"/>
+    <path d="M80 148 C95 132 124 133 146 151" fill="none" stroke="#041820" stroke-width="3.8" stroke-linecap="round" opacity=".9"/>
+    <path d="M84 134 C99 121 127 122 147 138" fill="none" stroke="#a6f3dc" stroke-width="2.2" stroke-linecap="round" opacity=".36"/>
+    <path d="M88 154 C98 164 115 167 131 161" fill="none" stroke="#051a22" stroke-width="1.4" stroke-linecap="round" opacity=".6"/>
+    <path d="M101 140 C109 137 118 138 126 143" fill="none" stroke="#fff8c5" stroke-width="1.2" stroke-linecap="round" opacity=".4"/>
+    <!-- 鼻侧 / 颊侧胡须点 -->
+    <g fill="#c1fbef" opacity=".34">
+      <circle cx="96" cy="185" r="1.5"/><circle cx="102" cy="190" r="1.3"/><circle cx="112" cy="185" r="1.2"/>
+      <circle cx="93" cy="193" r="1.1"/><circle cx="120" cy="191" r="1.1"/>
+      <circle cx="84" cy="191" r="1.3"/><circle cx="111" cy="200" r="1"/><circle cx="128" cy="197" r="1"/>
+    </g>
+  </g>
+  <use href="#w-faceSide" transform="translate(300 0) scale(-1 1)"/>
+
+  <path d="M150 88 L162 106 L150 125 L138 106 Z" fill="#8ff5de" opacity=".92" filter="url(#w-glow)"/>
+  <path d="M150 95 L157 106 L150 118 L143 106 Z" fill="#e2fff6" opacity=".8"/>
+  <path d="M150 102 L153 107 L150 112 L147 107 Z" fill="#2d8d87" opacity=".6"/>
+
+  <path d="M150 203 C138 203 127 209 130 220 C134 229 144 235 150 236 C156 235 166 229 170 220 C173 209 162 203 150 203 Z" fill="#05171d"/>
+  <path d="M135 215 C140 207 150 204 160 207" fill="none" stroke="#b9f5e6" stroke-width="2" stroke-linecap="round" opacity=".38"/>
+  <path d="M141 219 C142 224 143 228 147 232" fill="none" stroke="#0d3340" stroke-width="1.5" stroke-linecap="round" opacity=".65"/>
+  <path d="M159 219 C158 224 157 228 153 232" fill="none" stroke="#0d3340" stroke-width="1.5" stroke-linecap="round" opacity=".65"/>
+
+  <path d="M113 242 C130 252 170 252 187 242 C188 265 173 283 150 288 C127 283 112 265 113 242 Z" fill="url(#w-mouth)"/>
+  <path d="M130 249 C142 254 158 254 170 249" fill="none" stroke="#0a2230" stroke-width="1.5" stroke-linecap="round" opacity=".8"/>
+  <ellipse cx="150" cy="259" rx="25" ry="13" fill="#0b3442" opacity=".55" filter="url(#w-soft-sm)"/>
+
+  <path d="M116 258 C124 277 136 290 150 295 C164 290 176 277 184 258 C173 268 161 271 150 271 C139 271 127 268 116 258 Z" fill="#0f3c48"/>
+  <path d="M118 257 C130 266 170 266 182 257" fill="none" stroke="#061d27" stroke-width="2.6" stroke-linecap="round" opacity=".75"/>
+  <path d="M118 260 C129 280 138 289 150 293 C162 289 171 280 182 260" fill="none" stroke="#99f0d8" stroke-width="1.2" stroke-linecap="round" opacity=".25"/>
+
+  <g id="w-teethL">
+    <!-- 上獠牙 -->
+    <path d="M122 245 L136 249 L129 273 Z" fill="url(#w-fang)" stroke="#06212a" stroke-width=".7" stroke-linejoin="round"/>
+    <path d="M139 251 L148 252 L143 264 Z" fill="#fff0cd" stroke="#06212a" stroke-width=".6" stroke-linejoin="round"/>
+    <!-- 下獠牙 -->
+    <path d="M128 281 L140 277 L133 256 Z" fill="url(#w-fang)" stroke="#06212a" stroke-width=".7" stroke-linejoin="round"/>
+    <path d="M141 281 L149 279 L145 267 Z" fill="#f7e0b7" opacity=".92" stroke="#06212a" stroke-width=".6" stroke-linejoin="round"/>
+    <path d="M126 250 L131 260" fill="none" stroke="#fff9e6" stroke-width="1" stroke-linecap="round" opacity=".5"/>
+  </g>
+  <use href="#w-teethL" transform="translate(300 0) scale(-1 1)"/>
+  <path d="M145 255 L149 255 L148 261 Z" fill="#f7e0b7" opacity=".9"/>
+  <path d="M155 255 L151 255 L152 261 Z" fill="#f7e0b7" opacity=".9"/>
+  <path d="M150 246 L153 252 L150 257 L147 252 Z" fill="#1b5560" opacity=".55"/>
+
+  <path d="M139 289 L150 300 L161 289 L150 294 Z" fill="#8aecd6" opacity=".32"/>
+
+  <g fill="#9af5df">
+    <circle cx="41" cy="88" r="2.2" opacity=".7" filter="url(#w-glow)"/>
+    <circle cx="238" cy="106" r="1.8" opacity=".5"/>
+    <circle cx="282" cy="200" r="2" opacity=".5" filter="url(#w-glow)"/>
+    <circle cx="52" cy="267" r="1.4" opacity=".4"/>
+    <circle cx="175" cy="45" r="1.5" opacity=".45"/>
+    <circle cx="24" cy="182" r="1.2" opacity=".38"/>
+    <circle cx="270" cy="75" r="1.3" opacity=".4"/>
+  </g>
+</g><!-- 尾巴从身后探出（正面坐姿，尾巴破形） -->
+  <!-- 坐姿身躯 -->
+  <!-- 肩侧鬃毛 -->
+  <!-- 胸口青鬃 -->
+  <!-- 前腿与爪 -->
+  <!-- 头顶青鬃火焰 -->
+  <!-- 双耳 -->
+  <!-- 正脸轮廓 -->
+  <!-- 额顶与背光的毛流 -->
+  <!-- 脸颊侧鬃（左右镜像） -->
+  <!-- 正脸口鼻垫 -->
+  <!-- 眼眶与金瞳（单侧绘制后镜像） -->
+  <!-- 额心青玉纹 -->
+  <!-- 鼻-->
+  <!-- 张开的嘴与口腔 -->
+  <!-- 下颌与牙 -->
+  <!-- 颏下青鬃 -->
+  <!-- 灵息粒子 -->
+  <g id="boss-crown" transform="translate(150 54) scale(0.76)" aria-hidden="true"><ellipse cx="0" cy="-26" rx="92" ry="66" fill="url(#boss-crown-halo)"/><path d="M -55 4 L -67 -49 L -35 -23 L 0 -64 L 35 -23 L 67 -49 L 55 4 Z" fill="url(#boss-crown-gold)" stroke="#4c150e" stroke-width="3.4" stroke-linejoin="round"/><path d="M -50 2 L -59 -32 L -32 -10 L 0 -47 L 32 -10 L 59 -32 L 50 2 Z" fill="url(#boss-crown-rim)" opacity=".92"/><path d="M -42 -4 L -51 -31 M -22 -2 L -4 -40 M 22 -2 L 4 -40 M 42 -4 L 51 -31" fill="none" stroke="#ffe6a4" stroke-width="2.4" stroke-linecap="round" opacity=".55"/><rect x="-58" y="-7" width="116" height="21" rx="7" fill="url(#boss-crown-gold)" stroke="#4c150e" stroke-width="3"/><rect x="-50" y="-1" width="100" height="7" rx="3.5" fill="none" stroke="#fff0b3" stroke-width="1.3" opacity=".7"/><circle cx="-67" cy="-49" r="6.4" fill="#ffe3a0" stroke="#6a2113" stroke-width="2"/><circle cx="-68.6" cy="-50.92" r="2.176" fill="#fffbe8" opacity=".9"/><circle cx="0" cy="-64" r="7" fill="#ffe3a0" stroke="#6a2113" stroke-width="2"/><circle cx="-1.75" cy="-66.1" r="2.3800000000000003" fill="#fffbe8" opacity=".9"/><circle cx="67" cy="-49" r="6.4" fill="#ffe3a0" stroke="#6a2113" stroke-width="2"/><circle cx="65.4" cy="-50.92" r="2.176" fill="#fffbe8" opacity=".9"/><circle cx="0" cy="3.5" r="9.2" fill="#5a1518" stroke="#ffd077" stroke-width="2.2"/><circle cx="0" cy="3.5" r="6.4" fill="url(#boss-crown-gem)"/><circle cx="-32" cy="3.5" r="4.1" fill="url(#boss-crown-gem)" stroke="#ffe3a0" stroke-width=".8"/><circle cx="32" cy="3.5" r="4.1" fill="url(#boss-crown-gem)" stroke="#ffe3a0" stroke-width=".8"/><ellipse cx="-1.8" cy="1.2" rx="2" ry="1.4" fill="#fff8e9" opacity=".9"/></g></svg>

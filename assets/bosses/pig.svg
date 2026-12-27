@@ -1,0 +1,661 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 480" width="400" height="480" role="img" aria-label="暗红加冕妖王形态：亥猪 · 撼岳山猪正面像" class="boss-form" data-form="boss" data-species="pig">
+  <title>亥猪 · 撼岳山猪 · 正面 · 暗红妖王形态</title>
+  <defs>
+    <!-- 山岳灵光 -->
+    <radialGradient id="p-aura" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#ffc260" stop-opacity=".36"/>
+      <stop offset=".42" stop-color="#ff9438" stop-opacity=".18"/>
+      <stop offset=".78" stop-color="#c64a24" stop-opacity=".07"/>
+      <stop offset="1" stop-color="#301118" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="p-shardJade" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e3ffe9"/>
+      <stop offset=".45" stop-color="#74d5b2"/>
+      <stop offset="1" stop-color="#17675f"/>
+    </linearGradient>
+    <linearGradient id="p-shardGold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff7c2"/>
+      <stop offset=".5" stop-color="#ffc95a"/>
+      <stop offset="1" stop-color="#b46a16"/>
+    </linearGradient>
+
+    <!-- 针鬃 -->
+    <linearGradient id="p-quillDark" x1="0" y1="-152" x2="0" y2="10" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffe392"/>
+      <stop offset=".2" stop-color="#e69232"/>
+      <stop offset=".48" stop-color="#963e1c"/>
+      <stop offset=".78" stop-color="#4e1c16"/>
+      <stop offset="1" stop-color="#2a1014"/>
+    </linearGradient>
+    <linearGradient id="p-quillLight" x1="0" y1="-152" x2="0" y2="10" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff6c4"/>
+      <stop offset=".24" stop-color="#ffd15e"/>
+      <stop offset=".52" stop-color="#ea8a2e"/>
+      <stop offset=".8" stop-color="#9a3e19"/>
+      <stop offset="1" stop-color="#481715"/>
+    </linearGradient>
+
+    <!-- 毛皮与耳 -->
+    <radialGradient id="p-bodyGrad" cx=".5" cy=".34" r=".8">
+      <stop offset="0" stop-color="#96472a"/>
+      <stop offset=".38" stop-color="#6b2d20"/>
+      <stop offset=".74" stop-color="#431b1c"/>
+      <stop offset="1" stop-color="#200c14"/>
+    </radialGradient>
+    <radialGradient id="p-skullGrad" cx=".5" cy=".28" r=".84">
+      <stop offset="0" stop-color="#e3a05a"/>
+      <stop offset=".34" stop-color="#c1733e"/>
+      <stop offset=".64" stop-color="#8e4524"/>
+      <stop offset=".87" stop-color="#5e271a"/>
+      <stop offset="1" stop-color="#371314"/>
+    </radialGradient>
+    <linearGradient id="p-earGrad" x1=".2" y1="0" x2=".8" y2="1">
+      <stop offset="0" stop-color="#d9874a"/>
+      <stop offset=".45" stop-color="#964222"/>
+      <stop offset="1" stop-color="#45191b"/>
+    </linearGradient>
+    <radialGradient id="p-earInner" cx=".42" cy=".38" r=".72">
+      <stop offset="0" stop-color="#ffc283"/>
+      <stop offset=".42" stop-color="#d47a50"/>
+      <stop offset="1" stop-color="#6e2e28"/>
+    </radialGradient>
+    <linearGradient id="p-cheekSheen" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffd18c" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#ffd18c" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="p-bridgeGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f7bd86"/>
+      <stop offset=".42" stop-color="#d9935e"/>
+      <stop offset="1" stop-color="#a25c3f"/>
+    </linearGradient>
+    <radialGradient id="p-jawGrad" cx=".5" cy=".24" r=".86">
+      <stop offset="0" stop-color="#db965b"/>
+      <stop offset=".42" stop-color="#a35a34"/>
+      <stop offset=".78" stop-color="#6c301f"/>
+      <stop offset="1" stop-color="#40191a"/>
+    </radialGradient>
+    <radialGradient id="p-noseGrad" cx=".4" cy=".26" r=".84">
+      <stop offset="0" stop-color="#ffd4b4"/>
+      <stop offset=".22" stop-color="#ea9f82"/>
+      <stop offset=".5" stop-color="#c97362"/>
+      <stop offset=".78" stop-color="#964a4c"/>
+      <stop offset="1" stop-color="#5e2734"/>
+    </radialGradient>
+    <radialGradient id="p-nostrilGrad" cx=".5" cy=".45" r=".6">
+      <stop offset="0" stop-color="#431726"/>
+      <stop offset=".6" stop-color="#220a15"/>
+      <stop offset="1" stop-color="#0f0409"/>
+    </radialGradient>
+    <linearGradient id="p-mouthGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#5c1824"/>
+      <stop offset=".5" stop-color="#310b15"/>
+      <stop offset="1" stop-color="#17050b"/>
+    </linearGradient>
+    <linearGradient id="p-tongueGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e16a64"/>
+      <stop offset=".5" stop-color="#b53545"/>
+      <stop offset="1" stop-color="#71152b"/>
+    </linearGradient>
+
+    <!-- 牙与象牙 -->
+    <linearGradient id="p-fangGrad" x1="164" y1="374" x2="88" y2="224" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ad7c4c"/>
+      <stop offset=".16" stop-color="#e2c28c"/>
+      <stop offset=".4" stop-color="#fff0c8"/>
+      <stop offset=".72" stop-color="#fff9e3"/>
+      <stop offset="1" stop-color="#fffef2"/>
+    </linearGradient>
+    <linearGradient id="p-fangGrad2" x1="184" y1="344" x2="136" y2="258" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#b48455"/>
+      <stop offset=".2" stop-color="#ecd0a0"/>
+      <stop offset=".5" stop-color="#fff3d4"/>
+      <stop offset="1" stop-color="#fffdf0"/>
+    </linearGradient>
+    <linearGradient id="p-toothGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fffbe8"/>
+      <stop offset=".55" stop-color="#f1dfbd"/>
+      <stop offset="1" stop-color="#c6a472"/>
+    </linearGradient>
+
+    <!-- 金、眼、眉 -->
+    <linearGradient id="p-goldGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff6b8"/>
+      <stop offset=".35" stop-color="#ffd35c"/>
+      <stop offset=".72" stop-color="#dc9a2a"/>
+      <stop offset="1" stop-color="#8e5211"/>
+    </linearGradient>
+    <linearGradient id="p-goldEdge" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff4b0"/>
+      <stop offset=".45" stop-color="#f4c04c"/>
+      <stop offset="1" stop-color="#a2601a"/>
+    </linearGradient>
+    <linearGradient id="p-browGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff1a8"/>
+      <stop offset=".28" stop-color="#ffd05a"/>
+      <stop offset=".58" stop-color="#e09a2b"/>
+      <stop offset=".82" stop-color="#9c5a18"/>
+      <stop offset="1" stop-color="#5c310c"/>
+    </linearGradient>
+    <radialGradient id="p-eyeGrad" cx=".44" cy=".4" r=".7">
+      <stop offset="0" stop-color="#fffbd0"/>
+      <stop offset=".36" stop-color="#ffe062"/>
+      <stop offset=".76" stop-color="#ffa11d"/>
+      <stop offset="1" stop-color="#b04e08"/>
+    </radialGradient>
+    <radialGradient id="p-irisGrad" cx=".42" cy=".36" r=".68">
+      <stop offset="0" stop-color="#fff8b5"/>
+      <stop offset=".42" stop-color="#ffc63a"/>
+      <stop offset=".82" stop-color="#e87c10"/>
+      <stop offset="1" stop-color="#8a3a08"/>
+    </radialGradient>
+    <linearGradient id="p-emblemGold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff8c8"/>
+      <stop offset=".32" stop-color="#ffd560"/>
+      <stop offset=".68" stop-color="#e7a12d"/>
+      <stop offset="1" stop-color="#9a5613"/>
+    </linearGradient>
+    <radialGradient id="p-jadeGem" cx=".36" cy=".3" r=".8">
+      <stop offset="0" stop-color="#f0fff4"/>
+      <stop offset=".32" stop-color="#8ae7c2"/>
+      <stop offset=".72" stop-color="#249e8b"/>
+      <stop offset="1" stop-color="#0a4a50"/>
+    </radialGradient>
+
+    <!-- 青田石甲 -->
+    <linearGradient id="p-stoneGrad" x1=".12" y1="0" x2=".86" y2="1">
+      <stop offset="0" stop-color="#def5d7"/>
+      <stop offset=".18" stop-color="#a8dbb5"/>
+      <stop offset=".45" stop-color="#70af93"/>
+      <stop offset=".72" stop-color="#3e7f70"/>
+      <stop offset="1" stop-color="#1c494a"/>
+    </linearGradient>
+    <linearGradient id="p-stoneDark" x1=".1" y1="0" x2=".9" y2="1">
+      <stop offset="0" stop-color="#86c4a6"/>
+      <stop offset=".35" stop-color="#4c8e7d"/>
+      <stop offset=".75" stop-color="#295957"/>
+      <stop offset="1" stop-color="#112e35"/>
+    </linearGradient>
+    <linearGradient id="p-veinGold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff2a8"/>
+      <stop offset=".5" stop-color="#ffcf58"/>
+      <stop offset="1" stop-color="#d28922"/>
+    </linearGradient>
+    <radialGradient id="p-beadJade" cx=".36" cy=".3" r=".8">
+      <stop offset="0" stop-color="#f0fff4"/>
+      <stop offset=".3" stop-color="#8be3c2"/>
+      <stop offset=".72" stop-color="#2a9a88"/>
+      <stop offset="1" stop-color="#0c4a4e"/>
+    </radialGradient>
+
+    <!-- 腿、蹄、胸鬃 -->
+    <linearGradient id="p-legGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7c3723"/>
+      <stop offset=".55" stop-color="#4e1e1b"/>
+      <stop offset="1" stop-color="#261014"/>
+    </linearGradient>
+    <linearGradient id="p-hoofGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#b08e76"/>
+      <stop offset=".3" stop-color="#75564a"/>
+      <stop offset=".68" stop-color="#443034"/>
+      <stop offset="1" stop-color="#1e141a"/>
+    </linearGradient>
+    <linearGradient id="p-bibGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8e4125"/>
+      <stop offset=".5" stop-color="#63291d"/>
+      <stop offset="1" stop-color="#321217"/>
+    </linearGradient>
+    <linearGradient id="p-bibLight" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#efad62"/>
+      <stop offset=".5" stop-color="#bd6c32"/>
+      <stop offset="1" stop-color="#743220"/>
+    </linearGradient>
+
+    <filter id="p-glowGold" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="3" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="p-glowFire" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="1.8" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="p-soft" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="5"/>
+    </filter>
+
+    <!-- 浮空山石 -->
+    <path id="p-shard" d="M0 -11 L8 -3 L5 8 L-3 11 L-9 3 Z"/>
+    <!-- 针竖鬃毛：外层暗赤 11 根、内层金亮 10 根 -->
+    <g id="p-quillA">
+      <path d="M-11 12 C-14 -20 -9 -58 1 -98 C6 -118 9 -134 13 -152 C14 -130 17 -106 18 -82 C19 -48 16 -16 12 12 Z" fill="url(#p-quillDark)" stroke="#230b0d" stroke-width="1.5" stroke-linejoin="round"/>
+      <path d="M-2 4 C-3 -28 1 -66 9 -108" fill="none" stroke="#ffe2a0" stroke-opacity=".45" stroke-width="1.8" stroke-linecap="round"/>
+      <path d="M10 -30 C11 -52 13 -72 15 -94" fill="none" stroke="#3a1514" stroke-opacity=".55" stroke-width="1.4" stroke-linecap="round"/>
+    </g>
+    <g id="p-quillB">
+      <path d="M-9 10 C-11 -20 -7 -56 1 -94 C6 -114 9 -132 13 -152 C14 -128 16 -102 17 -78 C17 -46 14 -18 10 10 Z" fill="url(#p-quillLight)" stroke="#2b0f0d" stroke-width="1.4" stroke-linejoin="round"/>
+      <path d="M-1 2 C-2 -28 2 -64 9 -104" fill="none" stroke="#fffbe0" stroke-opacity=".68" stroke-width="1.7" stroke-linecap="round"/>
+    </g>
+    <!-- 左耳 -->
+    <g id="p-earL">
+      <path d="M150 180 C136 152 106 116 66 100 C70 134 80 164 98 190 C112 208 132 214 154 206 Z" fill="url(#p-earGrad)" stroke="#230b0c" stroke-width="2.2" stroke-linejoin="round"/>
+      <path d="M138 174 C124 150 104 126 82 112 C88 136 96 158 110 178 C120 190 132 196 146 192 Z" fill="url(#p-earInner)" stroke="#3a1512" stroke-width="1"/>
+      <g fill="none" stroke="#ffd9a0" stroke-linecap="round" opacity=".55">
+        <path d="M124 170 C116 154 104 138 92 126" stroke-width="1.8"/>
+        <path d="M132 180 C124 168 114 154 104 146" stroke-width="1.3" opacity=".7"/>
+        <path d="M114 168 C108 156 100 146 92 138" stroke-width="1.2" opacity=".6"/>
+      </g>
+      <circle cx="95" cy="187" r="9.5" fill="none" stroke="#4a2209" stroke-width="4.6"/>
+      <circle cx="95" cy="187" r="9.5" fill="none" stroke="url(#p-goldGrad)" stroke-width="3"/>
+      <circle cx="95" cy="196.5" r="3.3" fill="url(#p-jadeGem)" stroke="#ffe08a" stroke-width="1"/>
+    </g>
+    <!-- 左眼 -->
+    <g id="p-eyeL">
+      <path d="M120 246 C136 232 162 238 180 256 C168 270 146 270 132 262 C125 258 122 252 120 246 Z" fill="#20080b"/>
+      <path d="M126 248 C140 238 160 242 174 256 C164 266 146 268 134 260 C130 256 127 252 126 248 Z" fill="url(#p-eyeGrad)" filter="url(#p-glowGold)"/>
+      <circle cx="147" cy="252" r="8.7" fill="url(#p-irisGrad)" stroke="#6a2a08" stroke-width=".9"/>
+      <ellipse cx="149" cy="252" rx="3.3" ry="6.3" fill="#160806"/>
+      <circle cx="144.6" cy="247.8" r="2.3" fill="#fffce8"/>
+      <circle cx="152.4" cy="256" r="1" fill="#fff0a0" opacity=".82"/>
+      <path d="M124 244 C140 234 162 240 178 256" fill="none" stroke="#25090a" stroke-width="3.2" stroke-linecap="round"/>
+      <path d="M133 262 C147 267 164 264 175 256" fill="none" stroke="#ffd680" stroke-opacity=".5" stroke-width="1.2" stroke-linecap="round"/>
+      <path d="M124 244 C118 248 116 256 120 263" fill="none" stroke="#20080a" stroke-width="2.4" stroke-linecap="round"/>
+    </g>
+    <!-- 左厚眉甲 -->
+    <g id="p-browL">
+      <path d="M98 214 C116 198 158 202 197 230 C199 238 194 248 184 249 C160 239 132 232 106 237 C98 231 94 222 98 214 Z" fill="url(#p-browGrad)" stroke="#3f1e06" stroke-width="1.9" stroke-linejoin="round"/>
+      <path d="M108 214 C130 204 162 210 189 229" fill="none" stroke="#fff6c0" stroke-opacity=".82" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M108 233 C132 229 160 237 182 245" fill="none" stroke="#5c2c09" stroke-opacity=".6" stroke-width="1.6" stroke-linecap="round"/>
+      <circle cx="120" cy="222" r="3" fill="url(#p-jadeGem)" stroke="#5a2c08" stroke-width="1"/>
+      <circle cx="146" cy="226" r="2.6" fill="url(#p-jadeGem)" stroke="#5a2c08" stroke-width=".9"/>
+      <circle cx="170" cy="234" r="2.2" fill="#fff2b0" stroke="#7c440f" stroke-width=".8"/>
+    </g>
+    <!-- 左主獠牙 -->
+    <g id="p-tuskMainL">
+      <path d="M152 374 C118 372 86 350 74 312 C64 282 72 248 90 222 C86 250 92 280 104 304 C118 332 142 350 166 356 Z" fill="url(#p-fangGrad)" stroke="#40240f" stroke-width="1.9" stroke-linejoin="round"/>
+      <path d="M152 368 C120 362 94 344 82 310 C74 284 80 254 90 230 C84 262 88 286 100 310 C116 338 140 352 160 358 Z" fill="#9a6a3e" opacity=".24"/>
+      <path d="M154 360 C134 350 112 330 100 300 C94 284 92 262 93 244" fill="none" stroke="#ffffff" stroke-opacity=".65" stroke-width="2" stroke-linecap="round"/>
+      <g fill="none" stroke="#b18a56" stroke-opacity=".55" stroke-width="1.2" stroke-linecap="round">
+        <path d="M85 304 C90 308 98 308 106 304"/>
+        <path d="M82 282 C88 286 94 285 100 280"/>
+        <path d="M86 262 C89 264 93 264 96 262"/>
+      </g>
+      <!-- 金箍 -->
+      <path d="M132 351 C144 357 156 358 167 354 L165 369 C154 373 140 370 129 364 Z" fill="url(#p-emblemGold)" stroke="#5a2c08" stroke-width="1.3" stroke-linejoin="round"/>
+      <path d="M136 355 C146 360 155 360 163 358" fill="none" stroke="#fff6c4" stroke-opacity=".75" stroke-width="1.3" stroke-linecap="round"/>
+    </g>
+    <!-- 左副獠牙 -->
+    <g id="p-tuskSmallL">
+      <path d="M160 346 C144 332 130 312 126 290 C124 280 128 268 136 258 C135 274 140 290 150 306 C160 320 174 332 186 338 Z" fill="url(#p-fangGrad2)" stroke="#40240f" stroke-width="1.7" stroke-linejoin="round"/>
+      <path d="M164 338 C150 324 138 306 134 286" fill="none" stroke="#ffffff" stroke-opacity=".6" stroke-width="1.7" stroke-linecap="round"/>
+      <path d="M156 336 C166 340 176 339 184 334 L186 344 C176 349 164 348 154 343 Z" fill="url(#p-emblemGold)" stroke="#5a2c08" stroke-width="1.2" stroke-linejoin="round"/>
+    </g>
+    <!-- 护臂石带 -->
+    <g id="p-ankletL">
+      <path d="M102 408 C120 419 150 419 172 407 L174 419 C152 432 116 432 98 421 Z" fill="url(#p-stoneDark)" stroke="url(#p-goldGrad)" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M106 411 C122 419 148 419 168 410" fill="none" stroke="#ffe38a" stroke-opacity=".78" stroke-width="1.4" stroke-linecap="round"/>
+      <path d="M126 416 L128.5 423 L135 425.5 L128.5 428 L126 435 L123.5 428 L117 425.5 L123.5 423 Z" fill="url(#p-jadeGem)" stroke="#ffe08a" stroke-width=".9" stroke-linejoin="round"/>
+    </g>
+    <!-- 右向云火纹 -->
+    <g id="p-cloud" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M120 350 C126 338 140 340 140 350 C140 358 130 360 128 352" stroke="#ffe08a" stroke-width="2.4"/>
+      <path d="M142 352 C148 346 152 340 154 332" stroke="#ffe08a" stroke-width="2"/>
+      <path d="M112 372 C122 378 134 378 142 370" stroke="#9ff0d1" stroke-width="2.1"/>
+    </g>
+  <filter id="boss-tint" color-interpolation-filters="sRGB" x="-12%" y="-12%" width="124%" height="124%"><feColorMatrix type="matrix" values="0.32 0.28 0.11 0 0.020 0.053 0.066 0.030 0 0.008 0.055 0.066 0.036 0 0.012 0 0 0 1 0"/></filter><linearGradient id="boss-crown-gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3ba"/><stop offset=".32" stop-color="#f2cf74"/><stop offset=".68" stop-color="#c68a39"/><stop offset="1" stop-color="#8e4a22"/></linearGradient><linearGradient id="boss-crown-rim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d0542e"/><stop offset=".55" stop-color="#8c1d19"/><stop offset="1" stop-color="#4f0c10"/></linearGradient><radialGradient id="boss-crown-gem" cx=".38" cy=".3" r=".78"><stop offset="0" stop-color="#ffe3c2"/><stop offset=".25" stop-color="#ff8a6e"/><stop offset=".62" stop-color="#e63e3d"/><stop offset="1" stop-color="#731228"/></radialGradient><radialGradient id="boss-crown-halo" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ff8f57" stop-opacity=".30"/><stop offset=".62" stop-color="#c32e26" stop-opacity=".12"/><stop offset="1" stop-color="#7a1518" stop-opacity="0"/></radialGradient></defs>
+  <g id="boss-body" filter="url(#boss-tint)"><g id="p-stage" transform="translate(10 1.525) scale(.95)">
+
+  <!-- ============ 山岳金环灵光 ============ -->
+  <ellipse cx="200" cy="238" rx="197" ry="228" fill="url(#p-aura)"/>
+  <g>
+    <circle cx="200" cy="208" r="178" fill="url(#p-aura)" opacity=".9"/>
+    <circle cx="200" cy="208" r="171" fill="none" stroke="#ffcc6b" stroke-opacity=".32" stroke-width="1.3"/>
+    <circle cx="200" cy="208" r="163" fill="none" stroke="#ffc461" stroke-opacity=".62" stroke-width="3.4" stroke-linecap="round" stroke-dasharray="26 12 5 12"/>
+    <circle cx="200" cy="208" r="152" fill="none" stroke="#8ee9ca" stroke-opacity=".28" stroke-width="1" stroke-dasharray="2 9" stroke-linecap="round"/>
+    <circle cx="200" cy="208" r="138" fill="none" stroke="#ffb85a" stroke-opacity=".16" stroke-width="5"/>
+    <!-- 环列青田碎石 -->
+    <g stroke="#3a1e0d" stroke-width=".8">
+      <use href="#p-shard" fill="url(#p-shardJade)" transform="rotate(22.5 200 208) translate(200 38) scale(1.05)"/>
+      <use href="#p-shard" fill="url(#p-shardGold)" transform="rotate(67.5 200 208) translate(200 40) scale(.8)"/>
+      <use href="#p-shard" fill="url(#p-shardJade)" transform="rotate(112.5 200 208) translate(200 38) scale(.9)"/>
+      <use href="#p-shard" fill="url(#p-shardGold)" transform="rotate(157.5 200 208) translate(200 41) scale(.78)"/>
+      <use href="#p-shard" fill="url(#p-shardJade)" transform="rotate(202.5 200 208) translate(200 39) scale(.85)"/>
+      <use href="#p-shard" fill="url(#p-shardGold)" transform="rotate(247.5 200 208) translate(200 40) scale(.75)"/>
+      <use href="#p-shard" fill="url(#p-shardJade)" transform="rotate(292.5 200 208) translate(200 38) scale(.95)"/>
+      <use href="#p-shard" fill="url(#p-shardGold)" transform="rotate(337.5 200 208) translate(200 41) scale(.8)"/>
+    </g>
+  </g>
+
+  <!-- ============ 撼岳肩背 ============ -->
+  <path d="M200 158 C150 156 100 176 70 220 C42 262 32 320 38 374 C42 418 58 446 86 460 C120 468 280 468 314 460 C342 446 358 418 362 374 C368 320 358 262 330 220 C300 176 250 156 200 158 Z" fill="url(#p-bodyGrad)" stroke="#240b0e" stroke-width="2.2"/>
+  <ellipse cx="200" cy="360" rx="140" ry="110" fill="#ff9b4a" opacity=".07" filter="url(#p-soft)"/>
+  <!-- 背部粗鬃笔触 -->
+  <g fill="none" stroke-linecap="round">
+    <g stroke="#d18a52" stroke-opacity=".28" stroke-width="2.1">
+      <path d="M82 238 C70 262 62 290 60 318"/>
+      <path d="M70 252 C62 272 56 294 54 316"/>
+      <path d="M318 238 C330 262 338 290 340 318"/>
+      <path d="M330 252 C338 272 344 294 346 316"/>
+      <path d="M96 224 C86 238 78 254 74 270"/>
+      <path d="M304 224 C314 238 322 254 326 270"/>
+    </g>
+    <g stroke="#1c0a10" stroke-opacity=".5" stroke-width="1.8">
+      <path d="M76 248 C66 270 60 292 58 314"/>
+      <path d="M324 248 C334 270 340 292 342 314"/>
+    </g>
+  </g>
+
+  <!-- ============ 前肢、蹄与石护腕 ============ -->
+  <g id="p-legL">
+    <path d="M100 384 C90 404 94 432 104 448 C120 456 148 456 164 448 C174 424 170 400 158 382 Z" fill="url(#p-legGrad)" stroke="#220b0d" stroke-width="1.8"/>
+    <g fill="none" stroke="#cf8852" stroke-linecap="round" opacity=".32">
+      <path d="M112 400 C108 412 108 424 112 434" stroke-width="1.6"/>
+      <path d="M150 398 C154 410 154 422 150 434" stroke-width="1.6"/>
+    </g>
+  </g>
+  <use href="#p-legL"/>
+  <use href="#p-legL" transform="translate(400 0) scale(-1 1)"/>
+  <!-- 左蹄（前后两瓣） -->
+  <g id="p-hoofL">
+    <path d="M97 446 C99 431 115 418 131 418 L131 462 L121 462 C107 462 94 456 97 446 Z" fill="url(#p-hoofGrad)" stroke="#170c0d" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M135 418 C149 416 164 424 173 438 C180 450 164 462 143 462 L135 462 Z" fill="url(#p-hoofGrad)" stroke="#170c0d" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M131 418 L135 418 L134 462 L131 462 Z" fill="#170c0d" opacity=".75"/>
+    <g fill="none" stroke-linecap="round">
+      <path d="M103 442 C108 431 119 422 128 422" stroke="#ffe0c0" stroke-opacity=".5" stroke-width="2"/>
+      <path d="M139 422 C152 423 164 430 168 440" stroke="#ffe0c0" stroke-opacity=".38" stroke-width="1.8"/>
+      <path d="M100 451 C112 458 122 461 131 461" stroke="#140a10" stroke-opacity=".55" stroke-width="1.6"/>
+      <path d="M135 460 C146 461 156 457 163 450" stroke="#140a10" stroke-opacity=".5" stroke-width="1.6"/>
+      <path d="M110 452 C118 450 128 451 131 454" stroke="#e8c2a4" stroke-opacity=".22" stroke-width="2"/>
+      <path d="M142 453 C150 451 160 449 166 444" stroke="#e8c2a4" stroke-opacity=".2" stroke-width="2"/>
+    </g>
+  </g>
+  <use href="#p-hoofL" transform="translate(400 0) scale(-1 1)"/>
+  <use href="#p-ankletL"/>
+  <use href="#p-ankletL" transform="translate(400 0) scale(-1 1)"/>
+
+  <!-- ============ 胸鬃 ============ -->
+  <g>
+    <path d="M170 380 C160 400 156 420 158 438 C168 428 180 430 190 446 C194 426 196 408 200 392 C204 408 206 426 210 446 C220 430 232 428 242 438 C244 420 240 400 230 380 Z" fill="url(#p-bibGrad)" stroke="#260d0e" stroke-width="1.6" stroke-linejoin="round"/>
+    <path d="M200 392 C194 408 186 424 176 436 C188 430 196 420 200 408 C204 420 212 430 224 436 C214 424 206 408 200 392 Z" fill="url(#p-bibLight)" stroke="#3e1811" stroke-width="1.2"/>
+    <g fill="none" stroke="#ffd08a" stroke-opacity=".45" stroke-width="1.5" stroke-linecap="round">
+      <path d="M170 398 C166 410 164 420 164 428"/>
+      <path d="M230 398 C234 410 236 420 236 428"/>
+      <path d="M200 398 C197 408 193 418 188 426"/>
+    </g>
+  </g>
+
+  <!-- ============ 针竖鬃毛 ============ -->
+  <g transform="translate(200 188)">
+    <g>
+      <use href="#p-quillA"/>
+      <use href="#p-quillA" transform="rotate(12)"/>
+      <use href="#p-quillA" transform="rotate(-12)"/>
+      <use href="#p-quillA" transform="rotate(24)"/>
+      <use href="#p-quillA" transform="rotate(-24)"/>
+      <use href="#p-quillA" transform="rotate(36)"/>
+      <use href="#p-quillA" transform="rotate(-36)"/>
+      <use href="#p-quillA" transform="rotate(48)"/>
+      <use href="#p-quillA" transform="rotate(-48)"/>
+      <use href="#p-quillA" transform="rotate(60)"/>
+      <use href="#p-quillA" transform="rotate(-60)"/>
+      <use href="#p-quillA" transform="rotate(70) scale(.72)"/>
+      <use href="#p-quillA" transform="rotate(-70) scale(.72)"/>
+    </g>
+    <g filter="url(#p-glowFire)">
+      <use href="#p-quillB" transform="rotate(6) scale(.82)"/>
+      <use href="#p-quillB" transform="rotate(-6) scale(.82)"/>
+      <use href="#p-quillB" transform="rotate(18) scale(.82)"/>
+      <use href="#p-quillB" transform="rotate(-18) scale(.82)"/>
+      <use href="#p-quillB" transform="rotate(30) scale(.82)"/>
+      <use href="#p-quillB" transform="rotate(-30) scale(.82)"/>
+      <use href="#p-quillB" transform="rotate(42) scale(.82)"/>
+      <use href="#p-quillB" transform="rotate(-42) scale(.82)"/>
+      <use href="#p-quillB" transform="rotate(54) scale(.82)"/>
+      <use href="#p-quillB" transform="rotate(-54) scale(.82)"/>
+      <use href="#p-quillB" transform="rotate(64) scale(.62)"/>
+      <use href="#p-quillB" transform="rotate(-64) scale(.62)"/>
+    </g>
+  </g>
+
+  <!-- ============ 青田石甲 · 左肩 ============ -->
+  <g id="p-armorL">
+    <!-- 垫底阴影 -->
+    <path d="M44 340 C56 310 92 292 128 298 C148 304 156 326 150 348 C142 384 122 414 94 438 C68 430 48 400 42 366 C40 356 40 348 44 340 Z" fill="#120a10" opacity=".55" transform="translate(3 5)"/>
+    <!-- 下层石板 -->
+    <path d="M56 370 C76 382 100 388 124 380 C132 378 140 370 146 360 C142 386 126 410 104 424 C82 414 64 394 56 370 Z" fill="url(#p-stoneDark)" stroke="#f2c35a" stroke-width="2" stroke-linejoin="round"/>
+    <!-- 最下层小石板 -->
+    <path d="M84 414 C100 418 118 414 134 400 C134 416 122 432 108 440 C98 434 88 426 84 414 Z" fill="url(#p-stoneDark)" stroke="#d8a644" stroke-width="1.8" stroke-linejoin="round"/>
+    <!-- 主肩甲巨石 -->
+    <path d="M40 338 C52 306 88 288 124 294 C144 298 153 314 151 334 C150 354 140 374 122 392 C104 400 82 398 64 386 C48 376 38 356 40 338 Z" fill="url(#p-stoneGrad)" stroke="#ffd66b" stroke-width="2.6" stroke-linejoin="round"/>
+    <!-- 石面折光 -->
+    <path d="M54 334 C66 312 92 300 118 300 C100 310 84 326 76 348 C68 360 58 364 50 358 C49 350 51 342 54 334 Z" fill="#f0ffe8" opacity=".22"/>
+    <path d="M122 390 C136 374 144 354 144 334 C140 356 128 378 108 394 Z" fill="#07272d" opacity=".35"/>
+    <path d="M48 334 C62 308 92 296 118 298" fill="none" stroke="#fff6c2" stroke-opacity=".7" stroke-width="1.8" stroke-linecap="round"/>
+    <!-- 金缮脉纹 -->
+    <g fill="none" stroke="url(#p-veinGold)" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M50 352 C64 350 76 338 86 322 C94 310 108 306 122 312 C132 316 138 326 142 336" stroke-width="1.8" opacity=".85"/>
+      <path d="M86 322 C88 336 82 350 72 362" stroke-width="1.4" opacity=".8"/>
+      <path d="M72 396 C84 404 96 408 108 402 C116 398 122 392 124 384" stroke-width="1.5" opacity=".8"/>
+    </g>
+    <!-- 金线山岳纹 -->
+    <path d="M62 358 L80 328 L92 343 L105 318 L126 358 Z" fill="#0f4142" opacity=".55" stroke="#ffe17c" stroke-width="2.2" stroke-linejoin="round"/>
+    <path d="M92 343 L96 336 L100 342" fill="none" stroke="#b8f2d6" stroke-width="1.3" opacity=".8"/>
+    <circle cx="138" cy="306" r="3.2" fill="url(#p-jadeGem)" stroke="#ffe08a" stroke-width="1.1"/>
+    <circle cx="60" cy="372" r="2.6" fill="#ffe08a" stroke="#7a470f" stroke-width=".8"/>
+    <circle cx="116" cy="414" r="2.4" fill="#ffe08a" stroke="#7a470f" stroke-width=".8"/>
+    <!-- 云火纹 -->
+    <use href="#p-cloud" transform="translate(-2 2)"/>
+  </g>
+  <use href="#p-armorL" transform="translate(400 0) scale(-1 1)"/>
+
+  <!-- ============ 双耳 ============ -->
+  <use href="#p-earL"/>
+  <use href="#p-earL" transform="translate(400 0) scale(-1 1)"/>
+
+  <!-- ============ 山猪肉首 ============ -->
+  <path d="M200 146 C232 144 258 158 272 180 C292 196 306 222 310 252 C314 280 306 306 288 328 C272 348 258 366 240 380 C222 390 178 390 160 380 C142 366 128 348 112 328 C94 306 86 280 90 252 C94 222 108 196 128 180 C142 158 168 144 200 146 Z" fill="url(#p-skullGrad)" stroke="#2a0e0d" stroke-width="2.2"/>
+  <!-- 颊侧受光 -->
+  <path d="M104 252 C112 228 128 206 152 190 C144 214 138 240 140 270 C126 266 114 260 104 252 Z" fill="url(#p-cheekSheen)"/>
+  <path d="M296 252 C288 228 272 206 248 190 C256 214 262 240 260 270 C274 266 286 260 296 252 Z" fill="url(#p-cheekSheen)"/>
+  <!-- 头额皱纹 -->
+  <g fill="none" stroke-linecap="round">
+    <g stroke="#6e2f1b" stroke-opacity=".55" stroke-width="1.7">
+      <path d="M164 164 C174 158 186 156 194 158"/>
+      <path d="M236 164 C226 158 214 156 206 158"/>
+      <path d="M148 182 C154 172 164 164 174 162"/>
+      <path d="M252 182 C246 172 236 164 226 162"/>
+      <path d="M290 250 C284 270 278 288 268 304"/>
+      <path d="M110 250 C116 270 122 288 132 304"/>
+    </g>
+    <g stroke="#ffd39a" stroke-opacity=".32" stroke-width="1.5">
+      <path d="M152 170 C160 162 170 156 180 154"/>
+      <path d="M248 170 C240 162 230 156 220 154"/>
+    </g>
+  </g>
+  <!-- 额颞粗鬃 -->
+  <g fill="none" stroke-linecap="round">
+    <g stroke="#f6b567" stroke-opacity=".4" stroke-width="2">
+      <path d="M112 218 C104 232 100 248 102 262"/>
+      <path d="M288 218 C296 232 300 248 298 262"/>
+      <path d="M124 204 C114 216 108 228 104 242"/>
+      <path d="M276 204 C286 216 292 228 296 242"/>
+    </g>
+    <g stroke="#552015" stroke-opacity=".5" stroke-width="1.8">
+      <path d="M118 212 C110 224 104 238 104 252"/>
+      <path d="M282 212 C290 224 296 238 296 252"/>
+    </g>
+  </g>
+
+  <!-- 鼻梁：短阔隆起 -->
+  <path d="M174 222 C186 214 214 214 226 222 C234 242 242 264 252 288 C236 300 218 304 200 304 C182 304 164 300 148 288 C158 264 166 242 174 222 Z" fill="url(#p-bridgeGrad)" stroke="#4a1e12" stroke-width="1.7" stroke-linejoin="round"/>
+  <g fill="none" stroke-linecap="round">
+    <path d="M198 224 C196 244 197 266 200 288" stroke="#ffe2bc" stroke-opacity=".42" stroke-width="2.6"/>
+    <g stroke="#7d3b22" stroke-opacity=".45" stroke-width="1.5">
+      <path d="M177 238 C190 244 212 244 224 238"/>
+      <path d="M171 254 C188 262 214 262 230 254"/>
+      <path d="M162 272 C184 282 218 282 238 272"/>
+    </g>
+  </g>
+
+  <!-- 金瞳 -->
+  <use href="#p-eyeL"/>
+  <use href="#p-eyeL" transform="translate(400 0) scale(-1 1)"/>
+
+  <!-- 额心金山印 -->
+  <g>
+    <g fill="none" stroke="#ffe08a" stroke-linecap="round" opacity=".8">
+      <path d="M200 152 L200 143" stroke-width="2"/>
+      <path d="M168 164 L160 154" stroke-width="1.6"/>
+      <path d="M232 164 L240 154" stroke-width="1.6"/>
+    </g>
+    <circle cx="200" cy="186" r="28" fill="#26100e" opacity=".6"/>
+    <circle cx="200" cy="186" r="25.5" fill="url(#p-emblemGold)" stroke="#572808" stroke-width="1.8"/>
+    <circle cx="200" cy="186" r="20" fill="#2c1715" stroke="#ffe49a" stroke-width="1.1"/>
+    <!-- 三峰金山 -->
+    <path d="M181 198 L194 176 L201 187 L208 170 L221 198 Z" fill="url(#p-emblemGold)" stroke="#5b2b08" stroke-width="1.1" stroke-linejoin="round"/>
+    <path d="M193 180 L198 184 L201 180" fill="none" stroke="#fff6c4" stroke-width="1.1" opacity=".85"/>
+    <path d="M204 177 L208 180 L212 176" fill="none" stroke="#fff6c4" stroke-width="1.1" opacity=".8"/>
+    <!-- 山脚流云 -->
+    <path d="M184 192 C189 194 194 193 196 191 M204 192 C209 193 214 192 217 190" fill="none" stroke="#9be8c8" stroke-width="1.3" stroke-linecap="round" opacity=".85"/>
+    <!-- 日珠 -->
+    <circle cx="215" cy="168" r="4" fill="url(#p-jadeGem)" stroke="#ffe49a" stroke-width="1"/>
+    <circle cx="199" cy="160" r="1.7" fill="#fff6c4"/>
+    <g fill="#ffe08a">
+      <circle cx="174" cy="186" r="1.7"/>
+      <circle cx="226" cy="186" r="1.7"/>
+      <circle cx="179" cy="199" r="1.3"/>
+      <circle cx="221" cy="199" r="1.3"/>
+    </g>
+  </g>
+
+  <!-- 厚眉甲 -->
+  <use href="#p-browL"/>
+  <use href="#p-browL" transform="translate(400 0) scale(-1 1)"/>
+
+  <!-- 腮、口鼻、獠牙根 -->
+  <!-- 面颊皱褶与鬃刺 -->
+  <g fill="none" stroke-linecap="round">
+    <path d="M138 300 C122 312 112 330 110 348 C108 360 112 372 120 382" stroke="#6e3020" stroke-opacity=".6" stroke-width="2"/>
+    <path d="M262 300 C278 312 288 330 290 348 C292 360 288 372 280 382" stroke="#6e3020" stroke-opacity=".6" stroke-width="2"/>
+    <path d="M130 308 C118 320 110 336 108 350" stroke="#ffd29a" stroke-opacity=".3" stroke-width="1.6"/>
+    <path d="M270 308 C282 320 290 336 292 350" stroke="#ffd29a" stroke-opacity=".3" stroke-width="1.6"/>
+  </g>
+  <!-- 颊侧炸开的鬃刺 -->
+  <g fill="#a9572d" stroke="#3a1711" stroke-width="1.2" stroke-linejoin="round">
+    <path d="M104 302 C90 304 78 314 70 328 C84 322 96 322 108 318 Z"/>
+    <path d="M108 322 C94 330 84 344 80 358 C92 350 104 346 118 346 Z"/>
+    <path d="M296 302 C310 304 322 314 330 328 C316 322 304 322 292 318 Z"/>
+    <path d="M292 322 C306 330 316 344 320 358 C308 350 296 346 282 346 Z"/>
+  </g>
+  <g fill="none" stroke="#ffd08c" stroke-opacity=".5" stroke-width="1.4" stroke-linecap="round">
+    <path d="M100 308 C92 310 84 316 79 322"/>
+    <path d="M104 328 C96 334 90 342 86 350"/>
+    <path d="M300 308 C308 310 316 316 321 322"/>
+    <path d="M296 328 C304 334 310 342 314 350"/>
+  </g>
+
+  <!-- 宽口鼻下颌 -->
+  <ellipse cx="200" cy="355" rx="76" ry="41" fill="url(#p-jawGrad)" stroke="#2a0e0d" stroke-width="1.8"/>
+  <!-- 口腔 -->
+  <path d="M150 340 C160 358 178 364 200 362 C222 364 240 358 250 340 C252 358 246 376 230 386 C216 393 184 393 170 386 C154 376 148 358 150 340 Z" fill="url(#p-mouthGrad)"/>
+  <!-- 舌 -->
+  <path d="M184 387 C184 374 190 367 200 366 C210 367 216 374 216 387 C208 392 192 392 184 387 Z" fill="url(#p-tongueGrad)"/>
+  <path d="M200 368 L200 388" fill="none" stroke="#5e1122" stroke-opacity=".7" stroke-width="1.2" stroke-linecap="round"/>
+  <!-- 下排小齿 -->
+  <g fill="url(#p-toothGrad)" stroke="#5c3a1c" stroke-width=".8" stroke-linejoin="round">
+    <path d="M180 386 C180 379 180 373 183 365 C187 372 190 379 192 387 Z"/>
+    <path d="M198 387 C197 379 198 372 200 366 C202 372 203 379 203 387 Z"/>
+    <path d="M220 386 C221 379 223 373 226 367 C229 373 228 380 226 386 Z"/>
+    <path d="M170 386 C168 381 167 376 167 372 C172 375 176 380 179 386 Z"/>
+    <path d="M230 386 C232 380 235 375 238 372 C240 377 238 382 235 387 Z"/>
+  </g>
+  <!-- 下唇丰厚 -->
+  <path d="M156 373 C170 389 188 393 200 393 C212 393 230 389 244 373 C240 390 224 403 200 404 C176 403 160 390 156 373 Z" fill="url(#p-bibLight)" stroke="#3a1511" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M172 389 C182 395 218 395 228 389" fill="none" stroke="#ffe0b4" stroke-opacity=".5" stroke-width="1.6" stroke-linecap="round"/>
+
+  <!-- 宽圆鼻镜 -->
+  <g>
+    <path d="M200 278 C232 278 256 286 264 302 C272 320 268 338 248 348 C230 356 170 356 152 348 C132 338 128 320 136 302 C144 286 168 278 200 278 Z" fill="url(#p-noseGrad)" stroke="#3f1614" stroke-width="2.1" stroke-linejoin="round"/>
+    <path d="M148 306 C158 290 178 284 200 284 C222 284 242 290 252 306" fill="none" stroke="#fff0dc" stroke-opacity=".55" stroke-width="2.2" stroke-linecap="round"/>
+    <ellipse cx="177" cy="291" rx="14" ry="4.2" transform="rotate(-11 177 291)" fill="#ffffff" opacity=".24"/>
+    <ellipse cx="226" cy="291" rx="10" ry="3.4" transform="rotate(11 226 291)" fill="#ffffff" opacity=".16"/>
+    <path d="M150 340 C170 352 230 352 250 340" fill="none" stroke="#4a1c22" stroke-opacity=".55" stroke-width="2"/>
+    <!-- 鼻镜浅凹纹 -->
+    <g fill="#7a3a45" opacity=".4">
+      <circle cx="153" cy="322" r="1.6"/><circle cx="157" cy="331" r="1.4"/><circle cx="165" cy="339" r="1.5"/>
+      <circle cx="177" cy="344" r="1.4"/><circle cx="190" cy="346" r="1.3"/>
+      <circle cx="247" cy="322" r="1.6"/><circle cx="243" cy="331" r="1.4"/><circle cx="235" cy="339" r="1.5"/>
+      <circle cx="223" cy="344" r="1.4"/><circle cx="210" cy="346" r="1.3"/>
+    </g>
+    <!-- 鼻孔 -->
+    <g id="p-nostrilL">
+      <ellipse cx="171" cy="318" rx="15.5" ry="12.5" transform="rotate(-22 171 318)" fill="url(#p-nostrilGrad)" stroke="#2d0d16" stroke-width="1.6"/>
+      <path d="M158 324 C162 331 175 333 184 327" fill="none" stroke="#ffcab0" stroke-opacity=".42" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M160 311 C165 306 173 304 180 307" fill="none" stroke="#ffcab0" stroke-opacity=".22" stroke-width="1.6" stroke-linecap="round"/>
+    </g>
+    <use href="#p-nostrilL" transform="translate(400 0) scale(-1 1)"/>
+    <path d="M200 330 L200 358" fill="none" stroke="#3a1219" stroke-width="2.6" stroke-linecap="round"/>
+    <path d="M194 351 C197 355 203 355 206 351" fill="none" stroke="#3a1219" stroke-opacity=".55" stroke-width="1.4" stroke-linecap="round"/>
+  </g>
+
+  <!-- ============ 战甲颈饰：青田玉印山河牌 ============ -->
+  <g>
+    <!-- 珠串 -->
+    <g stroke="#3a1e0d" stroke-width="1.2">
+      <circle cx="128" cy="392" r="8" fill="url(#p-beadJade)"/>
+      <circle cx="145" cy="401" r="8.6" fill="url(#p-goldGrad)"/>
+      <circle cx="164" cy="407" r="8" fill="url(#p-beadJade)"/>
+      <circle cx="272" cy="392" r="8" fill="url(#p-beadJade)"/>
+      <circle cx="255" cy="401" r="8.6" fill="url(#p-goldGrad)"/>
+      <circle cx="236" cy="407" r="8" fill="url(#p-beadJade)"/>
+    </g>
+    <g fill="none" stroke="#ffffff" stroke-opacity=".45" stroke-width="1.4" stroke-linecap="round">
+      <path d="M124 389 C126 387 129 386 131 387"/>
+      <path d="M141 397 C143 394 147 393 150 394"/>
+      <path d="M268 389 C270 387 273 386 275 387"/>
+      <path d="M251 397 C253 394 257 393 260 394"/>
+    </g>
+    <!-- 金链环扣 -->
+    <path d="M180 409 C190 414 210 414 220 409 L220 417 C210 422 190 422 180 417 Z" fill="url(#p-goldGrad)" stroke="#572c08" stroke-width="1.3"/>
+    <!-- 大石印牌 -->
+    <circle cx="200" cy="430" r="27" fill="url(#p-goldGrad)" stroke="#4f2607" stroke-width="2"/>
+    <circle cx="200" cy="430" r="22.5" fill="url(#p-stoneGrad)" stroke="#ffe394" stroke-width="1.4"/>
+    <circle cx="200" cy="430" r="19" fill="none" stroke="#1c5654" stroke-opacity=".7" stroke-width="1"/>
+    <!-- 牌面金雕三山 -->
+    <path d="M184 441 L194 421 L201 431 L207 418 L219 441 Z" fill="url(#p-emblemGold)" stroke="#44240a" stroke-width="1.2" stroke-linejoin="round"/>
+    <path d="M191 429 C189 435 188 438 186 439 M211 425 C212 431 214 436 217 439" fill="none" stroke="#4c6f5c" stroke-width="1.1" opacity=".7"/>
+    <path d="M186 442 C194 445 206 445 214 442" fill="none" stroke="#fff2b0" stroke-opacity=".8" stroke-width="1.5" stroke-linecap="round"/>
+    <path d="M198 412 C204 407 214 407 222 411" fill="none" stroke="#fff6d0" stroke-opacity=".6" stroke-width="1.6" stroke-linecap="round"/>
+  </g>
+
+  <!-- ============ 两对上扬象牙獠牙 ============ -->
+  <use href="#p-tuskSmallL"/>
+  <use href="#p-tuskSmallL" transform="translate(400 0) scale(-1 1)"/>
+  <use href="#p-tuskMainL"/>
+  <use href="#p-tuskMainL" transform="translate(400 0) scale(-1 1)"/>
+
+  <!-- ============ 火星、金尘、山石灵光 ============ -->
+  <g fill="#ffd76a" filter="url(#p-glowGold)">
+    <circle cx="48" cy="236" r="2.2"/>
+    <circle cx="352" cy="236" r="2.2"/>
+    <circle cx="66" cy="166" r="1.7"/>
+    <circle cx="334" cy="166" r="1.7"/>
+    <circle cx="42" cy="386" r="1.8"/>
+    <circle cx="358" cy="386" r="1.8"/>
+    <circle cx="152" cy="66" r="1.5"/>
+    <circle cx="248" cy="66" r="1.5"/>
+  </g>
+  <g fill="#ff9e4a" opacity=".7">
+    <circle cx="108" cy="124" r="1.6"/>
+    <circle cx="292" cy="124" r="1.6"/>
+    <circle cx="62" cy="288" r="1.4"/>
+    <circle cx="338" cy="288" r="1.4"/>
+    <circle cx="84" cy="80" r="1.5"/>
+    <circle cx="316" cy="80" r="1.5"/>
+  </g>
+  <g fill="#9ff2d6" opacity=".75">
+    <circle cx="124" cy="94" r="1.4"/>
+    <circle cx="276" cy="94" r="1.4"/>
+    <circle cx="36" cy="204" r="1.4"/>
+    <circle cx="364" cy="204" r="1.4"/>
+  </g>
+  </g>
+</g><g id="boss-crown" transform="translate(200 66) scale(0.94)" aria-hidden="true"><ellipse cx="0" cy="-26" rx="92" ry="66" fill="url(#boss-crown-halo)"/><path d="M -55 4 L -67 -49 L -35 -23 L 0 -64 L 35 -23 L 67 -49 L 55 4 Z" fill="url(#boss-crown-gold)" stroke="#4c150e" stroke-width="3.4" stroke-linejoin="round"/><path d="M -50 2 L -59 -32 L -32 -10 L 0 -47 L 32 -10 L 59 -32 L 50 2 Z" fill="url(#boss-crown-rim)" opacity=".92"/><path d="M -42 -4 L -51 -31 M -22 -2 L -4 -40 M 22 -2 L 4 -40 M 42 -4 L 51 -31" fill="none" stroke="#ffe6a4" stroke-width="2.4" stroke-linecap="round" opacity=".55"/><rect x="-58" y="-7" width="116" height="21" rx="7" fill="url(#boss-crown-gold)" stroke="#4c150e" stroke-width="3"/><rect x="-50" y="-1" width="100" height="7" rx="3.5" fill="none" stroke="#fff0b3" stroke-width="1.3" opacity=".7"/><circle cx="-67" cy="-49" r="6.4" fill="#ffe3a0" stroke="#6a2113" stroke-width="2"/><circle cx="-68.6" cy="-50.92" r="2.176" fill="#fffbe8" opacity=".9"/><circle cx="0" cy="-64" r="7" fill="#ffe3a0" stroke="#6a2113" stroke-width="2"/><circle cx="-1.75" cy="-66.1" r="2.3800000000000003" fill="#fffbe8" opacity=".9"/><circle cx="67" cy="-49" r="6.4" fill="#ffe3a0" stroke="#6a2113" stroke-width="2"/><circle cx="65.4" cy="-50.92" r="2.176" fill="#fffbe8" opacity=".9"/><circle cx="0" cy="3.5" r="9.2" fill="#5a1518" stroke="#ffd077" stroke-width="2.2"/><circle cx="0" cy="3.5" r="6.4" fill="url(#boss-crown-gem)"/><circle cx="-32" cy="3.5" r="4.1" fill="url(#boss-crown-gem)" stroke="#ffe3a0" stroke-width=".8"/><circle cx="32" cy="3.5" r="4.1" fill="url(#boss-crown-gem)" stroke="#ffe3a0" stroke-width=".8"/><ellipse cx="-1.8" cy="1.2" rx="2" ry="1.4" fill="#fff8e9" opacity=".9"/></g></svg>

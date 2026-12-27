@@ -1,0 +1,526 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 480" width="400" height="480" role="img" aria-label="暗红加冕妖王形态：申猴 · 裂空金猴正面像" class="boss-form" data-form="boss" data-species="monkey">
+  <title>申猴 · 裂空金猴 · 暗红妖王形态</title>
+  <defs>
+    <radialGradient id="mk-aura" cx="50%" cy="46%" r="56%">
+      <stop offset="0" stop-color="#ffb84a" stop-opacity=".3"/>
+      <stop offset=".55" stop-color="#ff8a2e" stop-opacity=".11"/>
+      <stop offset="1" stop-color="#ff8a2e" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="mk-capeGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2e93ad"/>
+      <stop offset=".4" stop-color="#176480"/>
+      <stop offset="1" stop-color="#0a3149"/>
+    </linearGradient>
+    <linearGradient id="mk-capeTrim" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff0b0"/>
+      <stop offset=".5" stop-color="#f5c25a"/>
+      <stop offset="1" stop-color="#b7782a"/>
+    </linearGradient>
+    <radialGradient id="mk-furRadial" gradientUnits="userSpaceOnUse" cx="200" cy="226" r="176">
+      <stop offset="0" stop-color="#a03c19"/>
+      <stop offset=".42" stop-color="#d05e20"/>
+      <stop offset=".72" stop-color="#f29835"/>
+      <stop offset=".9" stop-color="#ffc75a"/>
+      <stop offset="1" stop-color="#ffe593"/>
+    </radialGradient>
+    <radialGradient id="mk-furDark" gradientUnits="userSpaceOnUse" cx="200" cy="222" r="172">
+      <stop offset="0" stop-color="#5e200f"/>
+      <stop offset=".5" stop-color="#8f3217"/>
+      <stop offset=".82" stop-color="#c9581f"/>
+      <stop offset="1" stop-color="#ee9a3e"/>
+    </radialGradient>
+    <linearGradient id="mk-furGold" gradientUnits="userSpaceOnUse" x1="200" y1="44" x2="200" y2="300">
+      <stop offset="0" stop-color="#fff2bc"/>
+      <stop offset=".25" stop-color="#ffd465"/>
+      <stop offset=".6" stop-color="#f7a337"/>
+      <stop offset="1" stop-color="#c8581f"/>
+    </linearGradient>
+    <linearGradient id="mk-furSideGrad" gradientUnits="userSpaceOnUse" x1="40" y1="120" x2="170" y2="320">
+      <stop offset="0" stop-color="#ffe08a"/>
+      <stop offset=".3" stop-color="#f6a03c"/>
+      <stop offset=".66" stop-color="#c9551e"/>
+      <stop offset="1" stop-color="#8f3217"/>
+    </linearGradient>
+    <linearGradient id="mk-handGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffeda8"/>
+      <stop offset=".4" stop-color="#fbb44c"/>
+      <stop offset=".8" stop-color="#d86722"/>
+      <stop offset="1" stop-color="#a23f17"/>
+    </linearGradient>
+    <linearGradient id="mk-headBase" gradientUnits="userSpaceOnUse" x1="200" y1="116" x2="200" y2="348">
+      <stop offset="0" stop-color="#c25a22"/>
+      <stop offset=".45" stop-color="#903516"/>
+      <stop offset="1" stop-color="#5c1e0e"/>
+    </linearGradient>
+    <linearGradient id="mk-faceGrad" gradientUnits="userSpaceOnUse" x1="200" y1="140" x2="200" y2="342">
+      <stop offset="0" stop-color="#ffe9b8"/>
+      <stop offset=".38" stop-color="#fccd8c"/>
+      <stop offset=".72" stop-color="#f4ab70"/>
+      <stop offset="1" stop-color="#e58c5a"/>
+    </linearGradient>
+    <radialGradient id="mk-muzzleGrad" cx="50%" cy="28%" r="78%">
+      <stop offset="0" stop-color="#fff3d0"/>
+      <stop offset=".5" stop-color="#ffd996"/>
+      <stop offset="1" stop-color="#f2a96c"/>
+    </radialGradient>
+    <linearGradient id="mk-teethGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e9d2a2"/>
+      <stop offset=".35" stop-color="#fffbea"/>
+      <stop offset="1" stop-color="#fff3d2"/>
+    </linearGradient>
+    <radialGradient id="mk-mouthGrad" cx="50%" cy="35%" r="70%">
+      <stop offset="0" stop-color="#8e2027"/>
+      <stop offset=".55" stop-color="#541018"/>
+      <stop offset="1" stop-color="#220508"/>
+    </radialGradient>
+    <radialGradient id="mk-eyeGrad" cx="50%" cy="42%" r="60%">
+      <stop offset="0" stop-color="#fffde6"/>
+      <stop offset=".34" stop-color="#fff06a"/>
+      <stop offset=".68" stop-color="#ffc12e"/>
+      <stop offset="1" stop-color="#f07a12"/>
+    </radialGradient>
+    <radialGradient id="mk-earOuter" gradientUnits="userSpaceOnUse" cx="100" cy="182" r="112">
+      <stop offset="0" stop-color="#ffd26a"/>
+      <stop offset=".45" stop-color="#e98732"/>
+      <stop offset="1" stop-color="#8f3517"/>
+    </radialGradient>
+    <radialGradient id="mk-earInner" cx="50%" cy="44%" r="64%">
+      <stop offset="0" stop-color="#8f3320"/>
+      <stop offset=".45" stop-color="#d2694a"/>
+      <stop offset=".82" stop-color="#f7b17a"/>
+      <stop offset="1" stop-color="#ffd6a2"/>
+    </radialGradient>
+    <linearGradient id="mk-gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff6d0"/>
+      <stop offset=".36" stop-color="#ffd86e"/>
+      <stop offset=".7" stop-color="#d99a35"/>
+      <stop offset="1" stop-color="#8e5720"/>
+    </linearGradient>
+    <linearGradient id="mk-goldH" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#8e5720"/>
+      <stop offset=".25" stop-color="#ffd86e"/>
+      <stop offset=".5" stop-color="#fff6d0"/>
+      <stop offset=".75" stop-color="#ffd86e"/>
+      <stop offset="1" stop-color="#8e5720"/>
+    </linearGradient>
+    <linearGradient id="mk-armorGrad" gradientUnits="userSpaceOnUse" x1="0" y1="340" x2="0" y2="456">
+      <stop offset="0" stop-color="#e7a94a"/>
+      <stop offset=".3" stop-color="#b97c33"/>
+      <stop offset=".66" stop-color="#8a5824"/>
+      <stop offset="1" stop-color="#54310f"/>
+    </linearGradient>
+    <radialGradient id="mk-mirrorGrad" cx="38%" cy="32%" r="75%">
+      <stop offset="0" stop-color="#fff3c2"/>
+      <stop offset=".38" stop-color="#ffd06a"/>
+      <stop offset=".72" stop-color="#c68430"/>
+      <stop offset="1" stop-color="#6e3d14"/>
+    </radialGradient>
+    <radialGradient id="mk-gem" cx="36%" cy="30%" r="74%">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset=".3" stop-color="#a8f5ff"/>
+      <stop offset=".68" stop-color="#35bfdc"/>
+      <stop offset="1" stop-color="#0b6a8f"/>
+    </radialGradient>
+    <linearGradient id="mk-shaftGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8f4f18"/>
+      <stop offset=".2" stop-color="#f4bd54"/>
+      <stop offset=".38" stop-color="#fff6cf"/>
+      <stop offset=".56" stop-color="#f7c14f"/>
+      <stop offset=".8" stop-color="#c37f2c"/>
+      <stop offset="1" stop-color="#703a10"/>
+    </linearGradient>
+    <radialGradient id="mk-capGrad" cx="34%" cy="26%" r="86%">
+      <stop offset="0" stop-color="#fff6cf"/>
+      <stop offset=".34" stop-color="#ffd66e"/>
+      <stop offset=".68" stop-color="#d18f32"/>
+      <stop offset="1" stop-color="#84501c"/>
+    </radialGradient>
+    <pattern id="mk-scales" width="16" height="11" patternUnits="userSpaceOnUse">
+      <path d="M -8 5.5 A 8 8 0 0 0 8 5.5 M 8 5.5 A 8 8 0 0 0 24 5.5" fill="none" stroke="#3a1c09" stroke-width="1.3" opacity=".55"/>
+      <path d="M 0 11 A 8 8 0 0 0 16 11 M 0 0 A 8 8 0 0 0 16 0" fill="none" stroke="#3a1c09" stroke-width="1.3" opacity=".55"/>
+      <path d="M -8 4.2 A 8 8 0 0 0 8 4.2 M 8 4.2 A 8 8 0 0 0 24 4.2" fill="none" stroke="#ffe3a0" stroke-width=".8" opacity=".3"/>
+    </pattern>
+    <filter id="mk-glowG" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="4" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="mk-glowC" x="-90%" y="-90%" width="280%" height="280%">
+      <feGaussianBlur stdDeviation="3.4" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="mk-glowE" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="2.6" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="mk-soft" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="7"/>
+    </filter>
+    <filter id="mk-softSm" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="2.4"/>
+    </filter>
+
+    <!-- 金箍棒端头（局部坐标，可镜像复用） -->
+    <g id="mk-cap">
+      <rect x="0" y="-11.5" width="60" height="23" rx="7" fill="#3a1b07"/>
+      <rect x="1.5" y="-10" width="57" height="20" rx="6" fill="url(#mk-capGrad)" stroke="#6b3c14" stroke-width="1.4"/>
+      <rect x="8" y="-10" width="4" height="20" fill="#8a5220" opacity=".55"/>
+      <rect x="44" y="-11.5" width="7" height="23" rx="2" fill="#a86a26"/>
+      <rect x="44" y="-11.5" width="7" height="23" rx="2" fill="none" stroke="#ffecb4" stroke-width="1" opacity=".6"/>
+      <path d="M 17 -4 C 17 -8.5 24 -9.5 28 -6 C 32 -2.5 28 4 22.5 4 C 17.5 4 16 -1 20 -2.5 C 23 -3.5 25 -1 23.5 .5" fill="none" stroke="#7a4515" stroke-width="1.8" stroke-linecap="round" opacity=".85"/>
+      <path d="M 32 -6.2 L 36 0 L 32 6.2 L 28 0 Z" fill="url(#mk-gem)" stroke="#ffe9a0" stroke-width="1"/>
+      <ellipse cx="14" cy="-6.5" rx="8" ry="1.8" fill="#fff7d6" opacity=".65"/>
+      <circle cx="35.5" cy="-1.6" r="1" fill="#fff" opacity=".95"/>
+    </g>
+
+    <!-- 左耳 -->
+    <g id="mk-earL">
+      <path d="M 126 180 C 110 160 78 158 56 178 C 32 200 32 238 52 262 C 72 284 110 282 130 260 Z" fill="url(#mk-earOuter)" stroke="#4e170b" stroke-width="2.8" stroke-linejoin="round"/>
+      <path d="M 114 192 C 102 176 78 176 64 192 C 50 208 50 232 66 250 C 80 264 104 262 116 244 C 126 228 124 206 114 192 Z" fill="url(#mk-earInner)" stroke="#7a2a14" stroke-width="2"/>
+      <path d="M 100 196 C 88 186 72 190 64 204 C 56 218 60 236 74 246" fill="none" stroke="#ffe0a6" stroke-width="2.4" stroke-linecap="round" opacity=".6"/>
+      <path d="M 100 216 C 92 212 86 216 84 224 C 83 232 92 236 98 230 C 102 225 99 220 94 221" fill="none" stroke="#8a3220" stroke-width="2.6" stroke-linecap="round" opacity=".75"/>
+      <path d="M 72 272 C 90 274 112 266 126 250" fill="none" stroke="#ffd77a" stroke-width="2.6" stroke-linecap="round" opacity=".55"/>
+      <path d="M 56 200 C 54 214 56 228 64 240" fill="none" stroke="#ffe9a8" stroke-width="1.8" stroke-linecap="round" opacity=".55"/>
+    </g>
+
+    <!-- 左肩层叠肩甲 -->
+    <g id="mk-pauldronL">
+      <path d="M 150 368 C 134 348 108 340 84 344 C 70 347 60 354 54 366 C 72 360 94 366 112 380 C 126 388 142 384 150 368 Z" fill="url(#mk-armorGrad)" stroke="#2e1407" stroke-width="2.6" stroke-linejoin="round"/>
+      <path d="M 146 366 C 131 350 108 344 88 348 C 76 350 66 356 60 364" fill="none" stroke="#ffe6a0" stroke-width="2" stroke-linecap="round" opacity=".8"/>
+      <path d="M 142 392 C 124 370 94 362 68 370 C 56 375 48 388 44 402 C 64 392 90 398 112 414 C 126 422 138 414 142 392 Z" fill="url(#mk-armorGrad)" stroke="#2e1407" stroke-width="2.6" stroke-linejoin="round"/>
+      <path d="M 138 390 C 122 372 96 366 72 374 C 62 378 54 388 50 398" fill="none" stroke="#ffe6a0" stroke-width="2" stroke-linecap="round" opacity=".8"/>
+      <path d="M 134 418 C 114 396 86 388 64 398 C 52 403 46 414 44 430 C 64 420 90 426 110 442 C 124 446 132 438 134 418 Z" fill="url(#mk-armorGrad)" stroke="#2e1407" stroke-width="2.6" stroke-linejoin="round"/>
+      <path d="M 130 416 C 112 398 88 392 68 400 C 58 404 52 414 49 424" fill="none" stroke="#ffe6a0" stroke-width="2" stroke-linecap="round" opacity=".8"/>
+      <path d="M 124 446 C 106 428 82 422 62 430 C 52 434 48 442 48 452 L 140 452 C 138 448 130 448 124 446 Z" fill="url(#mk-armorGrad)" stroke="#2e1407" stroke-width="2.6" stroke-linejoin="round"/>
+      <path d="M 120 444 C 104 430 84 426 66 432" fill="none" stroke="#ffe6a0" stroke-width="1.8" stroke-linecap="round" opacity=".7"/>
+      <!-- 甲钉与细纹 -->
+      <g fill="#fff0bc" opacity=".85">
+        <circle cx="132" cy="360" r="1.8"/><circle cx="116" cy="352" r="1.8"/>
+        <circle cx="124" cy="382" r="2"/><circle cx="104" cy="376" r="2"/>
+        <circle cx="116" cy="408" r="2"/><circle cx="96" cy="402" r="2"/>
+        <circle cx="106" cy="438" r="1.8"/><circle cx="88" cy="432" r="1.8"/>
+      </g>
+      <g fill="none" stroke="#3b1d09" stroke-width="1.6" stroke-linecap="round" opacity=".65">
+        <path d="M 96 360 C 90 366 88 374 92 380"/>
+        <path d="M 84 388 C 76 394 74 404 80 412"/>
+        <path d="M 80 416 C 72 420 68 428 70 436"/>
+      </g>
+      <!-- 青蓝甲嵌宝 -->
+      <ellipse cx="82" cy="388" rx="8" ry="4.6" transform="rotate(-24 82 388)" fill="#2a1307"/>
+      <ellipse cx="82" cy="388" rx="6.6" ry="3.6" transform="rotate(-24 82 388)" fill="url(#mk-gem)" stroke="#ffe9a0" stroke-width="1.3" filter="url(#mk-glowC)"/>
+      <path d="M 84 392 C 92 398 100 398 108 392" fill="none" stroke="#ffd77a" stroke-width="1.8" stroke-linecap="round" opacity=".75"/>
+    </g>
+
+    <!-- 左眼 -->
+    <path id="mk-eyeShape" d="M 125 197 C 136 185 156 182 172 190 C 181 194 187 203 192 213 C 181 218 170 220 156 218 C 142 216 132 208 125 197 Z"/>
+    <clipPath id="mk-eyeClip"><use href="#mk-eyeShape"/></clipPath>
+    <g id="mk-eyeL">
+      <ellipse cx="159" cy="202" rx="34" ry="24" fill="#ff9a2e" opacity=".4" filter="url(#mk-softSm)"/>
+      <use href="#mk-eyeShape" fill="url(#mk-eyeGrad)"/>
+      <g clip-path="url(#mk-eyeClip)">
+        <circle cx="160" cy="202" r="17" fill="url(#mk-eyeGrad)"/>
+        <circle cx="160" cy="202" r="17" fill="none" stroke="#a8400c" stroke-width="2.8" opacity=".8"/>
+        <g stroke="#fff3a8" stroke-width="1.1" opacity=".55" stroke-linecap="round">
+          <path d="M 160 202 L 146 193"/><path d="M 160 202 L 144 204"/><path d="M 160 202 L 148 213"/>
+          <path d="M 160 202 L 163 218"/><path d="M 160 202 L 174 211"/><path d="M 160 202 L 176 198"/><path d="M 160 202 L 169 187"/>
+        </g>
+        <ellipse cx="160" cy="202" rx="4.6" ry="10" fill="#230803"/>
+        <ellipse cx="160" cy="202" rx="7.4" ry="12.4" fill="none" stroke="#fff3a8" stroke-width="1.1" opacity=".5"/>
+        <ellipse cx="158.6" cy="197" rx="1.4" ry="2.6" fill="#ffd77a" opacity=".8"/>
+        <circle cx="150.4" cy="193.6" r="3.6" fill="#ffffff" opacity=".95"/>
+        <circle cx="168" cy="210" r="1.7" fill="#fffbe6" opacity=".9"/>
+        <path d="M 122 197 C 136 182 156 180 174 188 C 182 192 188 202 194 214 L 194 220 L 122 206 Z" fill="#5a1505" opacity=".22"/>
+      </g>
+      <path d="M 123 198 C 135 184 156 180 174 188 C 182 192 189 202 194 213" fill="none" stroke="#3a1108" stroke-width="4.4" stroke-linecap="round"/>
+      <path d="M 129 205 C 136 211 146 217 157 218 C 169 219 180 218 189 213" fill="none" stroke="#7a2e14" stroke-width="2.2" stroke-linecap="round" opacity=".9"/>
+      <path d="M 134 209 C 144 215 158 217 176 211" fill="none" stroke="#fff3c8" stroke-width="1.4" stroke-linecap="round" opacity=".65"/>
+      <path d="M 126 196 C 119 192 113 184 110 174" fill="none" stroke="#3a1108" stroke-width="3.2" stroke-linecap="round"/>
+      <!-- 火纹眼影 -->
+      <path d="M 121 194 C 129 177 150 168 174 173 C 156 176 140 184 130 198 Z" fill="#c43a18" opacity=".55"/>
+    </g>
+
+    <!-- 后层鬓鬃（深赤褐，镜像复用） -->
+    <g id="mk-maneBackL" fill="url(#mk-furDark)" stroke="#4a150a" stroke-width="2" stroke-linejoin="round">
+      <path d="M 170 124 C 134 112 96 90 58 60 C 100 70 142 86 182 110 Z"/>
+      <path d="M 132 168 C 98 158 62 158 28 172 C 60 180 92 192 122 210 Z"/>
+      <path d="M 124 224 C 92 232 62 250 38 280 C 70 268 104 258 136 250 Z"/>
+      <path d="M 134 262 C 108 282 86 306 70 338 C 100 322 130 302 154 284 Z"/>
+    </g>
+
+    <!-- 前层金鬃（明亮，镜像复用） -->
+    <g id="mk-maneFrontL" stroke="#6a2410" stroke-width="1.8" stroke-linejoin="round">
+      <path d="M 182 116 C 160 96 132 78 100 62 C 134 72 166 88 194 106 Z" fill="url(#mk-furGold)"/>
+      <path d="M 152 140 C 124 124 94 116 60 114 C 92 124 122 140 146 164 Z" fill="url(#mk-furSideGrad)"/>
+      <path d="M 132 188 C 108 196 84 210 60 232 C 90 224 118 218 146 210 Z" fill="url(#mk-furRadial)"/>
+      <path d="M 142 246 C 120 260 98 278 80 302 C 104 292 130 280 158 266 Z" fill="url(#mk-furRadial)"/>
+      <g fill="none" stroke-linecap="round">
+        <path d="M 112 70 C 134 82 156 96 176 110" stroke="#fff3c0" stroke-width="1.8" opacity=".65"/>
+        <path d="M 72 120 C 98 126 122 140 140 158" stroke="#fff3c0" stroke-width="1.8" opacity=".55"/>
+        <path d="M 78 224 C 100 216 120 208 138 200" stroke="#ffe6a0" stroke-width="1.6" opacity=".55"/>
+        <path d="M 94 290 C 112 278 130 268 148 258" stroke="#ffe6a0" stroke-width="1.6" opacity=".5"/>
+      </g>
+    </g>
+    <clipPath id="mk-mouthClip"><path d="M 152 297 C 166 307 182 312 200 312 C 218 312 234 307 248 297 C 246 324 228 340 200 340 C 172 340 154 324 152 297 Z"/></clipPath>
+  <filter id="boss-tint" color-interpolation-filters="sRGB" x="-12%" y="-12%" width="124%" height="124%"><feColorMatrix type="matrix" values="0.32 0.28 0.11 0 0.020 0.053 0.066 0.030 0 0.008 0.055 0.066 0.036 0 0.012 0 0 0 1 0"/></filter><linearGradient id="boss-crown-gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3ba"/><stop offset=".32" stop-color="#f2cf74"/><stop offset=".68" stop-color="#c68a39"/><stop offset="1" stop-color="#8e4a22"/></linearGradient><linearGradient id="boss-crown-rim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d0542e"/><stop offset=".55" stop-color="#8c1d19"/><stop offset="1" stop-color="#4f0c10"/></linearGradient><radialGradient id="boss-crown-gem" cx=".38" cy=".3" r=".78"><stop offset="0" stop-color="#ffe3c2"/><stop offset=".25" stop-color="#ff8a6e"/><stop offset=".62" stop-color="#e63e3d"/><stop offset="1" stop-color="#731228"/></radialGradient><radialGradient id="boss-crown-halo" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ff8f57" stop-opacity=".30"/><stop offset=".62" stop-color="#c32e26" stop-opacity=".12"/><stop offset="1" stop-color="#7a1518" stop-opacity="0"/></radialGradient></defs>
+
+  <!-- 灵光 -->
+  <g id="boss-body" filter="url(#boss-tint)"><ellipse cx="200" cy="236" rx="184" ry="220" fill="url(#mk-aura)"/>
+  <circle cx="200" cy="224" r="158" fill="none" stroke="#ffd77a" stroke-width="1" opacity=".22" stroke-dasharray="1.5 9"/>
+  <circle cx="200" cy="224" r="168" fill="none" stroke="#7fe8f5" stroke-width=".9" opacity=".16"/>
+
+  <g id="mk-cape">
+    <path d="M 148 322 C 102 318 62 334 42 366 C 20 400 16 434 26 454 C 42 458 58 454 68 444 L 332 444 C 342 454 358 458 374 454 C 384 434 380 400 358 366 C 338 334 298 318 252 322 Z" fill="url(#mk-capeGrad)" stroke="#081c2a" stroke-width="2.8" stroke-linejoin="round"/>
+    <path d="M 148 326 C 104 322 66 338 48 368 C 28 400 24 430 32 448" fill="none" stroke="url(#mk-capeTrim)" stroke-width="3.2" stroke-linecap="round"/>
+    <path d="M 252 326 C 296 322 334 338 352 368 C 372 400 376 430 368 448" fill="none" stroke="url(#mk-capeTrim)" stroke-width="3.2" stroke-linecap="round"/>
+    <path d="M 138 336 C 100 336 70 352 52 380" fill="none" stroke="#7fe8f5" stroke-width="1.8" stroke-linecap="round" opacity=".5"/>
+    <path d="M 262 336 C 300 336 330 352 348 380" fill="none" stroke="#7fe8f5" stroke-width="1.8" stroke-linecap="round" opacity=".5"/>
+    <path d="M 34 430 C 30 418 32 402 38 388" fill="none" stroke="#7fe8f5" stroke-width="2.2" stroke-linecap="round" opacity=".65"/>
+    <path d="M 366 430 C 370 418 368 402 362 388" fill="none" stroke="#7fe8f5" stroke-width="2.2" stroke-linecap="round" opacity=".65"/>
+  </g>
+
+  <g id="mk-chester">
+    <path d="M 156 344 C 128 350 104 366 94 392 L 78 452 L 322 452 L 306 392 C 296 366 272 350 244 344 Z" fill="#2c1208" stroke="#1e0c05" stroke-width="2.4"/>
+    <path d="M 200 350 C 172 350 146 358 124 374 C 110 398 108 424 116 448 C 140 454 172 456 200 456 C 228 456 260 454 284 448 C 292 424 290 398 276 374 C 254 358 228 350 200 350 Z" fill="url(#mk-armorGrad)" stroke="#2e1407" stroke-width="2.8" stroke-linejoin="round"/>
+    <path d="M 200 356 C 174 356 150 363 130 378 C 118 400 116 422 123 443 C 146 449 174 450 200 450 C 226 450 254 449 277 443 C 284 422 282 400 270 378 C 250 363 226 356 200 356 Z" fill="url(#mk-scales)"/>
+    <!-- 胸甲内沿亮边 -->
+    <path d="M 198 361 C 174 361 152 367 134 380 C 124 400 122 420 128 440" fill="none" stroke="#ffe6a0" stroke-width="2.2" stroke-linecap="round" opacity=".75"/>
+    <path d="M 202 361 C 226 361 248 367 266 380 C 276 400 278 420 272 440" fill="none" stroke="#ffe6a0" stroke-width="2.2" stroke-linecap="round" opacity=".75"/>
+    <!-- 云纹包角 -->
+    <g fill="none" stroke="#ffd77a" stroke-width="2" stroke-linecap="round" opacity=".7">
+      <path d="M 138 434 C 132 426 134 416 142 414 C 150 412 156 420 150 426 C 147 429 142 426 144 422"/>
+      <path d="M 262 434 C 268 426 266 416 258 414 C 250 412 244 420 250 426 C 253 429 258 426 256 422"/>
+    </g>
+    <!-- V 形护颈 -->
+    <g stroke="#2e1407" stroke-width="2.4" stroke-linejoin="round">
+      <path d="M 136 356 C 156 360 180 372 200 388 L 200 406 C 178 390 154 374 128 364 Z" fill="url(#mk-gold)"/>
+      <path d="M 264 356 C 244 360 220 372 200 388 L 200 406 C 222 390 246 374 272 364 Z" fill="url(#mk-gold)"/>
+    </g>
+    <path d="M 140 361 C 158 365 178 376 196 391" fill="none" stroke="#fff7d6" stroke-width="1.4" stroke-linecap="round" opacity=".8"/>
+    <path d="M 260 361 C 242 365 222 376 204 391" fill="none" stroke="#fff7d6" stroke-width="1.4" stroke-linecap="round" opacity=".8"/>
+    <g fill="#8a531c" opacity=".8">
+      <circle cx="156" cy="366" r="1.4"/><circle cx="172" cy="375" r="1.4"/><circle cx="186" cy="385" r="1.4"/>
+      <circle cx="244" cy="366" r="1.4"/><circle cx="228" cy="375" r="1.4"/><circle cx="214" cy="385" r="1.4"/>
+    </g>
+    <!-- 护心镜 -->
+    <circle cx="200" cy="404" r="32" fill="#2a1307"/>
+    <circle cx="200" cy="404" r="29.5" fill="url(#mk-mirrorGrad)" stroke="#ffe08a" stroke-width="2.2"/>
+    <circle cx="200" cy="404" r="22" fill="none" stroke="#5c3410" stroke-width="2.4"/>
+    <circle cx="200" cy="404" r="19.5" fill="none" stroke="#fff0b8" stroke-width="1" opacity=".55"/>
+    <g stroke="#7a4a16" stroke-width="2" opacity=".75" stroke-linecap="round">
+      <path d="M 200 381 L 200 389"/><path d="M 200 419 L 200 427"/>
+      <path d="M 177 404 L 185 404"/><path d="M 215 404 L 223 404"/>
+      <path d="M 183.7 387.7 L 189.5 393.5"/><path d="M 210.5 414.5 L 216.3 420.3"/>
+      <path d="M 216.3 387.7 L 210.5 393.5"/><path d="M 189.5 414.5 L 183.7 420.3"/>
+    </g>
+    <circle cx="200" cy="404" r="12" fill="#2a1307"/>
+    <circle cx="200" cy="404" r="10" fill="url(#mk-gem)" stroke="#ffe9a0" stroke-width="1.6" filter="url(#mk-glowC)"/>
+    <circle cx="196.8" cy="400.6" r="2.6" fill="#ffffff" opacity=".92"/>
+    <path d="M 183 392 C 187 388 192 385 198 384" fill="none" stroke="#fffbe6" stroke-width="1.6" stroke-linecap="round" opacity=".65"/>
+    <!-- 镜下垂穗 -->
+    <circle cx="200" cy="439" r="5.2" fill="url(#mk-gem)" stroke="#ffe9a0" stroke-width="1.4"/>
+    <path d="M 197 444 C 192 450 186 454 180 458 M 203 444 C 208 450 214 454 220 458" fill="none" stroke="#65e0f0" stroke-width="3" stroke-linecap="round"/>
+    <path d="M 197 444 C 192 450 186 454 180 458 M 203 444 C 208 450 214 454 220 458" fill="none" stroke="#d5fbff" stroke-width="1" stroke-linecap="round" opacity=".8"/>
+  </g>
+
+  <use href="#mk-pauldronL" transform="matrix(-1 0 0 1 400 0)"/>
+  <use href="#mk-pauldronL"/>
+
+  <g id="mk-staff" transform="translate(34 452) rotate(-51.1)">
+    <rect x="56" y="-7.2" width="407" height="14.4" fill="url(#mk-shaftGrad)"/>
+    <rect x="62" y="-4.4" width="395" height="2.2" fill="#fff8d0" opacity=".7"/>
+    <rect x="62" y="4.2" width="395" height="2.2" fill="#5c2e0d" opacity=".55"/>
+    <line x1="72" y1="0" x2="446" y2="0" stroke="#9a5a1c" stroke-width="1.3" opacity=".55" stroke-dasharray="14 9"/>
+    <rect x="56" y="-9" width="7" height="18" fill="#8f3f18" stroke="#3a1b07" stroke-width="1.4"/>
+    <rect x="56" y="-9" width="7" height="18" fill="none" stroke="#ffd77a" stroke-width=".8" opacity=".6"/>
+    <rect x="456" y="-9" width="7" height="18" fill="#8f3f18" stroke="#3a1b07" stroke-width="1.4"/>
+    <rect x="456" y="-9" width="7" height="18" fill="none" stroke="#ffd77a" stroke-width=".8" opacity=".6"/>
+    <use href="#mk-cap"/>
+    <use href="#mk-cap" transform="translate(519 0) scale(-1 1)"/>
+    <!-- 握棒的毛茸茸拳头（随棒身一同倾斜） -->
+    <g id="mk-hand">
+      <ellipse cx="101" cy="1" rx="29" ry="20" fill="#3a1108"/>
+      <ellipse cx="101" cy="1" rx="26.6" ry="17.6" fill="url(#mk-handGrad)"/>
+      <path d="M 80 -8 C 86 -14 96 -15 104 -12" fill="none" stroke="#fff3c4" stroke-width="2" stroke-linecap="round" opacity=".6"/>
+      <rect x="98" y="9" width="27" height="11" rx="5.5" fill="url(#mk-handGrad)" stroke="#3a1108" stroke-width="2.4" transform="rotate(14 98 9)"/>
+      <g stroke="#3a1108" stroke-width="2.4" fill="url(#mk-handGrad)">
+        <rect x="77.5" y="-18" width="11.5" height="33" rx="5.75" transform="rotate(-3 83 0)"/>
+        <rect x="88.5" y="-19.5" width="12" height="35" rx="6"/>
+        <rect x="100.5" y="-20" width="12.5" height="35" rx="6.25"/>
+        <rect x="113" y="-18.5" width="12" height="33" rx="6" transform="rotate(4 119 0)"/>
+      </g>
+      <g fill="#fff0b8" opacity=".65">
+        <ellipse cx="93.6" cy="-10" rx="2.2" ry="4.2" transform="rotate(8 93.6 -10)"/>
+        <ellipse cx="106" cy="-11" rx="2.3" ry="4.4" transform="rotate(8 106 -11)"/>
+        <ellipse cx="118.5" cy="-9" rx="2.2" ry="4" transform="rotate(8 118.5 -9)"/>
+        <ellipse cx="82" cy="-9" rx="1.8" ry="3.4" transform="rotate(8 82 -9)"/>
+      </g>
+      <g fill="none" stroke="#8a3a16" stroke-width="1.4" stroke-linecap="round" opacity=".7">
+        <path d="M 90 4 C 92 6 96 6 98 4"/>
+        <path d="M 102 4 C 104 6 108 6 110 4"/>
+        <path d="M 115 4 C 117 6 120 6 122 4"/>
+      </g>
+    </g>
+  </g>
+
+  <use href="#mk-maneBackL" transform="matrix(-1 0 0 1 400 0)"/>
+  <use href="#mk-maneBackL"/>
+  <g id="mk-flameTop">
+    <path d="M 172 122 C 164 108 158 90 162 68 C 170 80 182 94 192 102 C 188 84 196 62 214 46 C 212 66 218 84 228 98 C 234 90 242 80 250 76 C 246 94 236 110 228 122 Z" fill="url(#mk-furGold)" stroke="#6a2410" stroke-width="1.8" stroke-linejoin="round"/>
+    <path d="M 172 104 C 174 108 180 114 190 116" fill="none" stroke="#fff6cf" stroke-width="1.8" stroke-linecap="round" opacity=".7"/>
+    <path d="M 208 62 C 206 78 210 94 220 104 C 225 108 228 112 230 116" fill="none" stroke="#fff6cf" stroke-width="2" stroke-linecap="round" opacity=".8"/>
+    <path d="M 240 90 C 234 98 228 106 222 112" fill="none" stroke="#ffe9a8" stroke-width="1.8" stroke-linecap="round" opacity=".75"/>
+    <path d="M 184 108 C 180 102 178 96 180 88" fill="none" stroke="#ffe9a8" stroke-width="1.5" stroke-linecap="round" opacity=".6"/>
+  </g>
+
+  <use href="#mk-earL" transform="matrix(-1 0 0 1 400 0)"/>
+  <use href="#mk-earL"/>
+
+  <path d="M 200 116 C 156 116 120 148 116 194 C 112 238 128 282 156 312 C 172 330 188 342 200 348 C 212 342 228 330 244 312 C 272 282 288 238 284 194 C 280 148 244 116 200 116 Z" fill="url(#mk-headBase)" stroke="#4e170b" stroke-width="2.4"/>
+  <path d="M 126 170 C 119 192 117 220 123 248" fill="none" stroke="#ffcf6a" stroke-width="2.2" stroke-linecap="round" opacity=".55"/>
+  <path d="M 274 170 C 281 192 283 220 277 248" fill="none" stroke="#ffcf6a" stroke-width="2.2" stroke-linecap="round" opacity=".55"/>
+
+  <use href="#mk-maneFrontL" transform="matrix(-1 0 0 1 400 0)"/>
+  <use href="#mk-maneFrontL"/>
+  <path d="M 186 116 C 178 104 170 94 158 86 C 172 86 188 94 198 108 Z" fill="url(#mk-furGold)" stroke="#6a2410" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M 214 116 C 222 104 230 94 242 86 C 228 86 212 94 202 108 Z" fill="url(#mk-furGold)" stroke="#6a2410" stroke-width="1.6" stroke-linejoin="round"/>
+
+  <g id="mk-face">
+    <path d="M 200 158 C 190 138 172 126 154 132 C 131 141 124 166 136 190 C 116 206 108 236 120 262 C 130 288 154 308 174 322 C 184 329 193 336 200 344 C 207 336 216 329 226 322 C 246 308 270 288 280 262 C 292 236 284 206 264 190 C 276 166 269 141 246 132 C 228 126 210 138 200 158 Z" fill="url(#mk-faceGrad)" stroke="#8a3b1a" stroke-width="2.4" stroke-linejoin="round"/>
+    <!-- 心额双弧亮部 -->
+    <path d="M 150 142 C 138 150 134 166 140 182" fill="none" stroke="#fff6d8" stroke-width="3" stroke-linecap="round" opacity=".55"/>
+    <path d="M 250 142 C 262 150 266 166 260 182" fill="none" stroke="#fff6d8" stroke-width="3" stroke-linecap="round" opacity=".55"/>
+    <!-- 面部明暗 -->
+    <ellipse cx="200" cy="172" rx="42" ry="18" fill="#fff3cc" opacity=".42"/>
+    <ellipse cx="142" cy="266" rx="22" ry="14" fill="#ef7c5c" opacity=".32"/>
+    <ellipse cx="258" cy="266" rx="22" ry="14" fill="#ef7c5c" opacity=".32"/>
+    <path d="M 124 212 C 116 232 114 250 122 268 C 130 288 152 308 176 324" fill="none" stroke="#c77443" stroke-width="2.4" stroke-linecap="round" opacity=".55"/>
+    <path d="M 276 212 C 284 232 286 250 278 268 C 270 288 248 308 224 324" fill="none" stroke="#c77443" stroke-width="2.4" stroke-linecap="round" opacity=".55"/>
+    <!-- 眉心金焰纹 -->
+    <path d="M 200 170 C 206 180 210 188 208 198 C 205 193 202 192 200 192 C 198 192 195 193 192 198 C 190 188 194 180 200 170 Z" fill="#ffb23c" opacity=".8"/>
+    <!-- 口鼻垫 -->
+    <path d="M 200 250 C 170 250 148 270 150 296 C 152 320 172 340 200 342 C 228 340 248 320 250 296 C 252 270 230 250 200 250 Z" fill="url(#mk-muzzleGrad)" stroke="#b96231" stroke-opacity=".6" stroke-width="2"/>
+    <!-- 鼻梁筋线 -->
+    <path d="M 200 222 C 192 234 188 246 186 262 C 194 268 206 268 214 262 C 212 246 208 234 200 222 Z" fill="#ffe2a6" opacity=".45"/>
+    <path d="M 186 252 C 192 258 208 258 214 252" fill="none" stroke="#d18b52" stroke-width="1.6" stroke-linecap="round" opacity=".6"/>
+    <path d="M 184 259 C 191 264 209 264 216 259" fill="none" stroke="#d18b52" stroke-width="1.6" stroke-linecap="round" opacity=".45"/>
+  </g>
+
+  <g id="mk-grin">
+    <path d="M 152 297 C 166 307 182 312 200 312 C 218 312 234 307 248 297 C 246 324 228 340 200 340 C 172 340 154 324 152 297 Z" fill="url(#mk-mouthGrad)"/>
+    <g clip-path="url(#mk-mouthClip)">
+      <ellipse cx="200" cy="337" rx="25" ry="8" fill="#b04456" opacity=".8"/>
+      <!-- 上排利齿 -->
+      <g fill="url(#mk-teethGrad)" stroke="#8a5a30" stroke-width="1.1" stroke-linejoin="round">
+        <path d="M 164 300 L 179 300 C 177 312 174 322 170.5 332 C 167 322 165 311 164 300 Z"/>
+        <path d="M 236 300 L 221 300 C 223 312 226 322 229.5 332 C 233 322 235 311 236 300 Z"/>
+        <rect x="181" y="300" width="7.8" height="21.5" rx="3"/>
+        <rect x="190.5" y="300" width="8.8" height="25" rx="3.2"/>
+        <rect x="200.7" y="300" width="8.8" height="25" rx="3.2"/>
+        <rect x="211.2" y="300" width="7.8" height="21.5" rx="3"/>
+      </g>
+      <!-- 下排小齿 -->
+      <g fill="#f9e4b8" stroke="#8a5a30" stroke-width="1" stroke-linejoin="round">
+        <rect x="181.5" y="331.5" width="8" height="14" rx="3"/>
+        <rect x="190.8" y="331.5" width="8.4" height="14" rx="3"/>
+        <rect x="200.8" y="331.5" width="8.4" height="14" rx="3"/>
+        <rect x="210.5" y="331.5" width="8" height="14" rx="3"/>
+      </g>
+      <!-- 齿面高光 -->
+      <g fill="#ffffff" opacity=".8">
+        <path d="M 193 316 L 195 316 L 195 321 L 193 321 Z"/>
+        <path d="M 203.2 316 L 205.2 316 L 205.2 321 L 203.2 321 Z"/>
+        <circle cx="171" cy="318" r="1.2"/><circle cx="230.5" cy="318" r="1.2"/>
+      </g>
+      <!-- 上唇内阴影 -->
+      <path d="M 150 295 C 166 307 182 312 200 312 C 218 312 234 307 250 295 L 250 303 C 234 315 218 318 200 318 C 182 318 166 315 150 303 Z" fill="#3a0b10" opacity=".55"/>
+    </g>
+    <path d="M 152 297 C 166 307 182 312 200 312 C 218 312 234 307 248 297 C 246 324 228 340 200 340 C 172 340 154 324 152 297 Z" fill="none" stroke="#4a160d" stroke-width="2.8" stroke-linejoin="round"/>
+    <!-- 嘴角与下唇 -->
+    <path d="M 152 297 C 146 293 142 286 142 279" fill="none" stroke="#8a3b1a" stroke-width="2.2" stroke-linecap="round" opacity=".8"/>
+    <path d="M 248 297 C 254 293 258 286 258 279" fill="none" stroke="#8a3b1a" stroke-width="2.2" stroke-linecap="round" opacity=".8"/>
+    <path d="M 174 338 C 188 346 212 346 226 338" fill="none" stroke="#ffe0a8" stroke-width="2" stroke-linecap="round" opacity=".6"/>
+  </g>
+  <g id="mk-nose">
+    <ellipse cx="200" cy="268" rx="14" ry="4.4" fill="#fff3cf" opacity=".55"/>
+    <path d="M 181 278 C 184 270 194 269 198 275 C 200 281 194 287 188 285 C 184 284 181 281 181 278 Z" fill="#5a2014"/>
+    <path d="M 219 278 C 216 270 206 269 202 275 C 200 281 206 287 212 285 C 216 284 219 281 219 278 Z" fill="#5a2014"/>
+    <path d="M 186 273.5 C 190 272.5 194 274 196 277" fill="none" stroke="#c98455" stroke-width="1.5" stroke-linecap="round" opacity=".8"/>
+    <path d="M 214 273.5 C 210 272.5 206 274 204 277" fill="none" stroke="#c98455" stroke-width="1.5" stroke-linecap="round" opacity=".8"/>
+    <path d="M 200 278 L 200 286" stroke="#8a3b1a" stroke-width="2.2" stroke-linecap="round" opacity=".85"/>
+    <!-- 两颊猴纹 -->
+    <path d="M 136 248 C 146 254 152 262 154 272" fill="none" stroke="#c77443" stroke-width="2" stroke-linecap="round" opacity=".5"/>
+    <path d="M 264 248 C 254 254 248 262 246 272" fill="none" stroke="#c77443" stroke-width="2" stroke-linecap="round" opacity=".5"/>
+  </g>
+
+  <use href="#mk-eyeL"/>
+  <use href="#mk-eyeL" transform="matrix(-1 0 0 1 400 0)"/>
+
+  <g id="mk-brows">
+    <path d="M 114 177 C 136 158 170 163 201 190 C 202 200 194 205 185 200 C 164 184 140 181 118 191 Z" fill="#4a170b" stroke="#2e0d06" stroke-width="1.8" stroke-linejoin="round"/>
+    <path d="M 122 173 C 143 160 170 166 191 183" fill="none" stroke="#ffd06a" stroke-width="2.2" stroke-linecap="round" opacity=".85"/>
+    <path d="M 118 179 C 109 171 104 161 104 150 C 113 159 122 165 133 169 C 126 172 121 175 118 179 Z" fill="#ffc45a" stroke="#6a2410" stroke-width="1.4" stroke-linejoin="round"/>
+    <path d="M 129 164 C 124 158 122 151 122 144 C 128 150 136 156 145 160 C 138 160 133 162 129 164 Z" fill="#ffd978" stroke="#6a2410" stroke-width="1.3" stroke-linejoin="round" opacity=".9"/>
+  </g>
+  <g id="mk-browsR">
+    <path d="M 286 177 C 264 158 230 163 199 190 C 198 200 206 205 215 200 C 236 184 260 181 282 191 Z" fill="#4a170b" stroke="#2e0d06" stroke-width="1.8" stroke-linejoin="round"/>
+    <path d="M 278 173 C 257 160 230 166 209 183" fill="none" stroke="#ffd06a" stroke-width="2.2" stroke-linecap="round" opacity=".85"/>
+    <path d="M 282 179 C 291 171 296 161 296 150 C 287 159 278 165 267 169 C 274 172 279 175 282 179 Z" fill="#ffc45a" stroke="#6a2410" stroke-width="1.4" stroke-linejoin="round"/>
+    <path d="M 271 164 C 276 158 278 151 278 144 C 272 150 264 156 255 160 C 262 160 267 162 271 164 Z" fill="#ffd978" stroke="#6a2410" stroke-width="1.3" stroke-linejoin="round" opacity=".9"/>
+  </g>
+
+  <g id="mk-circlet" transform="translate(0 -13)">
+    <path d="M 122 187 C 140 160 170 150 200 150 C 230 150 260 160 278 187" fill="none" stroke="#3a1b07" stroke-width="14" stroke-linecap="round"/>
+    <path d="M 122 186 C 140 159 170 149 200 149 C 230 149 260 159 278 186" fill="none" stroke="url(#mk-goldH)" stroke-width="9.6" stroke-linecap="round"/>
+    <path d="M 127 180 C 144 156 172 146 200 146 C 228 146 256 156 273 180" fill="none" stroke="#fffbe6" stroke-width="1.8" stroke-linecap="round" opacity=".75"/>
+    <path d="M 122 186 C 140 159 170 149 200 149 C 230 149 260 159 278 186" fill="none" stroke="#7a4515" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="2 9" opacity=".75"/>
+    <g fill="#fff3c4" stroke="#7a4515" stroke-width="1.1">
+      <circle cx="142" cy="171" r="3"/><circle cx="164" cy="158" r="3"/><circle cx="236" cy="158" r="3"/><circle cx="258" cy="171" r="3"/>
+    </g>
+    <!-- 中央火焰宝冠 -->
+    <g filter="url(#mk-glowG)">
+      <path d="M 200 102 C 208 116 216 126 224 136 C 232 130 242 130 246 138 C 250 148 242 156 232 158 C 222 161 210 164 200 166 C 190 164 178 161 168 158 C 158 156 150 148 154 138 C 158 130 168 130 176 136 C 184 126 192 116 200 102 Z" fill="url(#mk-gold)" stroke="#4a2408" stroke-width="2.6" stroke-linejoin="round"/>
+    </g>
+    <path d="M 200 112 C 194 124 188 134 182 142" fill="none" stroke="#fff7d6" stroke-width="1.6" stroke-linecap="round" opacity=".8"/>
+    <path d="M 162 140 C 166 135 172 136 177 141" fill="none" stroke="#fff7d6" stroke-width="1.4" stroke-linecap="round" opacity=".75"/>
+    <path d="M 238 140 C 234 135 228 136 223 141" fill="none" stroke="#fff7d6" stroke-width="1.4" stroke-linecap="round" opacity=".75"/>
+    <path d="M 170 150 C 182 154 192 152 200 144 C 208 152 218 154 230 150" fill="none" stroke="#7a4515" stroke-width="1.8" stroke-linecap="round" opacity=".7"/>
+    <ellipse cx="200" cy="143" rx="8.2" ry="11" fill="#3a1b07"/>
+    <ellipse cx="200" cy="143" rx="6.8" ry="9.4" fill="url(#mk-gem)" stroke="#ffe9a0" stroke-width="1.5" filter="url(#mk-glowC)"/>
+    <circle cx="197.8" cy="139.4" r="2.1" fill="#fff" opacity=".95"/>
+    <path d="M 200 166 L 200 175" stroke="#ffe08a" stroke-width="2.4" stroke-linecap="round"/>
+    <circle cx="200" cy="178" r="3.6" fill="url(#mk-gold)" stroke="#7a4515" stroke-width="1.1"/>
+  </g>
+
+  <g id="mk-motes">
+    <path d="M 330 70 L 314 96 L 326 98 L 305 128" fill="none" stroke="#8ef4ff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" opacity=".85" filter="url(#mk-glowC)"/>
+    <path d="M 330 70 L 314 96 L 326 98 L 305 128" fill="none" stroke="#e8feff" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" opacity=".95"/>
+    <path d="M 84 316 L 68 336 L 80 338 L 62 362" fill="none" stroke="#8ef4ff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" opacity=".8" filter="url(#mk-glowC)"/>
+    <path d="M 84 316 L 68 336 L 80 338 L 62 362" fill="none" stroke="#e8feff" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" opacity=".9"/>
+    <path d="M 48 84 Q 51 94 61 97 Q 51 100 48 110 Q 45 100 35 97 Q 45 94 48 84 Z" fill="#ffe6a0" opacity=".9"/>
+    <path d="M 360 208 Q 362 216 370 218 Q 362 220 360 228 Q 358 220 350 218 Q 358 216 360 208 Z" fill="#8ef4ff" opacity=".8"/>
+    <path d="M 30 250 Q 32 257 39 259 Q 32 261 30 268 Q 28 261 21 259 Q 28 257 30 250 Z" fill="#ffe6a0" opacity=".8"/>
+    <g fill="#ffd77a">
+      <circle cx="370" cy="64" r="1.8"/><circle cx="66" cy="122" r="1.7"/><circle cx="374" cy="254" r="1.6"/><circle cx="26" cy="304" r="1.6"/>
+      <circle cx="356" cy="300" r="1.6"/><circle cx="100" cy="54" r="1.6"/><circle cx="300" cy="32" r="1.5"/><circle cx="376" cy="164" r="1.4"/>
+    </g>
+    <g fill="#8ef4ff">
+      <circle cx="62" cy="290" r="1.5"/><circle cx="346" cy="52" r="1.6"/><circle cx="378" cy="286" r="1.4"/><circle cx="22" cy="120" r="1.4"/>
+    </g>
+  </g>
+</g><!-- 青蓝披风 -->
+  <!-- 暗金胸甲 -->
+  <!-- 肩甲 -->
+  <!-- 如意金箍棒（斜倚肩后，贯穿画面） -->
+  <!-- 后层鬓鬃 -->
+  <!-- 中天金焰顶鬃（三叉火苗，不是角） -->
+  <!-- 大耳 -->
+  <!-- 猴首底绒 -->
+  <!-- 前层金鬃 -->
+  <!-- 额顶小撮金毛 -->
+  <!-- 心形脸 -->
+  <!-- 咧嘴露尖牙 -->
+  <!-- 猴鼻 -->
+  <!-- 金睛 -->
+  <!-- 怒眉 -->
+  <!-- 金箍与宝冠 -->
+  <!-- 裂空青电与金屑 -->
+  <g id="boss-crown" transform="translate(200 66) scale(0.94)" aria-hidden="true"><ellipse cx="0" cy="-26" rx="92" ry="66" fill="url(#boss-crown-halo)"/><path d="M -55 4 L -67 -49 L -35 -23 L 0 -64 L 35 -23 L 67 -49 L 55 4 Z" fill="url(#boss-crown-gold)" stroke="#4c150e" stroke-width="3.4" stroke-linejoin="round"/><path d="M -50 2 L -59 -32 L -32 -10 L 0 -47 L 32 -10 L 59 -32 L 50 2 Z" fill="url(#boss-crown-rim)" opacity=".92"/><path d="M -42 -4 L -51 -31 M -22 -2 L -4 -40 M 22 -2 L 4 -40 M 42 -4 L 51 -31" fill="none" stroke="#ffe6a4" stroke-width="2.4" stroke-linecap="round" opacity=".55"/><rect x="-58" y="-7" width="116" height="21" rx="7" fill="url(#boss-crown-gold)" stroke="#4c150e" stroke-width="3"/><rect x="-50" y="-1" width="100" height="7" rx="3.5" fill="none" stroke="#fff0b3" stroke-width="1.3" opacity=".7"/><circle cx="-67" cy="-49" r="6.4" fill="#ffe3a0" stroke="#6a2113" stroke-width="2"/><circle cx="-68.6" cy="-50.92" r="2.176" fill="#fffbe8" opacity=".9"/><circle cx="0" cy="-64" r="7" fill="#ffe3a0" stroke="#6a2113" stroke-width="2"/><circle cx="-1.75" cy="-66.1" r="2.3800000000000003" fill="#fffbe8" opacity=".9"/><circle cx="67" cy="-49" r="6.4" fill="#ffe3a0" stroke="#6a2113" stroke-width="2"/><circle cx="65.4" cy="-50.92" r="2.176" fill="#fffbe8" opacity=".9"/><circle cx="0" cy="3.5" r="9.2" fill="#5a1518" stroke="#ffd077" stroke-width="2.2"/><circle cx="0" cy="3.5" r="6.4" fill="url(#boss-crown-gem)"/><circle cx="-32" cy="3.5" r="4.1" fill="url(#boss-crown-gem)" stroke="#ffe3a0" stroke-width=".8"/><circle cx="32" cy="3.5" r="4.1" fill="url(#boss-crown-gem)" stroke="#ffe3a0" stroke-width=".8"/><ellipse cx="-1.8" cy="1.2" rx="2" ry="1.4" fill="#fff8e9" opacity=".9"/></g></svg>

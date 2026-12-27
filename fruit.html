@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#050f19">
+  <meta name="description" content="月下问剑 · 道果阁（v0.1 概念演示）：刚完成第 1 转、带着 47 枚先天道果，在先天道体、神通升阶、离线效率三处独立出口之间，由你自己决定每一枚道果花在哪里。">
+  <title>道果阁 · 三处出口，由你自己选择 ｜ 月下问剑 UI 概念稿 v0.9</title>
+  <link rel="stylesheet" href="fruit.css">
+  <script>
+    // 与主界面一致：?still=1 冻结入场与微动效，方便静态截图；不影响任何演示数值与交互。
+    if (new URLSearchParams(location.search).has("still")) {
+      document.documentElement.classList.add("still");
+    }
+  </script>
+</head>
+<body>
+  <div class="backdrop" aria-hidden="true">
+    <i class="backdrop__moon"></i>
+  </div>
+
+  <div class="showcase">
+    <!-- ============ 宽屏左栏：设计说明 ============ -->
+    <aside class="intro" aria-label="道果阁设计说明">
+      <p class="intro__eyebrow"><i aria-hidden="true"></i>月下问剑 · 轮回篇<span class="intro__ver">v0.9</span></p>
+      <p class="intro__title">道果阁<em>三出口</em></p>
+      <p class="intro__lead">第一世止于 <b>110</b> 层。四十七枚先天道果入账——这是你第一次站在阁前，把道果换成下一世带得走的东西。</p>
+
+      <dl class="intro__ledger">
+        <div><dt>演示余果</dt><dd>47<small>枚</small></dd></div>
+        <div><dt>已解锁神通</dt><dd>1<small>/ 8</small></dd></div>
+        <div><dt>当前轮回</dt><dd>第 1 转</dd></div>
+      </dl>
+
+      <div class="intro__exits" aria-label="三处出口简介">
+        <article>
+          <span aria-hidden="true">壹</span>
+          <div><h2>先天道体</h2><p>全属性 ×1.10 / 级，可无限升；何时投入，由你决定。</p></div>
+          <b>2 果起</b>
+        </article>
+        <article>
+          <span aria-hidden="true">贰</span>
+          <div><h2>神通升阶</h2><p>剑开天门 初悟 → 圆满，只花道果，不花转世次数。</p></div>
+          <b>2 / 3 / 5</b>
+        </article>
+        <article>
+          <span aria-hidden="true">叁</span>
+          <div><h2>离线效率</h2><p>30% 起步，八档拉到 100%；长期收益，如何取舍由你决定。</p></div>
+          <b>8 果起</b>
+        </article>
+      </div>
+
+      <div class="intro__choice">
+        <p class="intro__choice-title"><span>三处出口独立</span>由你自己决定花在哪里</p>
+        <p class="intro__choice-exits" aria-label="并列的三处出口，没有先后之分：先天道体、神通升阶、离线效率">
+          <span>先天道体</span><i aria-hidden="true">·</i>
+          <span>神通升阶</span><i aria-hidden="true">·</i>
+          <span>离线效率</span>
+        </p>
+        <p class="intro__choice-note">47 果怎么花，由你自己决定：可以全投道体，也可以先升神通、开一档离线，或把余果留到下次。三处各有标价，每次只结算你亲手点下的那一笔；这里没有替你花钱的按钮。</p>
+      </div>
+
+      <p class="intro__note">独立概念演示（道果阁 v0.1）· 假数据，不写入主界面、无存档，也不是真实转世结算。右侧手机屏可直接点着玩；规则与数值取自已批准的《道果与后续系统方案》《数值设计》v0.6。</p>
+      <div class="intro__palette" aria-hidden="true">
+        <i style="background:#081726"></i>
+        <i style="background:#102d3a"></i>
+        <i style="background:#7af4df"></i>
+        <i style="background:#f5d492"></i>
+        <i style="background:#ed604c"></i>
+        <i style="background:#edf5e9"></i>
+      </div>
+    </aside>
+
+    <!-- ============ 竖屏 430 × 932 ============ -->
+    <div class="device-shell" id="deviceShell">
+      <div class="screen" id="screen">
+        <div class="app" id="app">
+          <div class="phone-scroll" id="phoneScroll">
+            <nav class="crumbs" aria-label="道果阁页面导航">
+              <a class="crumbs__back" href="index.html">← 返回主界面</a>
+              <span class="crumbs__tag">道果阁 · v0.1（概念演示）</span>
+            </nav>
+
+            <header class="hero">
+              <p class="hero__eyebrow"><i aria-hidden="true"></i>第一世 · 结算已毕</p>
+              <div class="hero__titlerow">
+                <h1>道果阁</h1>
+                <span class="hero__seal" aria-hidden="true">三出口</span>
+              </div>
+              <p class="hero__lede">一世修行凝成一囊道果。刚完成第 1 转，这是你第一次推门入阁——三处出口各自独立，每一枚道果花在哪里，都由你亲手决定。</p>
+
+              <section class="wallet" aria-label="先天道果余额">
+                <div class="wallet__fruit" aria-hidden="true">
+                  <svg viewBox="0 0 72 76" fill="none" focusable="false" aria-hidden="true">
+                    <defs>
+                      <radialGradient id="fruitFill" cx="38%" cy="30%" r="78%">
+                        <stop offset="0%" stop-color="#fff3c4"/>
+                        <stop offset="34%" stop-color="#ffc978"/>
+                        <stop offset="72%" stop-color="#f27a58"/>
+                        <stop offset="100%" stop-color="#b53f38"/>
+                      </radialGradient>
+                      <radialGradient id="fruitGlow" cx="50%" cy="50%" r="50%">
+                        <stop offset="0%" stop-color="#ffb46b" stop-opacity=".55"/>
+                        <stop offset="100%" stop-color="#ffb46b" stop-opacity="0"/>
+                      </radialGradient>
+                      <linearGradient id="leafFill" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="#c8ffe9"/>
+                        <stop offset="100%" stop-color="#2b9c95"/>
+                      </linearGradient>
+                    </defs>
+                    <circle cx="36" cy="40" r="35" fill="url(#fruitGlow)"/>
+                    <path d="M36 18C24 13 11 24 13 40c2 16 15 28 23 26 8 2 21-10 23-26 2-16-11-27-23-22Z" fill="url(#fruitFill)"/>
+                    <path d="M36 18c-3 11-4 30 0 48" stroke="#9c3430" stroke-width="1.4" opacity=".55"/>
+                    <path d="M36 19c-3-9-10-13-19-12 2 8 9 14 19 12Z" fill="url(#leafFill)"/>
+                    <path d="M36 19c4-9 12-12 22-10-4 8-12 12-22 10Z" fill="url(#leafFill)" opacity=".8"/>
+                    <path d="M36 11c0-4 1-7 3-10" stroke="#e9c98f" stroke-width="2" stroke-linecap="round"/>
+                    <path d="M22 33c2-7 8-10 12-10" stroke="#fff7da" stroke-width="2.2" stroke-linecap="round" opacity=".7"/>
+                    <circle cx="58" cy="22" r="2" fill="#fff2cb" opacity=".8"/>
+                    <circle cx="12" cy="28" r="1.4" fill="#fff2cb" opacity=".55"/>
+                  </svg>
+                </div>
+                <div class="wallet__copy">
+                  <p class="wallet__label">先天道果 <span>· 持有</span></p>
+                  <p class="wallet__num"><b id="walletNum">47</b><small>枚</small></p>
+                  <p class="wallet__source">第一世 110 层结算 · 第 1 转</p>
+                </div>
+                <button class="wallet__reset" id="resetDemo" type="button" aria-label="重置演示：恢复 47 枚先天道果与三处初始状态">重置演示</button>
+              </section>
+
+              <ul class="summary" aria-label="三处出口当前总览">
+                <li><span>先天道体</span><b id="summaryDao">Lv.0</b></li>
+                <li><span>剑开天门</span><b id="summarySkill">初悟</b></li>
+                <li><span>离线效率</span><b id="summaryOffline">30%</b></li>
+              </ul>
+            </header>
+
+            <main id="main">
+              <!-- 全手动说明：三处出口并列，没有代花入口 -->
+              <section class="manual" aria-labelledby="manualTitle">
+                <div class="manual__head">
+                  <span class="manual__seal" aria-hidden="true">择</span>
+                  <div>
+                    <p class="kicker">三处出口 · 各自独立</p>
+                    <h2 id="manualTitle">花在哪，由你决定</h2>
+                  </div>
+                  <span class="manual__tag">全凭手动</span>
+                </div>
+                <p class="manual__lede">三处出口彼此独立、各自标价，没有替你出手的按钮。点下哪一处的购买按钮，才花下那一笔道果；不点，余果一枚都不会少。</p>
+                <ul class="manual__exits" aria-label="三处并列的独立出口：先天道体、神通升阶、离线效率">
+                  <li><b aria-hidden="true">壹</b><span>先天道体</span><small>2 果起</small></li>
+                  <li><b aria-hidden="true">贰</b><span>神通升阶</span><small>2 / 3 / 5 果</small></li>
+                  <li><b aria-hidden="true">叁</b><span>离线效率</span><small>8 果起</small></li>
+                </ul>
+                <p class="manual__result" id="manualNote" role="status" aria-live="polite">尚未花费道果：三处出口都待你亲手点选，不点购买，道果一枚也不会少。</p>
+              </section>
+
+              <div class="exits-head"><h2>三处出口</h2></div>
+
+              <!-- 出口 · 壹：先天道体 -->
+              <article class="exit exit--dao" id="exit-dao" aria-labelledby="daoTitle">
+                <header class="exit__head">
+                  <span class="exit__glyph" aria-hidden="true">体</span>
+                  <div class="exit__headtext">
+                    <p class="kicker">出口 · 壹</p>
+                    <h3 id="daoTitle">先天道体</h3>
+                  </div>
+                  <span class="exit__badge">永久 · 无限</span>
+                </header>
+                <p class="exit__desc">每升 1 级，攻击、速度、生命<strong>全属性 ×1.10</strong>。道体跨转世保留、可无限升；投入多少，由你自己决定。</p>
+                <div class="dao-board">
+                  <div class="dao-step">
+                    <span>当前等级</span>
+                    <b id="daoLevel">Lv.0</b>
+                  </div>
+                  <i class="dao-arrow" aria-hidden="true">→</i>
+                  <div class="dao-step dao-step--next">
+                    <span>下一等级</span>
+                    <b id="daoNextLevel">Lv.1</b>
+                  </div>
+                  <div class="dao-mult">
+                    <div>
+                      <span>全属性倍率</span>
+                      <p><span class="was" id="daoMultNow">×1.000</span><i aria-hidden="true">→</i><strong id="daoMultNext">×1.100</strong></p>
+                    </div>
+                  </div>
+                </div>
+                <button class="buy" id="buyDao" type="button" aria-describedby="daoHint">
+                  <span class="buy__label" id="daoBuyLabel">升至 <b id="daoBuyLevel">Lv.1</b></span>
+                  <span class="buy__cost"><i class="fruit-dot" aria-hidden="true"></i><b id="daoCost">2</b> 果</span>
+                </button>
+                <p class="buyhint" id="daoHint" data-state="ok">可购买 · 余 47 果</p>
+                <p class="exit__formula">价格口径：第 L 级 = round(2 × 1.22^(L−1)) 果；全属性倍率 = 1.1^级（显示至三位小数）。</p>
+              </article>
+
+              <!-- 出口 · 贰：神通升阶 -->
+              <article class="exit exit--skill" id="exit-skill" aria-labelledby="skillTitle">
+                <header class="exit__head">
+                  <span class="exit__glyph" aria-hidden="true">剑</span>
+                  <div class="exit__headtext">
+                    <p class="kicker">出口 · 贰</p>
+                    <h3 id="skillTitle">神通升阶</h3>
+                  </div>
+                  <span class="exit__badge">只花道果</span>
+                </header>
+                <p class="exit__desc">每阶主要数值约 <strong>+25%</strong>（×1.25），阶数跨转世保留。未解锁的神通随转世自动开悟，无需道果。</p>
+                <p class="rulecallout"><span class="rulecallout__ico" aria-hidden="true">契</span><span>升阶<strong>只花先天道果</strong>，<strong>不花转世次数</strong>。</span></p>
+
+                <section class="skillcard" aria-labelledby="swordTitle">
+                  <div class="skillcard__top">
+                    <span class="skillcard__rune" aria-hidden="true">剑</span>
+                    <div>
+                      <h4 id="swordTitle">剑开天门 <span class="skillcard__unlock">已解锁 · 1 转</span></h4>
+                      <p class="skillcard__fx">初悟：8 秒内攻击 ×2，冷却 45 秒；冷却好自动施放。</p>
+                    </div>
+                  </div>
+
+                  <ol class="tier-track" aria-label="剑开天门四阶：初悟、小成、大成、圆满">
+                    <li class="tier is-current" data-tier="1" aria-current="step">
+                      <span class="tier__dot" aria-hidden="true"></span>
+                      <b class="tier__name">初悟</b>
+                      <small class="tier__price">当前</small>
+                    </li>
+                    <li class="tier" data-tier="2">
+                      <span class="tier__dot" aria-hidden="true"></span>
+                      <b class="tier__name">小成</b>
+                      <small class="tier__price">2 果</small>
+                    </li>
+                    <li class="tier" data-tier="3">
+                      <span class="tier__dot" aria-hidden="true"></span>
+                      <b class="tier__name">大成</b>
+                      <small class="tier__price">3 果</small>
+                    </li>
+                    <li class="tier" data-tier="4">
+                      <span class="tier__dot" aria-hidden="true"></span>
+                      <b class="tier__name">圆满</b>
+                      <small class="tier__price">5 果</small>
+                    </li>
+                  </ol>
+
+                  <div class="skillcard__stats" role="group" aria-label="剑开天门当前数值">
+                    <div><span>当前阶</span><b class="tiername" id="skillTierName">初悟</b></div>
+                    <div><span>攻击倍率</span><b id="skillMultNow">×2</b></div>
+                    <div><span>冷却</span><b id="skillCdNow">45 秒</b></div>
+                    <div><span>持续</span><b>8 秒</b></div>
+                  </div>
+
+                  <p class="skillcard__next" id="skillNext">
+                    <span class="skillcard__next-label">下一阶</span>
+                    <b class="skillcard__next-name" id="skillNextName">小成</b>
+                    <span class="skillcard__next-sep" aria-hidden="true">·</span>
+                    <span>攻击 <b id="skillMultAfter">×2.5</b> <small>（较当前 +25%）</small></span>
+                    <span class="skillcard__next-sep" aria-hidden="true">·</span>
+                    <span>冷却 <b id="skillCdAfter">45 秒</b></span>
+                    <small class="skillcard__next-extra" id="skillNextExtra"></small>
+                  </p>
+                  <p class="skillcard__max" id="skillMaxNote" hidden>已至<strong>圆满</strong>：攻击 <strong>×3.906</strong>，冷却 <strong>36 秒</strong>。本门再无更高阶，不再花费道果。</p>
+
+                  <button class="buy" id="buySkill" type="button" aria-describedby="skillHint">
+                    <span class="buy__label" id="skillBuyLabel">升阶至 <b id="skillBuyName">小成</b></span>
+                    <span class="buy__cost" id="skillCostWrap"><i class="fruit-dot" aria-hidden="true"></i><b id="skillCost">2</b> 果</span>
+                    <span class="buy__done" id="skillBuyDone" hidden>已至圆满 · 最高阶</span>
+                  </button>
+                  <p class="buyhint" id="skillHint" data-state="ok">只花道果，不花转世次数 · 可购买</p>
+                </section>
+
+                <div class="locked">
+                  <div class="locked__head">
+                    <h4>其余七门 · <b>转世解锁</b></h4>
+                    <span>未解锁 · 本轮不可购买 / 升阶</span>
+                  </div>
+                  <ul class="locked__grid" id="lockedSkills" aria-label="其余七门未解锁神通：随转世自动解锁，本轮不可购买或升阶"></ul>
+                  <p class="locked__note">神通无需用道果解锁：转世到对应轮次即自动开悟（初悟阶）。道果只用于已解锁神通的升阶，不消耗转世次数。</p>
+                </div>
+
+                <p class="exit__formula">数值口径：每阶主要数值 = 初悟 × 1.25^(阶−1)；攻击倍率取三位小数显示（×2 → ×2.5 → ×3.125 → ×3.906）。圆满冷却 ×0.8（45 → 36 秒），其余 45 秒；升阶价 2 / 3 / 5 果。</p>
+              </article>
+
+              <!-- 出口 · 叁：离线效率 -->
+              <article class="exit exit--offline" id="exit-offline" aria-labelledby="offlineTitle">
+                <header class="exit__head">
+                  <span class="exit__glyph" aria-hidden="true">息</span>
+                  <div class="exit__headtext">
+                    <p class="kicker">出口 · 叁</p>
+                    <h3 id="offlineTitle">离线效率</h3>
+                  </div>
+                  <span class="exit__badge">长期 · 八档</span>
+                </header>
+                <p class="exit__desc">离线时按当前效率<strong>折算成等效在线时长</strong>，继续自动挂机。起点 30%，最高 100%；八档长期收益，何时投入、升到哪一档，由你自己决定。</p>
+                <div class="offline-meter">
+                  <div class="offline-meter__labels">
+                    <span>当前效率 <b id="offlineNow">30%</b></span>
+                    <span>下一档 <b id="offlineNext">35%</b></span>
+                    <span>上限 <b>100%</b></span>
+                  </div>
+                  <div class="offline-bar" id="offlineBar" role="progressbar" aria-label="离线效率" aria-valuemin="0" aria-valuemax="100" aria-valuenow="30" aria-valuetext="离线效率 30%">
+                    <i id="offlineFill"></i>
+                    <span class="offline-bar__ticks" aria-hidden="true"></span>
+                  </div>
+                </div>
+                <ol class="offline-ladder" id="offlineLadder" aria-label="离线效率八档及费用：35% 8 果、40% 12 果、50% 24 果、60% 40 果、70% 60 果、80% 85 果、90% 120 果、100% 160 果"></ol>
+                <button class="buy" id="buyOffline" type="button" aria-describedby="offlineHint">
+                  <span class="buy__label" id="offlineBuyLabel">升至 <b id="offlineBuyPct">35%</b> 档</span>
+                  <span class="buy__cost" id="offlineCostWrap"><i class="fruit-dot" aria-hidden="true"></i><b id="offlineCost">8</b> 果</span>
+                  <span class="buy__done" id="offlineBuyDone" hidden>已满档 · 离线 100%</span>
+                </button>
+                <p class="buyhint" id="offlineHint" data-state="ok">可购买 · 余 47 果</p>
+                <p class="exit__formula">30% 为初始档，无需购买。八档费用依次 8 / 12 / 24 / 40 / 60 / 85 / 120 / 160 果；升满共 509 果，到 100% 后显示「已满」，不再扣果。</p>
+              </article>
+            </main>
+
+            <footer class="foot">
+              <p class="foot__rule">规则与数值口径：《道果与后续系统方案》§2 / §3.3 / §4.1 / §6、《数值设计》v0.6 §5.2–5.5（已批准）；道体每级全属性 ×1.10，神通每阶主要数值 ×1.25，离线八档。</p>
+              <p class="foot__demo">道果阁 · v0.1（概念演示）· 独立假数据：初始 47 果 · 不写入主界面 · 无存档 · 不是真实转世结算</p>
+              <a class="foot__back" href="index.html">← 返回主界面</a>
+            </footer>
+
+            <p class="sr-only" id="srStatus" role="status" aria-live="polite" aria-atomic="true"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="fruit.js"></script>
+</body>
+</html>

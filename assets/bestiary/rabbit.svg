@@ -1,0 +1,483 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 480" width="400" height="480" role="img" aria-label="卯兔·霜月玉兔：正面月白浅紫兔王，长竖双耳、赤紫金瞳、额心月牙与玫瑰金云肩、颈悬青玉璧，微露小獠牙，身后一轮霜月桂影">
+  <title>卯兔 · 霜月玉兔</title>
+  <defs>
+    <!-- 光影渐变 -->
+    <radialGradient id="rb-aura" cx=".5" cy=".48" r=".5">
+      <stop offset="0" stop-color="#bcd8ff" stop-opacity=".34"/>
+      <stop offset=".55" stop-color="#a9b5ff" stop-opacity=".16"/>
+      <stop offset="1" stop-color="#8a8cff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="rb-moon" cx=".5" cy=".46" r=".5">
+      <stop offset="0" stop-color="#f0f7ff" stop-opacity=".56"/>
+      <stop offset=".55" stop-color="#cfdcff" stop-opacity=".32"/>
+      <stop offset=".86" stop-color="#c3c2ff" stop-opacity=".15"/>
+      <stop offset="1" stop-color="#bfb4ff" stop-opacity=".04"/>
+    </radialGradient>
+    <linearGradient id="rb-fur" gradientUnits="userSpaceOnUse" x1="200" y1="132" x2="200" y2="286">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset=".5" stop-color="#f5f3ff"/>
+      <stop offset=".82" stop-color="#dfdafc"/>
+      <stop offset="1" stop-color="#c1b8f0"/>
+    </linearGradient>
+    <linearGradient id="rb-furSoft" gradientUnits="userSpaceOnUse" x1="200" y1="272" x2="200" y2="312">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset=".6" stop-color="#efecff"/>
+      <stop offset="1" stop-color="#cfc7f2"/>
+    </linearGradient>
+    <linearGradient id="rb-tuft" gradientUnits="userSpaceOnUse" x1="150" y1="216" x2="104" y2="264">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset=".55" stop-color="#ebe7ff"/>
+      <stop offset="1" stop-color="#c5bbf0"/>
+    </linearGradient>
+    <linearGradient id="rb-ear" gradientUnits="userSpaceOnUse" x1="112" y1="26" x2="186" y2="154">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset=".55" stop-color="#f1edff"/>
+      <stop offset="1" stop-color="#cfc7f4"/>
+    </linearGradient>
+    <linearGradient id="rb-earIn" gradientUnits="userSpaceOnUse" x1="128" y1="42" x2="176" y2="150">
+      <stop offset="0" stop-color="#ffe7ee"/>
+      <stop offset=".45" stop-color="#f4cde5"/>
+      <stop offset="1" stop-color="#c6a9ec"/>
+    </linearGradient>
+    <linearGradient id="rb-robe" gradientUnits="userSpaceOnUse" x1="200" y1="284" x2="200" y2="452">
+      <stop offset="0" stop-color="#fefdff"/>
+      <stop offset=".35" stop-color="#ece8ff"/>
+      <stop offset=".72" stop-color="#d0c7f6"/>
+      <stop offset="1" stop-color="#a79ce2"/>
+    </linearGradient>
+    <linearGradient id="rb-sleeveShadeL" gradientUnits="userSpaceOnUse" x1="46" y1="380" x2="132" y2="380">
+      <stop offset="0" stop-color="#7368c4" stop-opacity=".62"/>
+      <stop offset=".45" stop-color="#8c82d4" stop-opacity=".3"/>
+      <stop offset="1" stop-color="#9b92dc" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="rb-inner" gradientUnits="userSpaceOnUse" x1="200" y1="310" x2="200" y2="452">
+      <stop offset="0" stop-color="#8478d3"/>
+      <stop offset=".38" stop-color="#5d52ad"/>
+      <stop offset="1" stop-color="#2d286b"/>
+    </linearGradient>
+    <linearGradient id="rb-innerGlow" gradientUnits="userSpaceOnUse" x1="200" y1="330" x2="200" y2="450">
+      <stop offset="0" stop-color="#c2b3ff" stop-opacity=".5"/>
+      <stop offset=".55" stop-color="#8c7fe0" stop-opacity=".18"/>
+      <stop offset="1" stop-color="#43398f" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="rb-collar" gradientUnits="userSpaceOnUse" x1="200" y1="288" x2="200" y2="388">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset=".42" stop-color="#f1edff"/>
+      <stop offset=".8" stop-color="#d0c7f5"/>
+      <stop offset="1" stop-color="#ada1e8"/>
+    </linearGradient>
+    <!-- 玫瑰金与淡金 -->
+    <linearGradient id="rb-gold" gradientUnits="userSpaceOnUse" x1="110" y1="80" x2="290" y2="300">
+      <stop offset="0" stop-color="#fff4e0"/>
+      <stop offset=".3" stop-color="#fbd6b4"/>
+      <stop offset=".55" stop-color="#f1b696"/>
+      <stop offset=".8" stop-color="#dc9880"/>
+      <stop offset="1" stop-color="#f7caa8"/>
+    </linearGradient>
+    <linearGradient id="rb-goldPale" gradientUnits="userSpaceOnUse" x1="120" y1="30" x2="280" y2="400">
+      <stop offset="0" stop-color="#fffbea"/>
+      <stop offset=".35" stop-color="#ffe8b8"/>
+      <stop offset=".7" stop-color="#f0c88f"/>
+      <stop offset="1" stop-color="#cf9e66"/>
+    </linearGradient>
+    <linearGradient id="rb-tasselGrad" gradientUnits="userSpaceOnUse" x1="200" y1="422" x2="200" y2="446">
+      <stop offset="0" stop-color="#ffe2d2"/>
+      <stop offset=".5" stop-color="#f3b3a3"/>
+      <stop offset="1" stop-color="#cd7c84"/>
+    </linearGradient>
+    <radialGradient id="rb-jade" cx=".38" cy=".3" r=".74">
+      <stop offset="0" stop-color="#f7fffb"/>
+      <stop offset=".3" stop-color="#b9f2e2"/>
+      <stop offset=".65" stop-color="#5cc9b8"/>
+      <stop offset="1" stop-color="#1f8589"/>
+    </radialGradient>
+    <linearGradient id="rb-leaf" gradientUnits="userSpaceOnUse" x1="20" y1="300" x2="70" y2="362">
+      <stop offset="0" stop-color="#d6f3ea"/>
+      <stop offset=".5" stop-color="#86c5c8"/>
+      <stop offset="1" stop-color="#4c99aa"/>
+    </linearGradient>
+    <!-- 眼、鼻 -->
+    <radialGradient id="rb-iris" gradientUnits="userSpaceOnUse" cx="165" cy="205" r="16">
+      <stop offset="0" stop-color="#fff1f8"/>
+      <stop offset=".3" stop-color="#f3b7dc"/>
+      <stop offset=".6" stop-color="#b586e8"/>
+      <stop offset=".88" stop-color="#6d4bc0"/>
+      <stop offset="1" stop-color="#3d2a82"/>
+    </radialGradient>
+    <radialGradient id="rb-nose" cx=".4" cy=".3" r=".8">
+      <stop offset="0" stop-color="#ffe3ea"/>
+      <stop offset=".5" stop-color="#f2abc1"/>
+      <stop offset="1" stop-color="#c7799f"/>
+    </radialGradient>
+    <linearGradient id="rb-fang" gradientUnits="userSpaceOnUse" x1="216" y1="253" x2="218" y2="265">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#d9d0f0"/>
+    </linearGradient>
+    <!-- 滤镜 -->
+    <filter id="rb-soft" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="5"/>
+    </filter>
+    <filter id="rb-goldGlow" x="-60%" y="-60%" width="220%" height="220%">
+      <feDropShadow dx="0" dy="0" stdDeviation="2.2" flood-color="#ffd7b0" flood-opacity=".8"/>
+    </filter>
+    <filter id="rb-jadeGlow" x="-80%" y="-80%" width="260%" height="260%">
+      <feGaussianBlur stdDeviation="5"/>
+    </filter>
+    <!-- 可复用形状 -->
+    <path id="rb-star" d="M0 -10 C1.2 -3.2 3.2 -1.2 10 0 C3.2 1.2 1.2 3.2 0 10 C-1.2 3.2 -3.2 1.2 -10 0 C-3.2 -1.2 -1.2 -3.2 0 -10 Z"/>
+    <g id="rb-osm">
+      <ellipse cx="0" cy="-5" rx="3.6" ry="4.8"/>
+      <ellipse cx="5.2" cy="0" rx="4.8" ry="3.6"/>
+      <ellipse cx="0" cy="5" rx="3.6" ry="4.8"/>
+      <ellipse cx="-5.2" cy="0" rx="4.8" ry="3.6"/>
+      <circle r="1.7" fill="#fff8e8"/>
+    </g>
+    <g id="rb-frost" fill="none" stroke="#e2f4ff" stroke-width="1.3" stroke-linecap="round">
+      <path d="M0 -8 L0 8 M0 -7 L-2.8 -9.8 M0 -7 L2.8 -9.8 M0 7 L-2.8 9.8 M0 7 L2.8 9.8"/>
+      <path d="M0 -8 L0 8 M0 -7 L-2.8 -9.8 M0 -7 L2.8 -9.8 M0 7 L-2.8 9.8 M0 7 L2.8 9.8" transform="rotate(60)"/>
+      <path d="M0 -8 L0 8 M0 -7 L-2.8 -9.8 M0 -7 L2.8 -9.8 M0 7 L-2.8 9.8 M0 7 L2.8 9.8" transform="rotate(120)"/>
+      <circle r="1.9" fill="#f2fbff" stroke="none"/>
+    </g>
+    <path id="rb-crescent" d="M205 153 A11.5 11.5 0 1 0 201 174.5 A21.5 21.5 0 0 1 205 153 Z"/>
+    <path id="rb-cloudShape" d="M200 290 C180 288 164 296 152 306 C132 296 108 302 96 320 C86 334 92 348 110 354 C118 368 140 376 158 368 C168 380 184 386 200 376 C216 386 232 380 242 368 C260 376 282 368 290 354 C308 348 314 334 304 320 C292 302 268 296 248 306 C236 296 220 288 200 290 Z"/>
+    <clipPath id="rb-eyeClipL">
+      <path d="M188 213 C177 195 157 186 140 196 C147 215 166 224 188 213 Z"/>
+    </clipPath>
+    <clipPath id="rb-bodiceClip">
+      <path d="M136 316 L264 316 C272 350 276 400 270 450 L130 450 C124 400 128 350 136 316 Z"/>
+    </clipPath>
+  </defs>
+
+  <!-- 霜月光晕 -->
+  <g id="rb-halo">
+    <circle cx="200" cy="190" r="194" fill="url(#rb-aura)"/>
+    <circle cx="200" cy="192" r="150" fill="url(#rb-moon)"/>
+    <g fill="none">
+      <circle cx="200" cy="192" r="131" stroke="#e2ecff" stroke-opacity=".5" stroke-width="1.4"/>
+      <circle cx="200" cy="192" r="144" stroke="#e8dfff" stroke-opacity=".4" stroke-width="1.6" stroke-dasharray="1 8" stroke-linecap="round"/>
+      <circle cx="200" cy="192" r="112" stroke="#e8dfff" stroke-opacity=".22" stroke-width="1"/>
+      <path d="M78 146 A138 138 0 0 1 124 88" stroke="url(#rb-gold)" stroke-opacity=".75" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M322 146 A138 138 0 0 0 276 88" stroke="url(#rb-goldPale)" stroke-opacity=".6" stroke-width="2.2" stroke-linecap="round"/>
+    </g>
+    <!-- 月晕上的霜星与光尘 -->
+    <g fill="#eef5ff">
+      <use href="#rb-star" transform="translate(72 122) scale(.85)" opacity=".92"/>
+      <use href="#rb-star" transform="translate(334 108) scale(.58)" opacity=".85"/>
+      <use href="#rb-star" transform="translate(324 248) scale(.42)" opacity=".7"/>
+      <use href="#rb-star" transform="translate(80 266) scale(.36)" opacity=".65"/>
+    </g>
+    <g fill="#e6f0ff">
+      <circle cx="94" cy="168" r="2" opacity=".7"/>
+      <circle cx="318" cy="148" r="2.3" fill="#ffeccf" opacity=".8"/>
+      <circle cx="300" cy="84" r="1.8" opacity=".65"/>
+      <circle cx="58" cy="206" r="1.5" opacity=".55"/>
+      <circle cx="348" cy="316" r="1.7" fill="#ffeccf" opacity=".65"/>
+      <circle cx="46" cy="300" r="1.5" opacity=".55"/>
+      <circle cx="302" cy="52" r="1.4" opacity=".55"/>
+      <circle cx="106" cy="58" r="1.5" opacity=".55"/>
+    </g>
+  </g>
+
+  <!-- 桂叶与桂花（身后探出） -->
+  <g id="rb-twigL" opacity=".92">
+    <g fill="none" stroke="#e6bd95" stroke-linecap="round">
+      <path d="M70 370 C64 352 54 334 40 318" stroke-width="2.2"/>
+      <path d="M56 340 C50 328 42 322 32 318" stroke-width="1.8"/>
+      <path d="M44 324 C40 334 32 342 24 348" stroke-width="1.6"/>
+    </g>
+    <g fill="url(#rb-leaf)">
+      <path d="M54 334 C46 316 36 308 24 304 C26 318 36 330 54 334 Z"/>
+      <path d="M40 318 C32 306 22 300 10 300 C14 312 24 320 40 318 Z"/>
+      <path d="M50 336 C40 330 30 330 20 334 C28 342 40 342 50 336 Z" opacity=".9"/>
+      <path d="M66 354 C54 348 40 350 28 358 C40 364 56 362 66 354 Z" opacity=".85"/>
+    </g>
+    <g fill="none" stroke="#e6fbf4" stroke-opacity=".5" stroke-width="1" stroke-linecap="round">
+      <path d="M51 333 C44 323 36 316 28 312"/>
+      <path d="M38 317 C31 312 24 308 16 306"/>
+    </g>
+    <g fill="url(#rb-goldPale)">
+      <use href="#rb-osm" transform="translate(34 322) scale(.72) rotate(12)"/>
+      <use href="#rb-osm" transform="translate(50 342) scale(.95) rotate(-8)"/>
+      <use href="#rb-osm" transform="translate(64 358) scale(.68) rotate(22)"/>
+      <use href="#rb-osm" transform="translate(72 336) scale(.52) rotate(30)"/>
+    </g>
+  </g>
+  <use href="#rb-twigL" transform="translate(400 0) scale(-1 1)"/>
+
+  <!-- 霜花 -->
+  <g fill="none">
+    <use href="#rb-frost" transform="translate(62 244) scale(.9)" opacity=".8"/>
+    <use href="#rb-frost" transform="translate(342 206) scale(.72) rotate(12)" opacity=".72"/>
+  </g>
+
+  <!-- 玉兔本体 -->
+  <g id="rb-creature">
+    <!-- 霜纱广袖外袍 -->
+    <g id="rb-robeGrp">
+      <path d="M200 284 C174 284 148 294 124 308 C94 318 66 340 52 378 C44 400 44 424 54 446 C70 450 86 451 100 450 L300 450 C314 451 330 450 346 446 C356 424 356 400 348 378 C334 340 306 318 276 308 C252 294 226 284 200 284 Z" fill="url(#rb-robe)" stroke="#8d83cf" stroke-opacity=".55" stroke-width="1.8"/>
+      <!-- 两袖外侧冷影 -->
+      <path id="rb-sleeveShadePath" d="M124 308 C94 318 66 340 52 378 C44 400 44 424 54 446 L96 450 C76 422 76 384 96 350 C106 332 118 318 132 310 Z" fill="url(#rb-sleeveShadeL)"/>
+      <use href="#rb-sleeveShadePath" transform="translate(400 0) scale(-1 1)"/>
+      <!-- 袖褶 -->
+      <g id="rb-foldsL" fill="none" stroke-linecap="round">
+        <path d="M116 326 C96 350 82 388 80 446" stroke="#8c82d1" stroke-opacity=".5" stroke-width="2.4"/>
+        <path d="M102 336 C84 360 68 396 66 436" stroke="#ffffff" stroke-opacity=".85" stroke-width="2.6"/>
+        <path d="M90 350 C76 372 64 404 62 436" stroke="#ffffff" stroke-opacity=".45" stroke-width="2"/>
+        <path d="M122 372 C110 392 104 416 102 446" stroke="#8c82d1" stroke-opacity=".42" stroke-width="2.2"/>
+        <path d="M112 344 C94 372 86 406 88 440" stroke="#8c82d1" stroke-opacity=".3" stroke-width="2"/>
+      </g>
+      <use href="#rb-foldsL" transform="translate(400 0) scale(-1 1)"/>
+      <!-- 袖口祥云绣与桂花 -->
+      <g id="rb-cuffCloud" fill="none" stroke="url(#rb-gold)" stroke-width="2.6" stroke-linecap="round">
+        <path d="M64 410 C60 394 72 382 86 382 C98 382 105 392 100 400 C96 408 84 408 82 400 C80 394 86 390 90 392"/>
+        <path d="M102 406 C110 398 122 398 128 404" stroke-opacity=".75" stroke-width="2"/>
+      </g>
+      <use href="#rb-cuffCloud" transform="translate(400 0) scale(-1 1)"/>
+      <g fill="url(#rb-goldPale)">
+        <use href="#rb-osm" transform="translate(92 422) scale(.8) rotate(10)"/>
+        <use href="#rb-osm" transform="translate(108 434) scale(.5) rotate(-14)"/>
+      </g>
+      <use href="#rb-osm" transform="translate(308 422) scale(.8) rotate(-10)" fill="url(#rb-goldPale)"/>
+      <use href="#rb-osm" transform="translate(292 434) scale(.5) rotate(14)" fill="url(#rb-goldPale)"/>
+
+      <!-- 深紫内袍前襟 -->
+      <path d="M136 316 L264 316 C272 350 276 400 270 450 L130 450 C124 400 128 350 136 316 Z" fill="url(#rb-inner)"/>
+      <g clip-path="url(#rb-bodiceClip)">
+        <ellipse cx="200" cy="362" rx="66" ry="78" fill="url(#rb-innerGlow)"/>
+        <g fill="none" stroke-linecap="round">
+          <path d="M170 316 C160 350 152 396 150 450" stroke="#231e59" stroke-opacity=".4" stroke-width="2.4"/>
+          <path d="M230 316 C240 350 248 396 250 450" stroke="#231e59" stroke-opacity=".4" stroke-width="2.4"/>
+          <path d="M176 318 C168 350 160 392 158 432" stroke="#b7a9ff" stroke-opacity=".28" stroke-width="2"/>
+          <path d="M224 318 C232 350 240 392 242 432" stroke="#b7a9ff" stroke-opacity=".2" stroke-width="2"/>
+          <path d="M138 398 C148 410 162 416 178 414" stroke="url(#rb-goldPale)" stroke-opacity=".85" stroke-width="1.9"/>
+          <path d="M262 398 C252 410 238 416 222 414" stroke="url(#rb-goldPale)" stroke-opacity=".85" stroke-width="1.9"/>
+          <path d="M134 438 C164 445 236 445 266 438" stroke="url(#rb-goldPale)" stroke-opacity=".75" stroke-width="1.8"/>
+        </g>
+        <g fill="url(#rb-goldPale)">
+          <use href="#rb-osm" transform="translate(154 408) scale(.85) rotate(8)"/>
+          <use href="#rb-osm" transform="translate(246 408) scale(.85) rotate(-8)"/>
+          <use href="#rb-osm" transform="translate(164 428) scale(.5) rotate(22)"/>
+          <use href="#rb-osm" transform="translate(236 428) scale(.5) rotate(-22)"/>
+        </g>
+        <g fill="#ffe7c0" opacity=".85">
+          <use href="#rb-star" transform="translate(154 386) scale(.32)"/>
+          <use href="#rb-star" transform="translate(246 386) scale(.32)"/>
+          <use href="#rb-star" transform="translate(148 420) scale(.22)"/>
+          <use href="#rb-star" transform="translate(252 420) scale(.22)"/>
+        </g>
+      </g>
+      <!-- 前襟玫瑰金滚边 -->
+      <g fill="none" stroke-linecap="round">
+        <path d="M137 318 C129 350 125 400 130 449" stroke="url(#rb-gold)" stroke-width="3.4"/>
+        <path d="M263 318 C271 350 275 400 270 449" stroke="url(#rb-gold)" stroke-width="3.4"/>
+        <path d="M143 326 C136 352 132 400 137 446" stroke="#ffe9cc" stroke-opacity=".55" stroke-width="1.2"/>
+        <path d="M257 326 C264 352 268 400 263 446" stroke="#ffe9cc" stroke-opacity=".55" stroke-width="1.2"/>
+      </g>
+      <!-- 下摆金边 -->
+      <path d="M54 446 C70 450 86 451 100 450 L300 450 C314 451 330 450 346 446" fill="none" stroke="url(#rb-gold)" stroke-width="4.4" stroke-linecap="round"/>
+      <path d="M56 442.5 C72 446 88 447 102 446 L298 446 C312 447 328 446 344 442.5" fill="none" stroke="#fff0dc" stroke-opacity=".8" stroke-width="1.2" stroke-linecap="round"/>
+    </g>
+
+    <!-- 青玉璧与流苏 -->
+    <g id="rb-pendant">
+      <circle cx="200" cy="394" r="27" fill="#7be8d3" opacity=".22" filter="url(#rb-soft)"/>
+      <path d="M200 348 L200 378" fill="none" stroke="url(#rb-gold)" stroke-width="2.6" stroke-linecap="round"/>
+      <circle cx="200" cy="372" r="3.4" fill="none" stroke="url(#rb-gold)" stroke-width="2.2"/>
+      <circle cx="200" cy="394" r="17.5" fill="url(#rb-jade)" stroke="url(#rb-gold)" stroke-width="3.6"/>
+      <circle cx="200" cy="394" r="11.2" fill="none" stroke="#f2fff9" stroke-opacity=".6" stroke-width="1.2"/>
+      <circle cx="200" cy="394" r="5.5" fill="#37307a" stroke="url(#rb-gold)" stroke-width="2.2"/>
+      <path d="M187 387 A15 15 0 0 1 198 380" fill="none" stroke="#ffffff" stroke-opacity=".85" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M189 402 C193 407 200 409 206 407" fill="none" stroke="#0f6d74" stroke-opacity=".45" stroke-width="1.8" stroke-linecap="round"/>
+      <path d="M186.5 393.5 C189 388 195 389 196 394 C196.5 396.5 194 397.5 193 396" fill="none" stroke="#f0fff9" stroke-opacity=".65" stroke-width="1.3" stroke-linecap="round"/>
+      <circle cx="200" cy="416" r="3.8" fill="url(#rb-goldPale)" stroke="#c48d63" stroke-width=".8"/>
+      <rect x="194.8" y="419" width="10.4" height="8.5" rx="3.6" fill="url(#rb-tasselGrad)" stroke="#c67e7e" stroke-width=".9"/>
+      <path d="M194 422.5 L206 422.5" stroke="#ffe8d8" stroke-width="1.4" stroke-linecap="round" opacity=".8"/>
+      <g fill="none" stroke="url(#rb-tasselGrad)" stroke-width="2.3" stroke-linecap="round">
+        <path d="M198 427 C197 433 193.5 438 190 444"/>
+        <path d="M199.4 427 C198.6 434 197 441 195.2 446"/>
+        <path d="M200.8 427 L200.8 446.5"/>
+        <path d="M202.4 427 C203.2 434 204.8 441 206.4 445"/>
+        <path d="M204.4 427 C206 433 208.5 438 212 442.5"/>
+      </g>
+      <path d="M200 427 L200.8 446" fill="none" stroke="#fff0e2" stroke-opacity=".5" stroke-width="1" stroke-linecap="round"/>
+    </g>
+
+    <!-- 云肩 -->
+    <g id="rb-collarGrp">
+      <use href="#rb-cloudShape" fill="url(#rb-collar)" stroke="url(#rb-gold)" stroke-width="3.2" stroke-linejoin="round"/>
+      <use href="#rb-cloudShape" transform="translate(200 334) scale(.92) translate(-200 -334)" fill="none" stroke="url(#rb-gold)" stroke-width="1.4" opacity=".78"/>
+      <!-- 云肩云纹 -->
+      <g fill="none" stroke="url(#rb-gold)" stroke-width="2.4" stroke-linecap="round">
+        <path d="M112 334 C114 322 128 317 137 323 C144 328 142 338 133 338 C127 338 124 332 129 328"/>
+        <path d="M144 356 C150 347 163 345 171 352 C176 358 171 365 164 363 C160 361 161 356 166 355"/>
+        <path d="M168 322 C176 314 188 312 198 316"/>
+      </g>
+      <g transform="translate(400 0) scale(-1 1)" fill="none" stroke="url(#rb-gold)" stroke-width="2.4" stroke-linecap="round">
+        <path d="M112 334 C114 322 128 317 137 323 C144 328 142 338 133 338 C127 338 124 332 129 328"/>
+        <path d="M144 356 C150 347 163 345 171 352 C176 358 171 365 164 363 C160 361 161 356 166 355"/>
+      </g>
+      <!-- 云肩中央小月牙 -->
+      <use href="#rb-crescent" transform="translate(200 344) scale(.6) translate(-199 -164)" fill="url(#rb-gold)" filter="url(#rb-goldGlow)"/>
+      <use href="#rb-star" transform="translate(210 341) scale(.3)" fill="#ffe8bf"/>
+      <!-- 云肩珍珠缘 -->
+      <g fill="#fff7e8" stroke="#e2a98b" stroke-width="1">
+        <circle cx="105" cy="344" r="2.8"/>
+        <circle cx="132" cy="365" r="3.2"/>
+        <circle cx="158" cy="373" r="2.8"/>
+        <circle cx="185" cy="379" r="3.2"/>
+        <circle cx="215" cy="379" r="3.2"/>
+        <circle cx="242" cy="373" r="2.8"/>
+        <circle cx="268" cy="365" r="3.2"/>
+        <circle cx="295" cy="344" r="2.8"/>
+      </g>
+      <!-- 云肩高光 -->
+      <g fill="none" stroke="#ffffff" stroke-linecap="round">
+        <path d="M104 318 C114 307 132 305 148 311" stroke-width="2.4" opacity=".9"/>
+        <path d="M98 326 C102 318 108 314 116 312" stroke-width="2" opacity=".7"/>
+        <path d="M298 321 C293 311 283 307 271 307" stroke-width="1.8" opacity=".55"/>
+      </g>
+      <!-- 云肩金桂 -->
+      <g fill="url(#rb-goldPale)">
+        <use href="#rb-osm" transform="translate(124 318) scale(.6) rotate(14)"/>
+        <use href="#rb-osm" transform="translate(276 318) scale(.6) rotate(-14)"/>
+      </g>
+    </g>
+
+    <!-- 颈间绒毛 -->
+    <g id="rb-neck">
+      <path d="M166 272 C168 288 174 298 184 302 C186 308 194 312 200 310 C206 312 214 308 216 302 C226 298 232 288 234 272 Z" fill="url(#rb-furSoft)" stroke="#a79cdb" stroke-opacity=".55" stroke-width="1.5"/>
+      <g fill="none" stroke="#ffffff" stroke-linecap="round">
+        <path d="M182 286 C186 294 192 300 198 303" stroke-width="2.2" opacity=".9"/>
+        <path d="M218 286 C214 294 208 300 202 303" stroke-width="1.8" opacity=".7"/>
+      </g>
+    </g>
+
+    <!-- 长竖双耳与耳扣 -->
+    <g id="rb-ears">
+      <g id="rb-earL">
+        <path d="M190 152 C190 112 178 70 150 38 C140 25 120 23 118 42 C112 84 132 128 160 156 Z" fill="url(#rb-ear)" stroke="#978dd4" stroke-opacity=".65" stroke-width="1.8"/>
+        <path d="M180 146 C178 112 168 78 148 50 C140 40 131 41 130 54 C128 86 142 120 164 146 Z" fill="url(#rb-earIn)"/>
+        <path d="M130 54 C128 86 142 120 164 146" fill="none" stroke="#ffffff" stroke-opacity=".5" stroke-width="2.4" stroke-linecap="round"/>
+        <path d="M174 142 C174 120 167 96 153 70" fill="none" stroke="#ffffff" stroke-opacity=".5" stroke-width="2" stroke-linecap="round"/>
+        <path d="M176 148 C168 139 158 134 148 136 M170 150 C162 144 152 141 142 143 M184 146 C176 132 166 122 154 116" fill="none" stroke="#ffffff" stroke-opacity=".85" stroke-width="2.2" stroke-linecap="round"/>
+        <!-- 玫瑰金耳扣与垂珠 -->
+        <path d="M130 114 C144 124 164 120 183 108 L185 118 C166 130 145 134 132 124 Z" fill="url(#rb-gold)" stroke="#c07d69" stroke-opacity=".8" stroke-width="1"/>
+        <path d="M133 116 C146 124 163 121 180 111" fill="none" stroke="#fff6e6" stroke-opacity=".85" stroke-width="1.3" stroke-linecap="round"/>
+        <path d="M134 127 L130 139" fill="none" stroke="url(#rb-gold)" stroke-width="1.8" stroke-linecap="round"/>
+        <circle cx="129.5" cy="142" r="3.4" fill="#fff7ec" stroke="#e3ad8f" stroke-width="1.2"/>
+        <circle cx="128.4" cy="141" r="1.1" fill="#ffffff"/>
+        <use href="#rb-osm" transform="translate(150 114) scale(.55) rotate(10)" fill="#ffe9c0"/>
+      </g>
+      <use href="#rb-earL" transform="translate(400 0) scale(-1 1)"/>
+    </g>
+
+    <!-- 玉首 -->
+    <g id="rb-head">
+      <path d="M200 134 C236 132 266 152 272 190 C277 218 270 240 252 258 C236 274 218 284 200 284 C182 284 164 274 148 258 C130 240 123 218 128 190 C134 152 164 132 200 134 Z" fill="url(#rb-fur)" stroke="#8f86cf" stroke-opacity=".6" stroke-width="1.8"/>
+      <!-- 颊侧冷影与腮光 -->
+      <path d="M131 208 C133 238 152 264 182 278 C156 270 136 252 130 232 C128 222 128 214 131 208 Z" fill="#857ad0" opacity=".32"/>
+      <path d="M269 208 C267 238 248 264 218 278 C244 270 264 252 270 232 C272 222 272 214 269 208 Z" fill="#857ad0" opacity=".22"/>
+      <ellipse cx="153" cy="241" rx="17" ry="9" fill="#f3aecb" opacity=".3" filter="url(#rb-soft)"/>
+      <ellipse cx="247" cy="241" rx="17" ry="9" fill="#f3aecb" opacity=".3" filter="url(#rb-soft)"/>
+      <!-- 顶毛高光与额绒 -->
+      <ellipse cx="184" cy="148" rx="32" ry="8" fill="#ffffff" opacity=".85" transform="rotate(-8 184 148)"/>
+      <path d="M170 146 C176 153 184 157 192 158 M204 143 C202 150 198 155 193 158" fill="none" stroke="#d2cbf3" stroke-width="2" stroke-linecap="round" opacity=".8"/>
+    </g>
+
+    <!-- 脸颊绒簇 -->
+    <g id="rb-cheekL">
+      <path d="M141 215 C130 217 120 224 111 236 C122 236 132 233 141 229 C133 240 126 251 120 265 C132 258 144 248 153 238 Z" fill="url(#rb-tuft)" stroke="#978dd4" stroke-opacity=".55" stroke-width="1.5" stroke-linejoin="round"/>
+      <path d="M135 222 C126 227 118 232 113 236" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" opacity=".9"/>
+      <path d="M144 234 C137 244 130 253 124 260" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" opacity=".65"/>
+    </g>
+    <use href="#rb-cheekL" transform="translate(400 0) scale(-1 1)"/>
+
+    <!-- 眉羽 -->
+    <g fill="#8d80cf" opacity=".82">
+      <path d="M143 181 C157 170 177 173 193 188 C179 180 162 177 146 183 Z"/>
+      <path d="M257 181 C243 170 223 173 207 188 C221 180 238 177 254 183 Z"/>
+    </g>
+
+    <!-- 赤紫金瞳（左眼，右眼镜像） -->
+    <g id="rb-eyeL">
+      <g clip-path="url(#rb-eyeClipL)">
+        <path d="M188 213 C177 195 157 186 140 196 C147 215 166 224 188 213 Z" fill="#fff8fd"/>
+        <circle cx="165" cy="204" r="15.2" fill="url(#rb-iris)"/>
+        <circle cx="165" cy="204" r="13.9" fill="none" stroke="#ffe7ae" stroke-width="1.7" opacity=".95"/>
+        <ellipse cx="165" cy="203.5" rx="4" ry="10.6" fill="#271447"/>
+        <ellipse cx="165" cy="204" rx="2.2" ry="7.4" fill="#150a2c"/>
+        <path d="M153 211 C156 217 162 220 169 220" fill="none" stroke="#ffd0e8" stroke-opacity=".7" stroke-width="1.6" stroke-linecap="round"/>
+        <circle cx="158.6" cy="197" r="3.5" fill="#ffffff" opacity=".96"/>
+        <circle cx="171.6" cy="209.6" r="1.7" fill="#ffffff" opacity=".85"/>
+        <circle cx="174" cy="199" r="1.1" fill="#fff2c4" opacity=".9"/>
+      </g>
+      <!-- 上挑眼线 -->
+      <path d="M138 192 C152 182 175 189 190 212" fill="none" stroke="#2b2159" stroke-width="5.4" stroke-linecap="round"/>
+      <path d="M140 194 C136 191 132 186 129 180" fill="none" stroke="#2b2159" stroke-width="4" stroke-linecap="round"/>
+      <path d="M146 207 C154 218 168 223 185 215" fill="none" stroke="#6c5dab" stroke-opacity=".8" stroke-width="1.8" stroke-linecap="round"/>
+      <path d="M147 183 C160 176 177 180 189 193" fill="none" stroke="#b3a7e6" stroke-opacity=".8" stroke-width="1.8" stroke-linecap="round"/>
+      <!-- 眼尾玫瑰金妆点 -->
+      <path d="M134 199 C137 205 141 210 147 214" fill="none" stroke="url(#rb-gold)" stroke-opacity=".75" stroke-width="1.6" stroke-linecap="round"/>
+      <circle cx="131" cy="203" r="1.5" fill="#ffe2c8" opacity=".9"/>
+    </g>
+    <use href="#rb-eyeL" transform="translate(400 0) scale(-1 1)"/>
+
+    <!-- 额心月牙 -->
+    <g id="rb-brow-mark">
+      <use href="#rb-crescent" fill="url(#rb-gold)" stroke="#e7ac86" stroke-width=".8" stroke-opacity=".8" filter="url(#rb-goldGlow)"/>
+      <circle cx="207.5" cy="159" r="1.9" fill="#ffe8b8" filter="url(#rb-goldGlow)"/>
+      <circle cx="209.3" cy="168" r="1.2" fill="#ffe8b8" opacity=".9"/>
+    </g>
+
+    <!-- 吻部 -->
+    <g id="rb-muzzle">
+      <ellipse cx="185" cy="252" rx="17" ry="11" fill="#ffffff" opacity=".6"/>
+      <ellipse cx="215" cy="252" rx="17" ry="11" fill="#ffffff" opacity=".6"/>
+      <g fill="none" stroke="#c2b5e8" stroke-width="1.8" stroke-linecap="round" opacity=".8">
+        <path d="M172 254 C177 262 188 263 197 257"/>
+        <path d="M228 254 C223 262 212 263 203 257"/>
+      </g>
+      <g fill="#b1a3e2" opacity=".85">
+        <circle cx="176" cy="251" r="1.5"/><circle cx="181" cy="257" r="1.5"/><circle cx="188" cy="255" r="1.3"/>
+        <circle cx="224" cy="251" r="1.5"/><circle cx="219" cy="257" r="1.5"/><circle cx="212" cy="255" r="1.3"/>
+      </g>
+      <!-- 玫瑰鼻 -->
+      <path d="M200 238 C197 233 191 231 187 232 C184 233 186 238 191 242 C195 245 198 246 200 247 C202 246 205 245 209 242 C214 238 216 233 213 232 C209 231 203 233 200 238 Z" fill="url(#rb-nose)" stroke="#b6668c" stroke-opacity=".75" stroke-width="1.2" stroke-linejoin="round"/>
+      <ellipse cx="193.5" cy="235" rx="3.2" ry="1.5" fill="#ffffff" opacity=".75" transform="rotate(-22 193.5 235)"/>
+      <path d="M189.5 237.5 C191 239.3 194 240 196 239 M210.5 237.5 C209 239.3 206 240 204 239" fill="none" stroke="#9d4e78" stroke-opacity=".8" stroke-width="1.4" stroke-linecap="round"/>
+      <!-- 唇线 -->
+      <path d="M200 247 L200 252" fill="none" stroke="#96638f" stroke-width="1.9" stroke-linecap="round"/>
+      <g fill="none" stroke="#8a5a86" stroke-width="1.9" stroke-linecap="round">
+        <path d="M200 252 C195 258 186 258 180 252"/>
+        <path d="M200 252 C205 258 214 258 220 252"/>
+      </g>
+      <ellipse cx="200" cy="258" rx="7" ry="2.2" fill="#d7a9c9" opacity=".4"/>
+      <!-- 一点小獠牙 -->
+      <path d="M212.5 252.3 L218.6 254.2 L217.4 263.2 Z" fill="url(#rb-fang)" stroke="#9b85b5" stroke-width="1.1" stroke-linejoin="round"/>
+      <path d="M215.4 255.2 L216.8 255.6 L216.2 261.2 Z" fill="#ffffff" opacity=".9"/>
+      <!-- 淡金须丝 -->
+      <g fill="none" stroke="#f2d4c4" stroke-opacity=".55" stroke-width="1.3" stroke-linecap="round">
+        <path d="M170 248 C150 241 130 238 110 240"/>
+        <path d="M171 255 C152 258 134 266 120 276"/>
+        <path d="M230 248 C250 241 270 238 290 240"/>
+        <path d="M229 255 C248 258 266 266 280 276"/>
+      </g>
+    </g>
+  </g>
+
+  <!-- 前景飘浮金桂与月光尘 -->
+  <g id="rb-motes">
+    <g fill="url(#rb-goldPale)">
+      <use href="#rb-osm" transform="translate(322 342) scale(.55) rotate(20)" opacity=".9"/>
+      <use href="#rb-osm" transform="translate(64 356) scale(.5) rotate(-12)" opacity=".85"/>
+    </g>
+    <g fill="#ffe9c6">
+      <circle cx="338" cy="374" r="1.8" opacity=".8"/>
+      <circle cx="56" cy="328" r="1.6" opacity=".7"/>
+      <circle cx="86" cy="76" r="1.7" opacity=".7" fill="#e6f2ff"/>
+      <circle cx="310" cy="70" r="1.5" opacity=".65" fill="#e6f2ff"/>
+    </g>
+    <use href="#rb-star" transform="translate(344 296) scale(.32)" fill="#fff2d6" opacity=".85"/>
+    <use href="#rb-star" transform="translate(48 152) scale(.32)" fill="#eef5ff" opacity=".8"/>
+  </g>
+</svg>

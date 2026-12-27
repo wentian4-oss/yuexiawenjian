@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#050f19">
+  <meta name="description" content="《月下问剑》可玩 DEMO：点按试剑斩妖三只、学会引灵剑式开启自动攻击，百技能链、八神通、30 层自动购买、100 层转世、道果阁手动画道，本世总目标 5000 层飞升。">
+  <title>月下问剑 · 可玩 DEMO</title>
+  <link rel="stylesheet" href="play.css">
+</head>
+<body class="play-body">
+  <a class="skip-link" href="#game">跳到战斗</a>
+
+  <div class="play-layout">
+    <!-- ============ 宽屏侧栏：说明与本世实时战绩 ============ -->
+    <aside class="side" aria-label="关于这版可玩 DEMO">
+      <p class="side__eyebrow"><i aria-hidden="true"></i>月下问剑 · 挂机修仙</p>
+      <h1 class="side__title">月下<span>问剑</span></h1>
+      <p class="side__lead">一息一层，云海问剑。开局只有手中一剑：<strong>先点试剑台斩妖三只</strong>，凑灵石学引灵剑式，自动攻击才会醒来。往后百式自购、神通自放，你只需偶尔回来，买一手、转一世。本世总目标：<strong>直达第 5000 层飞升线</strong>。</p>
+
+      <div class="side__card">
+        <div class="side__card-head"><span>本世战绩</span><small id="sideLife">第 0 转</small></div>
+        <dl class="side__stats">
+          <div><dt>当前 / 最高</dt><dd><b id="sideZone">1</b> / <span id="sideMax">1</span> 层</dd></div>
+          <div><dt>境界</dt><dd id="sideRealm">练气期</dd></div>
+          <div><dt>飞升进度</dt><dd id="sideAscend">1 / 5000 层</dd></div>
+          <div><dt>战力（每秒伤害）</dt><dd id="sidePower">0</dd></div>
+          <div><dt>试剑点伤</dt><dd id="sideTap">1.00</dd></div>
+          <div><dt>修行时长</dt><dd id="sideTime">00:00</dd></div>
+          <div><dt>道体乘数</dt><dd id="sideMult">×1.000</dd></div>
+          <div><dt>道果余额</dt><dd id="sideWallet">0</dd></div>
+          <div><dt>已学技能链</dt><dd><b id="sideLearned">0</b> / <span id="sideCount">100</span> 式</dd></div>
+        </dl>
+      </div>
+
+      <ul class="side__notes">
+        <li><span aria-hidden="true">壹</span><p><b>先学引灵剑式，再开自动攻击</b>开局只有试剑点击（每剑 1.00）。击败 3 只妖兽凑够灵石，点前沿技能牌买下引灵剑式 Lv.1，才会获得每秒伤害并可自动攻击。百技能链共 100 式、每式等级无上限，前一式达到 10 级才开下一式。「自动」购买要到第 30 层才开放，初始关闭，由你亲手开启。</p></li>
+        <li><span aria-hidden="true">贰</span><p><b>神通自动施放</b>每转解锁一尊，冷却好、条件到即出手。四转「金刚裂甲」令妖易伤，五转「回灵诀」瞬得灵石。</p></li>
+        <li><span aria-hidden="true">叁</span><p><b>每 10 层末位是妖王</b>限时 30 秒；超时从本层第 1 只重打，妖王不换。点按试剑台造成真实剑伤，可补刀。</p></li>
+        <li><span aria-hidden="true">肆</span><p><b>100 层转世，首次转世后开道果阁</b>转世按最高层结算道果；本世层数、技能链与灵石归零，道果、道体、神通与离线档位随你入下一世。道果不会自动花用，进道果阁由你亲手选择先天道体 / 神通升阶 / 离线效率。</p></li>
+        <li><span aria-hidden="true">伍</span><p><b>境界是里程碑，总目标 5000 层飞升</b>按本世最高层晋升：练气 → 筑基 20 → 金丹 50 → 元婴 100 → 化神 200 → 炼虚 350 → 合体 500 → 大乘 700 → 渡劫 900 → 飞升 5000。境界只作称号与通关证明，不提供属性倍率。转世仍在 100 层开放、不会自动转世；到达 5000 层即达成飞升里程碑，本世圆满。</p></li>
+      </ul>
+
+      <nav class="side__links" aria-label="相关页面">
+        <a href="bestiary.html">十五妖兽录 <span aria-hidden="true">→</span></a>
+        <a href="index.html">概念稿 <span aria-hidden="true">→</span></a>
+      </nav>
+      <p class="side__foot">本页为可玩纵切 DEMO · 数值由 game-engine 驱动<br>存档只写入本机浏览器 · 离线收益按真实时间结算</p>
+    </aside>
+
+    <!-- ============ 430 × 932 竖屏游戏本体 ============ -->
+    <main class="phone" id="phone" aria-label="月下问剑 可玩 DEMO">
+      <img class="phone__bg" src="assets/scene-bg.svg" alt="" aria-hidden="true" draggable="false">
+      <div class="phone__veil" aria-hidden="true"></div>
+
+      <div class="game" id="game">
+        <header class="topbar">
+          <div class="brand">
+            <span class="brand__seal" aria-hidden="true">月</span>
+            <span class="brand__name">月下问剑</span>
+            <em class="brand__tag">可玩 DEMO</em>
+          </div>
+          <div class="topbar__right">
+            <div class="speed" id="speedGroup" role="group" aria-label="战斗倍速">
+              <button class="speed__btn is-active" id="speedBtn1" data-speed="1" type="button" aria-pressed="true" title="战斗倍速 ×1">1×</button>
+              <button class="speed__btn is-locked" id="speedBtn2" data-speed="2" type="button" aria-pressed="false" aria-disabled="true" title="2 倍速：最高层达到 10 层后解锁">2×</button>
+              <button class="speed__btn is-locked" id="speedBtn3" data-speed="3" type="button" aria-pressed="false" aria-disabled="true" title="3 倍速：最高层达到 50 层后解锁">3×</button>
+            </div>
+            <span class="save-state" id="saveState" title="进度自动保存在本机浏览器"><i aria-hidden="true"></i><span id="saveText">自动存档</span></span>
+            <button class="icon-btn" id="helpBtn" type="button" aria-label="打开手记与重置存档" title="手记与存档">?</button>
+          </div>
+        </header>
+
+        <p class="tipbar" id="tipBar" role="note">
+          <span class="tipbar__ico" aria-hidden="true">✦</span>
+          <span>先点试剑台：击败 3 只、买下引灵剑式 Lv.1 后才有自动攻击；30 层开「自动」，100 层可转世；本世总目标 5000 层飞升。</span>
+          <button type="button" id="tipDismiss" aria-label="关闭首次提示">知道了</button>
+        </p>
+
+        <section class="hud" aria-label="层数与境界里程碑">
+          <div class="hud__floor">
+            <span class="hud__floor-side">第</span>
+            <strong id="floorNum">1</strong>
+            <span class="hud__floor-side">层</span>
+            <span class="hud__max" id="maxChip" title="本世最高层 / 飞升线 5000 层">最高 <b id="maxZone">1</b> / <b id="goalZone">5000</b> 层</span>
+          </div>
+          <div class="hud__realm" id="realmRow" data-realm="练气" data-next-realm="筑基" data-layers-to-next="19" data-goal-zone="5000" data-ascended="false">
+            <span class="realm-badge" id="realmBadge" data-realm="练气"><i aria-hidden="true"></i><span id="realmName">练气期</span></span>
+            <div class="realm-bar" id="realmBar" role="progressbar" aria-label="境界里程碑进度（按本世最高层）" aria-valuemin="0" aria-valuemax="100" aria-valuenow="5" aria-valuetext="距下一境筑基还差 19 层"><i id="realmFill"></i></div>
+            <span class="realm-text" id="realmText">距下一境还差 19 层 · 筑基</span>
+          </div>
+          <p class="hud__ascend" id="ascendFlag" role="status" hidden>✦ 飞升里程碑已达成 · 5000 层</p>
+        </section>
+
+        <div class="resources" aria-label="资源">
+          <div class="pill pill--gold" title="灵石：击杀妖兽获得，用于购买百技能链任意已解锁式的下一级">
+            <i class="coin" aria-hidden="true"></i><span>灵石</span><b id="goldNum">0</b>
+          </div>
+          <div class="pill pill--power" title="战力 = 每秒伤害（DPS）：攻击 × 每秒出手次数；开局未学引灵剑式为 0，只有点按试剑 1.00 伤害">
+            <i class="sigil" aria-hidden="true">剑</i><span>战力</span><b id="powerNum">0</b>
+          </div>
+          <div class="pill pill--fruit" title="道果：转世结算，用来在道果阁三处出口消费">
+            <i class="fruit-ico" aria-hidden="true"></i><span>道果</span><b id="walletNum">0</b>
+          </div>
+        </div>
+
+        <section class="battle" id="battle" aria-label="战斗舞台">
+          <div class="enemy-plate">
+            <div class="enemy-plate__tags">
+              <span class="chip chip--boss" id="enemyKind">普通妖兽</span>
+              <span class="chip" id="slotChip">本层第 1 / 10 只</span>
+            </div>
+            <h2 class="enemy-name" id="enemyName">碧露史莱姆</h2>
+            <p class="enemy-title" id="enemyTitle">青苔覆身，软糯弹糯</p>
+          </div>
+
+          <div class="enemy-stage" id="clickStage" role="button" tabindex="0" aria-label="试剑台：点按或回车，对当前妖兽造成真实剑伤；伤害随攻击与攻速提升">
+            <span class="enemy-aura" aria-hidden="true"></span>
+            <div class="enemy-wrap" id="enemyWrap">
+              <img class="enemy-art" id="enemyArt" src="assets/bestiary/slime.svg" alt="碧露史莱姆 · 本色形态正面像" draggable="false">
+            </div>
+            <div class="fx-layer" id="fxLayer" aria-hidden="true"></div>
+            <div class="cast-flash" id="castFlash" aria-hidden="true"></div>
+            <span class="stage-hint" id="stageHint" aria-hidden="true">点按试剑 · 每剑 1.00</span>
+          </div>
+
+          <div class="enemy-bars">
+            <div class="bar-row">
+              <span class="bar-row__label">妖血</span>
+              <div class="bar bar--enemy" id="enemyHpBar" role="progressbar" aria-label="妖兽生命" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"><i id="enemyHpFill"></i></div>
+              <span class="bar-row__num" id="enemyHpText">10 / 10</span>
+            </div>
+            <div class="boss-line" id="bossLine">
+              <span class="boss-line__tag" id="bossTag" hidden>妖王降世</span>
+              <span class="boss-line__bar" aria-hidden="true"><i id="bossTimeFill"></i></span>
+              <span class="boss-line__text" id="bossText">本层进度 1 / 10 · 每 10 层末位妖王限时 30 秒</span>
+            </div>
+          </div>
+
+        </section>
+
+        <section class="dock" aria-label="修行面板">
+          <div class="chain" id="tracks" role="group" aria-label="百技能链：点击前沿技能牌购买下一级"></div>
+
+          <div class="skills-head">
+            <span class="section-title">八神通 <button class="skill-auto is-off" id="autoSkillBtn" type="button" aria-pressed="false" aria-label="八神通自动施放：已关闭，点击开启" title="八神通自动施放：初始关闭，由你选择是否开启">自动施放 · 关</button></span>
+            <span class="skills-meta" id="skillsMeta">已解锁 0/8 · 累计施放 0</span>
+          </div>
+          <div class="skills-grid" id="skillsGrid" role="group" aria-label="八神通槽位"></div>
+        </section>
+
+        <nav class="actionbar" aria-label="主要操作">
+          <button class="act act--prestige is-locked" id="btnPrestige" type="button" aria-haspopup="dialog" aria-disabled="true" disabled title="转世：最高层达到 100 层后开放">
+            <span class="act__ico" aria-hidden="true">转</span>
+            <span class="act__txt"><b>转世</b><small id="prestigeSub">100层解锁 · 最高 1/100</small></span>
+          </button>
+          <button class="act act--fruit is-locked" id="btnFruit" type="button" aria-haspopup="dialog" aria-disabled="true" disabled title="道果阁：完成首次转世后开放">
+            <span class="act__ico" aria-hidden="true">果</span>
+            <span class="act__txt"><b>道果阁</b><small id="fruitSub">首次转世后开启</small></span>
+          </button>
+          <button class="act act--auto is-locked" id="btnAuto" type="button" aria-pressed="false" aria-disabled="true" disabled title="自动购买：最高层达到 30 层后开放；初始关闭，需手点开启">
+            <span class="act__ico" aria-hidden="true">自</span>
+            <span class="act__txt"><b id="autoTitle">自动 · 未解锁</b><small id="autoSub">第30层开启</small></span>
+          </button>
+        </nav>
+      </div>
+
+      <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+
+      <div class="modal" id="modal" hidden>
+        <div class="modal__backdrop" data-modal-close="1"></div>
+        <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="modalTitle" tabindex="-1">
+          <button class="sheet__close" id="modalClose" type="button" aria-label="关闭弹窗">×</button>
+          <div class="sheet__head">
+            <p class="sheet__kicker" id="modalKicker">手记</p>
+            <h2 class="sheet__title" id="modalTitle">月下问剑</h2>
+            <p class="sheet__sub" id="modalSub"></p>
+          </div>
+          <div class="sheet__body" id="modalBody"></div>
+          <div class="sheet__actions" id="modalActions"></div>
+        </div>
+      </div>
+
+      <div class="engine-error" id="engineError" hidden>
+        <h1>引擎未载入</h1>
+        <p id="engineErrorText">未找到游戏引擎。请确认 <code>game-engine.global.js</code> 与 <code>play.html</code> 在同一目录，然后刷新页面。</p>
+      </div>
+    </main>
+  </div>
+
+  <script src="game-engine.global.js"></script>
+  <script defer src="play.js"></script>
+</body>
+</html>
